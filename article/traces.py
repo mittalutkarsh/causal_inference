@@ -113,7 +113,7 @@ TR = {
 "standard-errors": dict(title="what each control does to the SE", steps=[
   dict(cap=f"The noise is what's left over. Adding U shrinks the residuals of {SHRINK}; only {GROW}'s grows; the rest don't move.",
        cols=["user", "U", "residual, device", "residual, device + U"],
-       rows=rows(range(N), uu, lambda i: f1(res[i]), lambda i: s(e_long[i], 2)), hl=[3], src={3: [1, 2]},
+       rows=rows(range(N), uu, lambda i: f1(res[i]), lambda i: s(0.0 if abs(e_long[i]) < 1e-9 else e_long[i], 2)), hl=[3], src={3: [1, 2]},
        result="noise {sig_dev} → {sig_u}"),
   dict(cap="SE = noise / (√n × push variation left after the controls).",
        cols=["model", "noise", "push variation", "R²", "SE of β"],

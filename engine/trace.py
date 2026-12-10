@@ -29,6 +29,7 @@ def _spot():
 
 def _s(x):
     t = _v(x) if isinstance(x, str) else f"{x:g}"
+    if re.fullmatch(r"[-−]0(\.0*)?", t): return t[1:]   # float noise (-1e-15) must not print as −0.00
     return "−" + t[1:] if re.fullmatch(r"-[\d.,]+", t) else t   # typographic minus on negative numbers
 
 def text(tr):
