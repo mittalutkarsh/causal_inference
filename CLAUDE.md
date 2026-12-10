@@ -21,9 +21,15 @@ Copy the shapes in `examples/math-for-ml/`; `make build` fails on anything missi
 - `content_pN.py`: `PART` with `n`, `slug` (must start `part-N-`), `title`, `subtitle`, `tags`, `hook`,
   `model_intro`, `closing`, `sections`. Each section: `id`, `n`, `title`, `eq`, `eq_alt`, `idea`,
   `fig`, `body`, `byhand`, `why`, `cannot`, `widget`. Optional on PART: `model_fig`, `closing_fig`.
+- "By hand" is a `trace` (preferred) or a text `byhand`. A trace is `dict(title, steps)`; each step has `cap`,
+  `cols`, `rows` (row 0 of each row is a cast name), and optional `hl` (new columns), `mark` (cells the caption
+  is about), `src` ({col: [cols]} for the site's hover trace) and `result`. Build the rows in article code from
+  `data.py`, never type them; add their values to `AUDIT_ALLOW`. Medium gets an animated GIF (one frame per step),
+  the site a step-through table story (`engine/trace.py`).
 - `figs_pN.py`: `FIGS`, a list that includes `roadmap(N-1)` and every figure a section names.
 - `meta.py`: `TOPICS` (roadmap), `COMBINED_TITLE`, `COMBINED_SUB`, `COMBINED_OG_FIG`, `INDEX_*`,
-  `CAST`, `FOOTER`, `EMOJI`, `PANELS` (browser-test expectations), `AUDIT_ARRAYS`, `AUDIT_ALLOW`;
+  `CAST`, `FOOTER`, `EMOJI`, `PANELS` (browser-test expectations), `AUDIT_ARRAYS`, `AUDIT_ALLOW`, `SPOTLIGHT`
+  (cast names tinted in every trace table);
   optional `SANDBOX`, `PHONE_ANCHOR`, and `STORY` (the one-story Medium import, `medium/story-vN.html`):
   `title`, `subtitle`, `fig`, `intro` (paragraphs), `bridges` ({part n: [paragraphs]} opening each
   part), `closing`, `tags`. Each falls back to the combined title or part 1/last part's text.
@@ -51,7 +57,9 @@ Run `/build-article` to start.
    explainers), with citations, and say where each principle shows up. If web search is
    unavailable, say so and mark every citation unverified.
 5. Choose ONE running example that every section computes on (in the reference, a 2-feature
-   model σ(Ax + b)). Tabulate which example values each section uses and the number it produces.
+   model σ(Ax + b)). Give its rows invented names and pick 2-3 to follow (`SPOTLIGHT`), so a reader can
+   track one row from the first section to the last. Tabulate which example values each section uses and
+   the number it produces, and sketch each section's By-hand trace (2-4 steps of real rows).
 6. Recommend the split (one article or N parts, 8–14 minutes each on Medium). Respect `parts`,
    `title_hint` and `audience` in `article.config.yaml` unless you argue for a change.
 7. Plan every section: governing equation, one-sentence idea, by-hand numbers, GIF frames

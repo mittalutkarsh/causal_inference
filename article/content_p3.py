@@ -1,4 +1,5 @@
 # Part 3 text. Numbers come from data.V through {placeholders}. Written for this series in the author's own words and example.
+from traces import TR   # 'By hand': real rows of the named users, computed from data.py
 PART = dict(
  n=3, slug="part-3-controls", title="Which Controls Help Your Estimate, and Which Ones Hurt It?",
  subtitle="Causal Inference, by Hand (part 3 of 3): post-treatment controls, standard errors, what residuals can and can't show, and effects that differ by group.",
@@ -30,7 +31,7 @@ PART = dict(
    "The problem is timing. M didn't exist before the push decision; it is one of the ways pushes work. Pushes lead to opens, opens lead to sessions. A coefficient on push \"holding opens fixed\" compares push users with no-push users who opened just as many pushes, and no such users exist: every no-push user opened zero. The number comes from extending a straight line in opens, not from a like-with-like comparison, and it answers a different question from the one we asked.",
    "In graph terms, M is a mediator on the path push → M → sessions. Controlling for it closes that path, so the coefficient keeps only what flows around it. This is called overcontrol bias. The rule that avoids it is simple to state and easy to break in practice: only control for variables fixed before treatment was decided.",
   ],
-  byhand="model                            β push    other\nY ~ device + push + U            0.5       γ U = 1.5\nY ~ device + push + U + opens   −1.0       opens: 0.5 per push opened\nopens = 0 for every no-push user → the comparison is no longer like with like",
+  trace=TR["bad-control"],
   why="Feature stores mix pre- and post-treatment columns freely. Engagement during a campaign, clicks after a recommendation and tickets after a support change are all mediators of the thing you're trying to measure.",
   cannot="Good controls change more than the estimate. They also change how sure you can be of it.",
   widget="badcontrol"),
@@ -46,7 +47,7 @@ PART = dict(
    "Add U and something different happens. R² rises again, to {r2_u}, and σ̂ₑ falls to {sig_u}, but the standard error rises to {se_u}. U predicts push (that is what made it a confounder), so it takes away push variation: sd(T̃) shrinks from {sdt_dev} to {sdt_u}. The tempting rule \"higher R², tighter estimate\" fails. We keep U anyway, because a less precise estimate of the right quantity beats a precise estimate of a biased one.",
    "Copy the twelve users 100 times and refit: the coefficient stays {b_long}, and the standard error falls from {se_u} to {se100}, about {se_ratio} times smaller. √100 gives 10; the rest comes from the five coefficients using up 5 of 12 rows' worth of freedom but only 5 of 1,200.",
   ],
-  byhand="model               σₑ        sd(T̃)    SE      R²\npush only           —        —        3.58    0.017\n+ device            1.173    0.433    0.78    0.968\n+ device + U        1.069    0.264    1.17    0.977\ncheck (device + U): 1.069 / (√12 · 0.264) = 1.069 / (3.464 · 0.264) = 1.17   ✓",
+  trace=TR["standard-errors"],
   why="This is the logic of variance reduction in A/B tests: a pre-period covariate that predicts the outcome but not the (random) assignment shrinks σ̂ₑ without touching sd(T̃), so it only helps.",
   cannot="Standard errors say how noisy the estimate is, not whether a confounder is missing. Residuals are often used for that, with mixed success.",
   widget="se"),
@@ -61,7 +62,7 @@ PART = dict(
    "So plotting residuals against the controls you used tells you nothing. Plot them against a variable you didn't use and they can talk. Against U, the residual means are {res0} at U = 0 ({n_u0} users), {res1} at U = 1 ({n_u1} users) and {res2} at U = 2 ({n_u2} user). They rise with U: heavy users have more sessions than device and push explain, which is the γ > 0 half of the omitted-variable formula.",
    "The limit is obvious once stated. You can only plot residuals against variables you have. The confounder you never logged leaves no trace you can check this way.",
   ],
-  byhand="residuals of Y ~ device + push:\n  mean on iOS, Android, Web : 0, 0, 0        (forced by least squares)\n  correlation with push     : 0              (forced)\n  mean at U = 0, 1, 2       : −0.21, 0.25, 0.50   (7, 4, 1 users)  → rises with U",
+  trace=TR["residuals"],
   why="Error analysis on a model (slicing residuals by segment) finds missing features the same way. It works only on the segments you think to slice by.",
   cannot="One coefficient still describes everyone. If the effect differs by device, a single number hides it.",
   widget="residuals"),
@@ -76,7 +77,7 @@ PART = dict(
    "Without U, the same interaction model gives {ix_and} on Android and {ix_and} + {ix_int} = {tau_ios} on iOS: exactly the device gaps from part 1. The interaction is how a regression stops averaging and reports each group's own comparison.",
    "With one iOS push user, the iOS estimate rests on a single person, and nothing here is statistically distinguishable from zero. The structure is still worth seeing: an average effect of {b_long} can sit on top of a clear gain on one platform and a small loss on another, and a team that ships on the average ships both.",
   ],
-  byhand="Y ~ device + push + U + push×iOS\n  β (Android)   = −0.5\n  θ (iOS extra) =  3.0\n  iOS effect    = −0.5 + 3.0 = 2.5\nwithout U: Android 1.0, iOS 1.0 + 3.0 = 4   (the device gaps)\nwithout the interaction: one number, 0.5, for everyone",
+  trace=TR["interactions"],
   why="Heterogeneous effects are what targeting models (uplift models, CATE estimators) try to learn. Fitting one interaction by hand shows what they are estimating, and how little data each group may have.",
   cannot="This is the last section. The checklist below collects the rules from all three parts.",
   widget="interaction"),

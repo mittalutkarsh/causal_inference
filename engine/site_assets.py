@@ -50,6 +50,15 @@ button:hover{border-color:var(--amber)}button:focus-visible,input:focus-visible,
 .res{background:var(--tint-a);font-weight:700}.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
 .routes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.route{border:1px solid var(--rule);padding:8px 10px;background:var(--card)}
 .route h4{margin:0 0 4px;font-size:14px}.route.a h4{color:var(--blue)}.route.b h4{color:var(--purple)}
+.trace .cap{font-weight:600}.trace .tw{overflow-x:auto;padding:4px 12px 8px}
+.trace table{border-collapse:collapse;font:14.5px 'Fira Mono','DejaVu Sans Mono',monospace}
+.trace td,.trace th{border:1px solid var(--rule);padding:3px 9px;text-align:right}
+.trace tr:first-child th{font:600 13px 'Fira Sans',sans-serif;color:var(--muted);background:var(--code)}
+.trace td.t{text-align:left;font-family:'Fira Sans',sans-serif}.trace th[scope=row]{text-align:left;font:15px 'Fira Sans',sans-serif}
+.trace .spot{background:var(--tint-b)}.trace .spot th[scope=row]{color:var(--blue);font-weight:700}
+.trace .new{background:var(--tint-a)}.trace .mark{background:var(--tint-g);font-weight:700}
+.trace td.lit{outline:3px solid var(--amber);outline-offset:-3px}.trace td[data-src]{cursor:help}
+.trace .tres{font:700 16px 'Fira Sans',sans-serif;padding:2px 12px 10px}
 .plot{width:100%;max-width:380px;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
 .flex{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 footer{margin-top:40px;font:15px 'Fira Sans',sans-serif;color:var(--muted)}
@@ -78,6 +87,11 @@ $$('.story').forEach(st=>{
   if(a)a.addEventListener('click',()=>{st.classList.toggle('all');a.setAttribute('aria-pressed',st.classList.contains('all'))});
   st.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){show(k+1);e.preventDefault()}if(e.key==='ArrowLeft'){show(k-1);e.preventDefault()}});
   show(0);
+});
+// ---------- by-hand traces: hover or focus a computed cell to light the cells it came from ----------
+$$('.trace td[data-src]').forEach(td=>{
+  const lit=on=>td.dataset.src.split(' ').forEach(j=>{const c=td.parentElement.children[+j];if(c)c.classList.toggle('lit',on)});
+  ['mouseenter','focus'].forEach(e=>td.addEventListener(e,()=>lit(true)));['mouseleave','blur'].forEach(e=>td.addEventListener(e,()=>lit(false)));
 });
 // ---------- panel helper ----------
 function panel(id,spec){

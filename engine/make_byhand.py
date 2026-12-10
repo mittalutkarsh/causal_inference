@@ -1,4 +1,4 @@
-"""Render every 'By hand' block as a single-frame GIF for the Medium import page."""
+"""Render every 'By hand' block as a GIF for the Medium import page: a trace (one frame per step) or a single text frame."""
 import importlib, io, json, os, warnings
 warnings.filterwarnings("ignore")
 import matplotlib; matplotlib.use("Agg")
@@ -7,6 +7,7 @@ from PIL import Image
 from . import style as S
 from .config import parts
 from .alt import clean_alt
+from . import trace
 MONO = ["DejaVu Sans Mono", "DejaVu Sans"]
 
 def main():
@@ -14,6 +15,11 @@ def main():
     for i in parts():
         P = importlib.import_module(f"content_p{i}").PART
         for s in P["sections"]:
+            if s.get("trace"):
+                fid = f"byhand-p{i}-{s['n']}-{s['id']}"; size = trace.gif(s["trace"], f"out/gifs/{fid}.gif")
+                man[fid] = dict(steps=len(s["trace"]["steps"]), size=size, bytes=os.path.getsize(f"out/gifs/{fid}.gif"), fs="trace",
+                                alt=clean_alt(trace.alt(s["trace"])))
+                continue
             # layout is in px at the reference 100 dpi; saving at S.DPI scales it to gif.width
             lines = s["byhand"].split("\n"); longest = max(len(l) for l in lines)
             fs = min(21, 1240 / (longest * 0.62) * 72 / 100)          # fit the longest line in ~1240 px
@@ -29,4 +35,4 @@ def main():
             man[fid] = dict(lines=len(lines), size=im.size, bytes=os.path.getsize(f"out/gifs/{fid}.gif"), fs=round(fs, 1),
                             alt=clean_alt("Worked by hand: " + " ; ".join(l.strip() for l in lines)))
     json.dump(man, open("out/byhand.json", "w"), indent=1, ensure_ascii=False)
-    print(len(man), "blocks;", "largest", max(v["bytes"] for v in man.values()), "bytes; font sizes", sorted({v["fs"] for v in man.values()}))
+    print(len(man), "blocks;", "largest", max(v["bytes"] for v in man.values()), "bytes; font sizes", sorted({str(v["fs"]) for v in man.values()}))

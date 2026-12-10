@@ -1,6 +1,7 @@
 """Article-level text and test expectations the engine needs beyond content_pN.py."""
 from engine.config import SERIES
 from data import V, Y, U, M, T
+from traces import NUMBERS as TRACE_NUMBERS
 
 EMOJI = "🎯"
 # Roadmap figure: one column per part.
@@ -45,6 +46,7 @@ STORY = dict(
         "A product team ships push notifications. A week later someone pulls the numbers: users who turned pushes on had fewer sessions than users who didn't. Another analyst adds a device control to a regression and the sign flips: pushes now add {b_dev} sessions a week. Both numbers come from the same twelve rows.",
         "This story works through that disagreement by hand, in three steps. First, where the naive gap goes wrong and what a regression with controls is really averaging. Then, when that average deserves to be called an effect. Last, which controls help the estimate and which quietly break it.",
         "The data: twelve users, one week after launch. Each has a device (4 on iOS, 6 on Android, 2 on the web), a yes-or-no for push notifications and a count of sessions that week. Web users can't receive pushes at all. Two more columns arrive later: how many of the two months before launch each user spent as a heavy user, and how many pushes they opened this week. The first was fixed before anyone saw the opt-in prompt; the second exists only because of the pushes. That difference decides whether a column belongs in a regression.",
+        "Each user has a name so you can follow them through every By-hand table. Three are tinted blue throughout: Ava, the one iOS user with pushes; Eli, an Android user with pushes; and Kai, a web user who can't get them.",
     ],
     bridges={
         2: ["That {b_dev} is a careful comparison, but a comparison is not yet an effect. The next four sections ask what has to be true for it to be one, and put an exact number on what goes wrong when it isn't."],
@@ -59,3 +61,6 @@ STORY = dict(
     ],
     tags=["Causal Inference", "Data Science", "Statistics", "Regression", "AB Testing"],
 )
+
+SPOTLIGHT = ["Ava", "Eli", "Kai"]   # tinted in every By-hand table: iOS push user, Android push user, web user
+AUDIT_ALLOW = AUDIT_ALLOW + TRACE_NUMBERS   # table cells are computed in traces.py from data.py

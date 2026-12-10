@@ -1,4 +1,5 @@
 # Part 2 text. Numbers come from data.V through {placeholders}. Written for this series in the author's own words and example.
+from traces import TR   # 'By hand': real rows of the named users, computed from data.py
 PART = dict(
  n=2, slug="part-2-when-causal", title="When Is a Regression Coefficient a Causal Effect?",
  subtitle="Causal Inference, by Hand (part 2 of 3): randomisation, conditional independence, the omitted-variable formula, and how to sign a bias you can't measure.",
@@ -29,7 +30,7 @@ PART = dict(
    "A fair coin also sets the expected opt-in share to ½ on every device. Then p(1 − p) = ¼ everywhere, and the regression weights n·p·(1 − p) become proportional to n. Keep the same device gaps, {tau_ios} on iOS and {tau_and} on Android, with 2 of 4 iOS users and 3 of 6 Android users pushed: the weights are {wc_ios} and {wc_and}, and the regression returns {b_coin}, the size-weighted average from part 1.",
    "In our observational data the opt-in shares were ¼ and ½, and regression gave {b_dev}. The two rules agree only when the opt-in shares do.",
   ],
-  byhand="                observational      coin flip\niOS share       1/4                2/4\nAndroid share   1/2                3/6\nweight iOS      4·¼·¾  = 0.75      4·½·½ = 1\nweight Android  6·½·½  = 1.5       6·½·½ = 1.5\nβ               (0.75·4 + 1.5·1)/2.25 = 2.0    (1·4 + 1.5·1)/2.5 = 2.2",
+  trace=TR["experiment"],
   why="This is why A/B tests are the default for product decisions. Randomisation removes the selection term by design, which no amount of modelling on observational logs can promise.",
   cannot="Most data was not randomised. We need a weaker condition that can hold after controls, and a way to see what goes wrong when it fails.",
   widget="experiment"),
@@ -44,7 +45,7 @@ PART = dict(
    "What breaks it is a confounder: a variable that changes the chance of opting in and, separately, changes sessions. Draw it as a graph with arrows for causes. If U only affects sessions, push users and others have the same U on average, and leaving it out costs precision but not correctness. If U only affects opting in, it doesn't touch sessions, so leaving it out is harmless. Only when U points at both does it open a back door from push to sessions that isn't the effect of push.",
    "Our U, heavy use before launch, plausibly points at both. Push users had {u1} heavy months on average against {u0} for the rest, and heavy users plausibly keep using the app more. The next section measures how much of {b_dev} that explains.",
   ],
-  byhand="U → sessions only        no bias (U is balanced across push groups)\nU → push only            no bias (U doesn't move sessions)\nU → push and U → sessions bias: a back-door path  push ← U → sessions\nour data: mean U | push = 1.25,   mean U | no push = 0.125",
+  trace=TR["confounders"],
   why="Feature attributions in a model trained on logs inherit this. A feature that is chosen by the user (opt-ins, settings, clicks) is almost always tangled with who the user already was.",
   cannot="The graph says whether there is bias, not how much. The omitted-variable formula gives the amount.",
   widget="graphs"),
@@ -59,7 +60,7 @@ PART = dict(
    "Regress U on the short model's right-hand side, device and push. The coefficient on push, π = {pi}, says push users had one more heavy month than no-push users on the same device. In the long model, U's own coefficient is γ = {gamma} sessions per heavy month. Multiply: {pi} × {gamma} = {ovb}, exactly the gap between {b_short} and {b_long}.",
    "This is an identity in the sample, not an approximation. Substitute the long model into the short regression and the algebra leaves π·γ behind; data.py checks it for twenty random versions of U as well as ours. Its practical use comes when U is not in your data, which is the next section.",
   ],
-  byhand="short : Y ~ device + push       β_short = 2.0\nlong  : Y ~ device + push + U   β_long  = 0.5     γ = 1.5\naux   : U ~ device + push       π       = 1.0\ncheck : 2.0 − 0.5 = 1.5 = 1.0 × 1.5   ✓",
+  trace=TR["ovb"],
   why="A coefficient from observational data inherits exactly this bias for every missing confounder. A \"push opt-in\" feature in a churn model gets credit for whatever heavy users have in common.",
   cannot="The formula measures the bias of a confounder after you've measured it. The next section uses its signs for confounders you can't measure.",
   widget="ovb"),
@@ -74,7 +75,7 @@ PART = dict(
    "Flip one sign and the conclusion flips. A confounder that makes people more likely to opt in but less active (say, users who opt in to everything and then ignore it) has π > 0 and γ < 0. The bias is then negative, and {b_long} understates the effect.",
    "The tempting conclusion is that a positive estimate with a plausible positive bias still shows a positive effect. It doesn't: a bias of unknown size can be larger than the estimate. The signs bound the direction, not the size. To bound the size you need a sensitivity analysis, which asks how large π and γ would have to be to push the estimate to zero.",
   ],
-  byhand="π (moves push)   γ (moves sessions)   bias      reading of 0.5\n+                +                    +         too high: effect < 0.5\n+                −                    −         too low:  effect > 0.5\n−                +                    −         too low:  effect > 0.5\n−                −                    +         too high: effect < 0.5",
+  trace=TR["signs"],
   why="Model reviews often end with \"there may be unobserved confounders\". Writing down the sign of each one, and which way it moves the estimate, turns that sentence into something a team can argue about.",
   cannot="Everything so far adds controls to remove bias. Part 3 shows that a control can also add bias, and that controls change precision as well as the estimate.",
   widget="signs"),

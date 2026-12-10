@@ -1,6 +1,7 @@
 import json, importlib, base64, html, os, re
 from .config import SERIES, ARTICLE, IMPORT_V, parts      # NOTE: CREDIT is deliberately not imported here
 from .site_assets import CSS, JS
+from . import trace
 OUT = "out/site"
 uri = lambda p: "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700&family=Fira+Mono&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">'
@@ -60,7 +61,7 @@ def page(P):
         o.append(story(s["fig"], FIGS[s["fig"]]["alt"]))
         o += [f"<p>{fmt(t)}</p>" for t in s["body"]]
         o.append(f'<div id="w-{s["widget"]}"></div>')
-        o.append(f'<div class="lab">By hand</div><pre>{html.escape(s["byhand"])}</pre>')
+        o.append(trace.story_html(s["trace"], fmt) if s.get("trace") else f'<div class="lab">By hand</div><pre>{html.escape(s["byhand"])}</pre>')
         o.append(f'<p class="why"><b>Why ML cares.</b> {fmt(s["why"])}</p><p class="cannot"><b>What it cannot do.</b> {fmt(s["cannot"])}</p></section>')
     o.append('<section id="next"><h2>Where this leaves us</h2>')
     if P.get("closing_fig"): o.append(story(P["closing_fig"], FIGS[P["closing_fig"]]["alt"]))

@@ -1,4 +1,5 @@
 # Part 1 text. Numbers come from data.V through {placeholders}. Written for this series in the author's own words and example.
+from traces import TR   # 'By hand': real rows of the named users, computed from data.py
 PART = dict(
  model_fig="fig-p1-01-users",
  n=1, slug="part-1-weighted-average", title="Why Does Your Regression Say Push Notifications Work?",
@@ -10,6 +11,7 @@ PART = dict(
  ],
  model_intro=[
   "Twelve users, one week after launch. Each has a device (4 on iOS, 6 on Android, 2 on the web), a yes-or-no for push notifications, and a count of sessions that week. Web users can't receive pushes at all.",
+  "Each user has a name so you can follow them. Three come back in every By-hand table, tinted blue: Ava, the one iOS user with pushes; Eli, an Android user with pushes; and Kai, a web user who can't get them.",
   "Two more columns come in later parts: how many of the two months before launch each user spent as a heavy user (0, 1 or 2), and how many pushes they opened this week. The first was fixed before anyone saw the opt-in prompt. The second only exists because of the pushes. That difference decides whether a column belongs in a regression.",
  ],
  closing=[
@@ -29,7 +31,7 @@ PART = dict(
    "That number is correct arithmetic and almost certainly the wrong answer. Look at who sits in each group. Three of the four push users are on Android, where every user in the sample has 1 to 4 sessions a week. The no-push group holds three iOS users at 12 to 14 sessions and both web users at 9 and 10. The comparison is mostly Android against everyone else, and Android users were lighter users before anyone received a notification.",
    "A regression of sessions on the push flag alone gives the same {naive}. With one yes-or-no regressor, the slope is exactly the difference in means.",
   ],
-  byhand="push on : 17, 2, 3, 4                 → mean 26 / 4 = 6.5\npush off: 12, 13, 14, 1, 2, 3, 9, 10  → mean 64 / 8 = 8.0\ngap     : 6.5 − 8.0 = −1.5\nregression Y ~ push: slope = −1.5       (same number)",
+  trace=TR["naive-gap"],
   why="Every \"users who did X have higher retention\" chart on a dashboard is this subtraction. A model trained to predict sessions will learn the same pattern, because it is a real correlation in the data.",
   cannot="The gap can't say how much of {naive} is the notification and how much is who chose it. The next section splits it in two.",
   widget="naive"),
@@ -44,7 +46,7 @@ PART = dict(
    "We can't see Ȳ₀|T=1, but we can estimate it if we are willing to say that a push user would have behaved like the no-push users on the same device. The iOS push user gets the iOS no-push mean, {ios0}; the three Android push users get the Android no-push mean, {and0}. Their average is {y0t}.",
    "Now the split is arithmetic. The effect on push users is {m1} − {y0t} = {att}. The selection term is {y0t} − {m0} = {sel}. Pushes helped; the people who chose them were lighter users to begin with, and that difference was large enough to flip the sign.",
   ],
-  byhand="push users without pushes (same-device no-push mean):\n  iOS user 1      → 13\n  Android 5, 6, 7 → 2, 2, 2\n  mean            → (13 + 2 + 2 + 2) / 4 = 4.75\neffect on push users : 6.5 − 4.75 = 1.75\nselection bias       : 4.75 − 8.0 = −3.25\ncheck                : 1.75 + (−3.25) = −1.5   ✓",
+  trace=TR["selection-bias"],
   why="Opt-in features, recommendations people choose to click and campaigns aimed at likely buyers all carry a selection term. Uplift models and attribution reports that skip this split report the sum as if it were the first term.",
   cannot="The split leaned on one assumption: within a device, push users and others are comparable. Next we make that comparison explicit, device by device.",
   widget="selection"),
@@ -59,7 +61,7 @@ PART = dict(
    "The web lane has no push users, because web browsers in this app can't receive them. There is nothing to subtract. This is called a lack of overlap (or a positivity violation): inside that group, everyone has the same treatment, so the data says nothing about the effect there. The tempting fix, comparing web users with push users on other devices, brings back exactly the device difference we were trying to remove.",
    "So the honest summary so far is two numbers and a gap in our knowledge: {tau_ios} on iOS, {tau_and} on Android, unknown on the web.",
   ],
-  byhand="device   push users      no-push users     gap\niOS      17              12, 13, 14 → 13   17 − 13 = 4\nAndroid  2, 3, 4 → 3     1, 2, 3 → 2       3 − 2 = 1\nWeb      (none)          9, 10             no comparison",
+  trace=TR["like-with-like"],
   why="Before trusting any adjusted estimate, count treated and untreated rows in each group you adjust for. Propensity-score methods call this checking overlap, and they drop or flag groups where it fails.",
   cannot="Two gaps are not one number. Combining them needs a choice of weights, and the obvious choices disagree.",
   widget="strata"),
@@ -74,7 +76,7 @@ PART = dict(
    "Regression gives {byvar}, and the reason is the weight it uses: users on the device × the share who opted in × the share who didn't. iOS: 4 × ¼ × ¾ = {w_ios}. Android: 6 × ½ × ½ = {w_and}. Android counts double.",
    "The tempting reading is that regression trusts the group where more people were treated. That is wrong. The factor p(1 − p) is largest at p = ½, where treated and untreated users are evenly matched. An iOS group where 95% opted in would get less weight than our iOS group does, because it would have almost no untreated users to compare against. Regression leans on the groups where the comparison is best balanced, which is why it is the most precise of the three when the gaps are equal, and why it describes the balanced groups more than the large ones when they are not.",
   ],
-  byhand="device    n   share pushed   n·p·(1−p)   gap\niOS       4   1/4            0.75        +4\nAndroid   6   1/2            1.50        +1\nsimple average  : (4 + 1) / 2                 = 2.5\nby users        : (4·4 + 6·1) / 10            = 2.2\nby n·p·(1−p)    : (0.75·4 + 1.50·1) / 2.25    = 4.5 / 2.25 = 2.0",
+  trace=TR["three-averages"],
   why="When you read a coefficient from a model with controls, you are reading this particular average. If effects differ across groups, a dashboard that reports it as \"the average effect\" is weighting your users in a way nobody chose.",
   cannot="We computed {byvar} from group means. The next section shows that a single regression produces the same number, and why the web users don't move it.",
   widget="weights"),
@@ -89,7 +91,7 @@ PART = dict(
    "The device dummies let each device have its own level of sessions. β is the one shift that push adds on top, shared by all devices. Because the real gaps differ ({tau_ios} and {tau_and}), no single shift fits both; least squares settles on the n·p·(1 − p) average.",
    "The web users set the baseline α = {web0}, the web mean, and do nothing else. Drop them and refit: β stays at {b_dev}. A group with no push users has no comparison to offer, and regression quietly ignores it, which is better than mixing it in, but it also means {b_dev} says nothing about web users.",
   ],
-  byhand="fit Y ~ 1 + iOS + Android + push   (12 users)\n  α (web)   =  9.5\n  δ iOS     =  4.0\n  δ Android = −8.0\n  β push    =  2.0      = (0.75·4 + 1.50·1) / 2.25   ✓\nrefit without the 2 web users → β = 2.0",
+  trace=TR["regression"],
   why="This is what \"controlling for device\" means in any linear model, including the linear layer of a larger one: compare within device, then average with weights the data chose.",
   cannot="Regression made the comparison like with like on device. Whether {b_dev} is the causal effect depends on what else differs between push users and others on the same device. That is part 2.",
   widget="regression"),

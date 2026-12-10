@@ -1,5 +1,7 @@
 import json, importlib, os, re
 from .config import SITE, SERIES, CREDIT, parts
+from .trace import text as trace_text
+byhand_text = lambda s: trace_text(s["trace"]) if s.get("trace") else s["byhand"]   # a trace section prints its tables
 
 def main():
     from data import V
@@ -31,7 +33,7 @@ def main():
             L += [fmt(s["idea"]), ""]
             img(s["fig"])
             for t in s["body"]: L += [fmt(t), ""]
-            L += ["By hand:", "", "```", s["byhand"], "```", ""]
+            L += ["By hand:", "", "```", byhand_text(s), "```", ""]
             L += ["Why ML cares: " + fmt(s["why"]), "", "What it cannot do: " + fmt(s["cannot"]), ""]
             L += [f"Try it: [{s['title'].split(':')[0]} on the companion page]({page}#{s['id']})", ""]
         L += ["## Where this leaves us", ""]
@@ -91,7 +93,7 @@ def main():
                 L += [fmt(s["idea"]), ""]
                 img(s["fig"])
                 for t in s.get("story", s["body"][:1]): L += [fmt(t), ""]
-                L += ["By hand:", "", "```", s["byhand"], "```", ""]
+                L += ["By hand:", "", "```", byhand_text(s), "```", ""]
                 L += [f"Worked step by step, with a live panel: [{s['title'].split(':')[0]}]({page}#{s['id']})", ""]
         L += ["## Where this leaves us", ""]
         for t in ST.get("closing", PS[-1]["closing"]): L += [fmt(t), ""]

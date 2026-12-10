@@ -4,13 +4,14 @@ from engine import edge_style as E
 from engine import Fig, main_ax, wrongbox, note, blank_ax
 from engine.figs_common import roadmap
 from engine.diagrams import Diagram, text, card, lanes, formula_card, highlight_box, inset, box
-from data import V, C, DEV, T, Y, N, DEVICES
+from data import V, C, DEV, T, Y, N, DEVICES, NAMES
+from meta import SPOTLIGHT
 from figs_common import user, DEV_COL
 
 ROWS = {d: [i for i in range(N) if DEV[i] == d] for d in DEVICES}
 
 def f_users():
-    caps = ["Twelve users on three devices", f"Four turned push notifications on: 1 on iOS, 3 on Android",
+    caps = ["Twelve users on three devices; Ava, Eli and Kai come back in every By-hand table", f"Four turned push notifications on: 1 on iOS, 3 on Android",
             "The number in each circle is sessions this week", "Web users can't receive pushes, so none of them is a push user"]
     def draw(fig, k):
         ax = blank_ax(fig, (0.04, 0.06, 0.92, 0.74), xr=(0, 16), yr=(0, 8))
@@ -19,13 +20,15 @@ def f_users():
             ax.text(1.9, y, d, fontsize=28, ha="right", va="center", color=DEV_COL[d], fontweight="bold")
             for j, i in enumerate(ROWS[d]):
                 user(ax, 3.0 + j * 1.25, y, i, show_y=k >= 2, push_fill=k >= 1)
+                sp = NAMES[i] in SPOTLIGHT   # the three users every By-hand table follows
+                ax.text(3.0 + j * 1.25, y - 0.72, NAMES[i], fontsize=18, ha="center", va="center", color=S.BLUE if sp else S.MUTED, fontweight="bold" if sp else "normal")
             if k >= 3 and d == "Web":
                 ax.text(3.0 + 2 * 1.25 + 0.5, y, "no push possible on the web", fontsize=22, va="center", color=S.PURPLE)
         if k >= 1:
             ax.add_patch(plt.Circle((11.4, 7.3), 0.3, fc=S.TINT["amber"], ec=S.AMBER, lw=3)); ax.text(11.9, 7.3, "push on", fontsize=20, va="center")
             ax.add_patch(plt.Circle((11.4, 6.5), 0.3, fc="white", ec=S.GRAY, lw=2)); ax.text(11.9, 6.5, "push off", fontsize=20, va="center")
     return Fig("fig-p1-01-users", "Twelve users, one push launch", caps, draw,
-               alt="Twelve circles in three rows: 4 iOS users, 6 Android users and 2 web users. One iOS user and three Android users have pushes on. "
+               alt="Twelve named circles in three rows: iOS Ava, Ben, Cara, Dev; Android Eli, Fay, Gus, Hana, Ivo, Jo; web Kai, Lia. Ava on iOS and Eli, Fay and Gus on Android have pushes on. "
                    "Sessions this week: iOS 17 (push), 12, 13, 14; Android 2, 3, 4 (push), 1, 2, 3; web 9, 10.",
                caption="The whole dataset of the series. Amber circles are push users; the number is sessions this week.")
 

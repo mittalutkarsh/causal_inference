@@ -7,6 +7,7 @@ from fractions import Fraction as Fr
 
 # ---------- the cast: 12 users, one week after a push-notification launch
 DEV = ["iOS"] * 4 + ["Android"] * 6 + ["Web"] * 2
+NAMES = ["Ava", "Ben", "Cara", "Dev",  "Eli", "Fay", "Gus", "Hana", "Ivo", "Jo",  "Kai", "Lia"]   # invented; rows in device order
 T = np.array([1, 0, 0, 0,  1, 1, 1, 0, 0, 0,  0, 0])        # push notifications on
 Y = np.array([17, 12, 13, 14,  2, 3, 4, 1, 2, 3,  9, 10])   # sessions this week
 U = np.array([1, 0, 0, 0,  1, 1, 2, 0, 0, 1,  0, 0])        # heavy-use months in the 2 months before launch (pre-treatment)
@@ -14,7 +15,7 @@ M = np.array([3, 0, 0, 0,  2, 4, 3, 0, 0, 0,  0, 0])        # pushes opened this
 N = len(Y)
 IOS = np.array([d == "iOS" for d in DEV], int); AND = np.array([d == "Android" for d in DEV], int)
 DEVICES = ("iOS", "Android", "Web")
-assert N == 12 and T.sum() == 4 and set(U) == {0, 1, 2} and (M[T == 0] == 0).all()
+assert N == 12 == len(NAMES) and T.sum() == 4 and set(U) == {0, 1, 2} and (M[T == 0] == 0).all()
 
 C = {}
 def put(k, v): C[k] = v; return v
