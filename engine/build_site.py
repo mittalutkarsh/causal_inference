@@ -1,5 +1,5 @@
 import json, importlib, base64, html, os, re
-from .config import SERIES, ARTICLE, parts      # NOTE: CREDIT is deliberately not imported here
+from .config import SERIES, ARTICLE, IMPORT_V, parts      # NOTE: CREDIT is deliberately not imported here
 from .site_assets import CSS, JS
 OUT = "out/site"
 uri = lambda p: "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
@@ -36,6 +36,7 @@ def head(title, desc, emoji):
 
 def series_nav(cur):
     items = ['<a href="index.html">Series home</a>'] + [f'<a href="{P["slug"]}.html"{" aria-current=page" if P["n"] == cur else ""}>Part {P["n"]}: {html.escape(P["title"])}</a>' for P in PARTS]
+    items.append(f'<a href="medium/story-v{IMPORT_V}.html">The whole series as one story</a>')
     return '<div class="series">' + "".join(items) + "</div>"
 
 def page(P):
@@ -82,6 +83,9 @@ def index():
         o.append(f'<section id="part-{P["n"]}"><h2><a href="{P["slug"]}.html">Part {P["n"]}: {html.escape(P["title"])}</a></h2><p>{fmt(P["subtitle"])}</p><ul>{lst}</ul></section>')
     o.append('<section id="cast"><h2>The running cast</h2><div class="panel"><table><tr><th>name</th><th>value</th></tr>'
              + "".join(f"<tr><td>{n}</td><td>{v.format_map(V)}</td></tr>" for n, v in M.CAST) + '</table></div></section>')
+    title = getattr(M, "STORY", {}).get("title", M.COMBINED_TITLE)   # the one-story page from build_import, linked last
+    o.append(f'<section id="one-story"><h2>Read it as one story</h2><p>The whole series on one page: each section in short, with a link back to its full version here. '
+             f'<a href="medium/story-v{IMPORT_V}.html">{html.escape(title)}</a>.</p></section>')
     o.append(f"</main></div><script>{JS}</script></body></html>")
     return "".join(o)
 
