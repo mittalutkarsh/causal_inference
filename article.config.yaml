@@ -2,8 +2,8 @@
 title_hint: ""                    # optional working title; Phase 1 proposes the final one
 series_name: "Causal Inference, by Hand"  # shown as the kicker on pages; change per series
 parts: auto                       # auto, or a number (1 = single article)
-target_repo: mittalutkarsh/causal-inference-by-hand          # site repo that GitHub Pages serves
-site_url: https://mittalutkarsh.github.io/causal-inference-by-hand/   # must end with /
+target_repo: mittalutkarsh/causal_inference          # this repo serves its own site (.github/workflows/pages.yml)
+site_url: https://mittalutkarsh.github.io/causal_inference/   # must end with /
 medium_credit: "The topics of this series follow Week 1 of CoRise's Causal Inference for Data Science course; the example, numbers, figures and wording are my own."                 # optional. Appears ONLY as the last line of the Medium markdown, never in HTML
 import_version: 3                 # import pages are *-v3.html; bump before every re-import (Medium caches by URL)
 gif:

@@ -160,6 +160,6 @@ engine/               generic build and check code (python -m engine.build / eng
 examples/math-for-ml/ a finished article to copy patterns from
 library/              reference material from `make library` (third-party; never published)
 .claude/              /build-article command and skills
-.github/workflows/    check.yml (every push), publish.yml (manual)
+.github/workflows/    check.yml (every push), pages.yml (build and deploy this repo's own site on push to main)
 templates/pages.yml   copied into the site repo on first publish
 ```
