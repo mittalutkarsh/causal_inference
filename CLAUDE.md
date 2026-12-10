@@ -1,7 +1,7 @@
 # article-factory: how to work in this repo
 
-This repo turns source files in `upload_files/` into a by-hand technical article: a Medium
-article (GIF figures, GIF equations, GIF "By hand" blocks), an interactive companion site, and a
+This repo turns source files in `upload_files/` into a worked-example technical article: a Medium
+article (GIF figures, GIF equations, GIF worked-example blocks), an interactive companion site, and a
 static Medium import page. `article.config.yaml` holds the per-article settings.
 
 ## Layout
@@ -21,7 +21,7 @@ Copy the shapes in `examples/math-for-ml/`; `make build` fails on anything missi
 - `content_pN.py`: `PART` with `n`, `slug` (must start `part-N-`), `title`, `subtitle`, `tags`, `hook`,
   `model_intro`, `closing`, `sections`. Each section: `id`, `n`, `title`, `eq`, `eq_alt`, `idea`,
   `fig`, `body`, `byhand`, `why`, `cannot`, `widget`. Optional on PART: `model_fig`, `closing_fig`.
-- "By hand" is a `trace` (preferred) or a text `byhand`. A trace is `dict(title, steps)`; each step has `cap`,
+- The worked example is a `trace` (preferred) or a text `byhand`. A trace is `dict(title, steps)`; each step has `cap`,
   `cols`, `rows` (row 0 of each row is a cast name), and optional `hl` (new columns), `mark` (cells the caption
   is about), `src` ({col: [cols]} for the site's hover trace) and `result`. Build the rows in article code from
   `data.py`, never type them; add their values to `AUDIT_ALLOW`. Medium gets an animated GIF (one frame per step),
@@ -37,6 +37,7 @@ Copy the shapes in `examples/math-for-ml/`; `make build` fails on anything missi
   optional `SANDBOX`, `PHONE_ANCHOR`, and `STORY` (the one-story Medium import, `medium/story-vN.html`):
   `title`, `subtitle`, `fig`, `intro` (paragraphs), `bridges` ({part n: [paragraphs]} opening each
   part), `closing`, `tags`. Each falls back to the combined title or part 1/last part's text.
+- Required per section: `opener`, the one-to-three-sentence scene that starts it (site, Medium part, story).
 - Optional per section: `story`, 1-2 paragraphs for the one-story import (default: the first body
   paragraph). Write them so the sections read as one argument; the story links each section to
   `part-N-*.html#<id>` for the full version.
@@ -75,10 +76,10 @@ Run `/build-article` to start.
 6. Choose ONE running example that every section computes on (in the reference, a 2-feature
    model σ(Ax + b)). Give its rows invented names and pick 2-3 to follow (`SPOTLIGHT`), so a reader can
    track one row from the first section to the last. Tabulate which example values each section uses and
-   the number it produces, and sketch each section's By-hand trace (2-4 steps of real rows).
+   the number it produces, and sketch each section's worked-example trace (2-4 steps of real rows).
 7. Recommend the split (one article or N parts, 8–14 minutes each on Medium). Respect `parts`,
    `title_hint` and `audience` in `article.config.yaml` unless you argue for a change.
-8. Plan every section: governing equation, one-sentence idea, by-hand numbers, GIF frames
+8. Plan every section: governing equation, one-sentence idea, worked-example numbers, GIF frames
    (one change per frame, the tempting wrong frame first where one exists), interactive panel
    controls, and a "what it cannot do" bridge to the next section. Mark which sections get an
    explainer diagram (comparison, parallel/grouped steps, formula punchline; see
@@ -98,11 +99,15 @@ Run `/build-article` to start.
 - Every number in prose, figures and panels comes from `article/data.py`. Asserts check it two
   ways where possible (brute force, finite differences, exact fractions). The number audit must
   pass.
-- Every section opens with its governing equation.
+- Every section opens with a short scene (`opener`, one to three sentences): someone in the room asks
+  the question this section answers, in plain words and to "you". Then comes its governing equation.
+  `make check` fails on a section without one.
+- Never write "by hand" or "by-hand" in anything a reader sees (titles, series name, captions, alt
+  text, labels). Say "worked example", "on paper" or "row by row". `make check` fails on it.
 - `medium_credit` appears only as the last line of the Medium markdown, never in any HTML. A
   check enforces this.
 - The Medium import page has no `<pre>`, no scripts and no data: URIs; images use absolute URLs
-  under `site_url`. Medium's importer flattens code blocks, so By-hand blocks are GIFs. A check
+  under `site_url`. Medium's importer flattens code blocks, so worked-example blocks are GIFs. A check
   enforces all four, plus GIFs under `gif.max_mb`.
 - Prose follows `.claude/skills/ai-style-avoided`, `ds-article-utkarsh` and
   `medium-article-utkarsh`. No significance inflation, no "not just X but Y", at most one em

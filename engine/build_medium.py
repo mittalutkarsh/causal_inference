@@ -39,14 +39,14 @@ def main():
         L += ["## The tiny model", ""]
         if P.get("model_fig"): img(P["model_fig"])
         for t in P["model_intro"]: L += [fmt(t), ""]
-        L += [f"Every number below can be changed and recomputed on the companion page: [{SERIES}, part {i}]({page}).", ""]
+        L += [f"You can change any number below and watch the rest recompute on the companion page: [{SERIES}, part {i}]({page}).", ""]
         for s in P["sections"]:
-            L += [f"## {s['title']}", ""]
+            L += [f"## {s['title']}", "", fmt(s["opener"]), ""]
             img(f"eq-p{i}-{s['n']}-{s['id']}", "eq")
             L += [fmt(s["idea"]), ""]
             img(s["fig"])
             for t in s["body"]: L += [fmt(t), ""]
-            L += ["By hand:", "", "```", byhand_text(s), "```", ""]
+            L += ["Worked example:", "", "```", byhand_text(s), "```", ""]
             L += ["Why ML cares: " + fmt(s["why"]), "", "What it cannot do: " + fmt(s["cannot"]), ""]
             L += [f"Try it: [{s['title'].split(':')[0]} on the companion page]({page}#{s['id']})", ""]
         L += ["## Where this leaves us", ""]
@@ -95,20 +95,20 @@ def main():
         process(L, img)   # the business question always comes first
         img(ST.get("fig", M.COMBINED_OG_FIG))
         for t in ST.get("intro", PS[0]["hook"] + PS[0]["model_intro"]): L += [fmt(t), ""]
-        L += [f"Each section below is the short version. The full one, worked step by step with a live panel, is linked at its end; the whole series is at [{SERIES}]({SITE}).", ""]
+        L += [fmt(ST.get("guide", "Each section here tells the short version and ends with a link to the full one, where you can change the numbers and watch them recompute.")) + f" The whole series lives at [{SERIES}]({SITE}).", ""]
         for k, P in enumerate(PS):
             page = f"{SITE}{P['slug']}.html"
             L += [f"## Part {P['n']}: {P['title']}", ""]
             bridge = ST.get("bridges", {}).get(P["n"], [] if k == 0 else P["hook"][:1])
             for t in ([bridge] if isinstance(bridge, str) else bridge): L += [fmt(t), ""]
             for s in P["sections"]:
-                L += [f"### {s['title']}", ""]
+                L += [f"### {s['title']}", "", fmt(s["opener"]), ""]
                 img(f"eq-p{P['n']}-{s['n']}-{s['id']}", "eq")
                 L += [fmt(s["idea"]), ""]
                 img(s["fig"])
                 for t in s.get("story", s["body"][:1]): L += [fmt(t), ""]
-                L += ["By hand:", "", "```", byhand_text(s), "```", ""]
-                L += [f"Worked step by step, with a live panel: [{s['title'].split(':')[0]}]({page}#{s['id']})", ""]
+                L += ["Worked example:", "", "```", byhand_text(s), "```", ""]
+                L += [f"The full version, with a live panel: [{s['title'].split(':')[0]}]({page}#{s['id']})", ""]
         L += ["## Where this leaves us", ""]
         for t in ST.get("closing", PS[-1]["closing"]): L += [fmt(t), ""]
         tags = ST.get("tags", PS[0]["tags"]); L += ["Tags: " + ", ".join(tags), ""]

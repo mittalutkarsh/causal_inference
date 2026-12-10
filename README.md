@@ -1,6 +1,6 @@
 # article-factory
 
-A template repo for by-hand technical articles. You drop source files into `upload_files/`.
+A template repo for worked-example technical articles. You drop source files into `upload_files/`.
 Claude Code plans the article (Phase 1) and, after you say "go", writes it (Phase 2). The
 engine then builds a Medium import page, an interactive companion site and the Medium markdown.
 The article repo is also the site: on every push to `main`, the **Deploy Pages** workflow
@@ -18,20 +18,20 @@ is empty.
 ## Per article
 
 1. **Use this template.** On this repo's page: **Use this template** → Create a new repository
-   (for example `softmax-by-hand`). Make it **public**: Pages on free accounts needs a public repo,
+   (for example `softmax-explained`). Make it **public**: Pages on free accounts needs a public repo,
    and Medium's importer must reach the site. Everything in it is published except what
    `.gitignore` keeps out (`upload_files/`, `work/`, `out/`).
 2. **Turn on Pages.** New repo → Settings → Pages → Source: **GitHub Actions**. Without it the
    first Deploy Pages run fails at `configure-pages`; turn it on and re-run.
 3. **Clone it and set up Python:**
    ```bash
-   git clone https://github.com/<you>/softmax-by-hand.git
-   cd softmax-by-hand
+   git clone https://github.com/<you>/softmax-explained.git
+   cd softmax-explained
    uv venv --seed -p 3.12 .venv     # Homebrew Python refuses pip; make uses .venv when present
    make setup
    ```
 4. **Fill in `article.config.yaml`:**
-   - `site_url`: `https://<you>.github.io/softmax-by-hand/` (it must end with `/`)
+   - `site_url`: `https://<you>.github.io/softmax-explained/` (it must end with `/`)
    - optionally `series_name`, `title_hint`, `parts`, `audience`, `medium_credit`
 5. **Drop the source files into `upload_files/`:** pptx, pdf, docx, html, md, txt, vtt/srt
    transcripts, ipynb, or images. Only material you have the right to publish; no work or
@@ -45,10 +45,10 @@ is empty.
    minute after Deploy Pages finishes.
 9. **Import into Medium.** Open Medium's **Import a story** page (`https://medium.com/p/import`,
    also under your Stories) and paste `<site_url>medium/story-v3.html`. That is the whole series
-   as one story: each section is short (equation, idea, figure, a paragraph, the By-hand block)
+   as one story: each section is short (equation, idea, figure, a paragraph, the worked-example block)
    and ends with a link to its full version on the site, with the live panel. The single parts
    are at `<site_url>medium/part-N-<topic>-v3.html` if you'd rather publish them one by one.
-   Every "By hand" block that is a trace (real rows of the named running example, step by step) is an
+   Every worked-example block that is a trace (real rows of the named running example, step by step) is an
    animated GIF there, and a step-through table on the site where hovering a computed cell lights its inputs.
    Every article opens with its business question and an end-to-end process diagram (`meta.CASE`, `meta.ARCH`):
    a GIF that walks the naive and the careful path on Medium, and a Step / Play-all diagram plus a "You are here"
@@ -115,7 +115,7 @@ Replace them with repo paths (`.claude/skills/...`, `out/`, `upload_files/`).
 |---|---|
 | `make setup` | install Python packages and headless Chromium |
 | `make ingest` | `upload_files/` → `work/sources/` (text) and `manifest.json` |
-| `make build` | `article/` → `out/`: GIFs, equations, By-hand blocks, Medium markdown, site, import pages |
+| `make build` | `article/` → `out/`: GIFs, equations, worked-example blocks, Medium markdown, site, import pages |
 | `make check` | number audit, credit only in the markdown, import-page rules, alt text, process map (spec and layout), GIF size, originality, library material kept out, prose lint, voice (sentence length, filler, captions), browser tests. Practices: `docs/figure-practices.md` |
 | `make example` | copy `examples/math-for-ml/` into `article/` and build it. It refuses if `article/` holds a different article (`FORCE=1` overrides) |
 | `make library SRC=<file> [SLUG=name]` | reference file → `library/<slug>/` (research only, never published) |

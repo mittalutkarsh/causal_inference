@@ -1,4 +1,4 @@
-"""'By hand' as a trace: the running example's real rows, step by step.
+"""The worked example as a trace: the running example's real rows, step by step.
 
 A section may carry trace=dict(title=..., steps=[step, ...]) instead of a text byhand. Each step:
   cap     one or two sentences ({placeholders} from data.V)
@@ -50,7 +50,7 @@ def alt(tr):
              for k, st in enumerate(tr["steps"], 1)]
     names = sorted({str(r[0]) for st in tr["steps"] for r in st["rows"]} & _spot())
     who = f" Rows for {', '.join(names)} are highlighted." if names else ""
-    return f"Worked by hand, {_v(tr['title'])}, in {len(parts)} steps.{who} " + " ".join(parts)
+    return f"Worked example, {_v(tr['title'])}, in {len(parts)} steps.{who} " + " ".join(parts)
 
 def gif(tr, path):
     """One frame per step, all frames the same size; layout in px at the reference 100 dpi."""
@@ -62,7 +62,7 @@ def gif(tr, path):
     for k, st in enumerate(steps):
         fig = plt.figure(figsize=(14, H / 100), dpi=S.DPI)
         y = lambda px: 1 - px / H; x = lambda px: px / 1400
-        fig.text(x(40), y(38), "By hand · " + _v(tr["title"]), fontsize=27, fontfamily=S.SERIF, fontweight="bold", color=S.INK, va="center")
+        fig.text(x(40), y(38), "Worked example · " + _v(tr["title"]), fontsize=27, fontfamily=S.SERIF, fontweight="bold", color=S.INK, va="center")
         for i in range(len(steps)):
             fig.patches.append(Ellipse((x(1360 - (len(steps) - 1 - i) * 30), y(38)), 18 / 1400, 18 / H, transform=fig.transFigure,
                                        color=S.AMBER if i == k else S.GRID))
@@ -118,4 +118,4 @@ def story_html(tr, fmt):
     ctl = (f'<div class="ctl"><button type="button" class="prev" aria-label="Previous step">← Back</button><button type="button" class="next" aria-label="Next step">Next →</button>'
            f'<div class="dots" aria-hidden="true">{dots}</div><span class="count" aria-live="polite"></span><button type="button" class="all" aria-pressed="false">Show all steps</button></div>') if n > 1 else ""
     title = html.escape(_v(tr["title"]))
-    return f'<div class="lab">By hand · {title}</div><figure class="story trace" tabindex="0" aria-label="By hand, {title}: step-through tables">{"".join(fr)}{ctl}</figure>'
+    return f'<div class="lab">Worked example · {title}</div><figure class="story trace" tabindex="0" aria-label="Worked example, {title}: step-through tables">{"".join(fr)}{ctl}</figure>'

@@ -11,10 +11,10 @@ TOPICS = [
  ("Part 3", "Controls that help or hurt", ["Bad controls", "Standard errors", "Residuals", "Interactions"]),
 ]
 COMBINED_TITLE = f"{SERIES}: What a Regression Coefficient Means, Worked on Twelve Users"
-COMBINED_SUB = "Selection bias, overlap, regression weights, the omitted-variable formula, bad controls, standard errors and interactions, every number computed by hand on one push-notification launch."
+COMBINED_SUB = "Selection bias, overlap, regression weights, the omitted-variable formula, bad controls, standard errors and interactions, every number computed on one push-notification launch."
 COMBINED_OG_FIG = "fig-p1-01-users"
 INDEX_KICKER = "A three-part series"
-INDEX_DESC = "Causal inference with regression, worked by hand on twelve users and one push-notification launch."
+INDEX_DESC = "Causal inference with regression, worked on twelve users and one push-notification launch."
 INDEX_SUB = "What a regression coefficient means, when it is a causal effect, and which controls help or hurt, worked on twelve users you can check with a pencil."
 INDEX_FIG = "fig-p1-01-users"
 INDEX_LEAD = "Twelve users, one push-notification launch. The naive gap says pushes cost {naive} sessions a week; a regression with device controls says they add {b_dev}; adding pre-launch heavy use gives {b_long}; adding pushes opened gives {b_bad}. Each part of the series explains one of those moves."
@@ -41,16 +41,17 @@ AUDIT_ALLOW = ["0.75", "1.5", "1.50", "2.25", "4.5", "5.5", "95", "100", "1200",
 # The whole series as ONE Medium story (medium/story-vN.html); each section links to its full version on the site.
 STORY = dict(
     title="Push Users Used the App Less. That Doesn't Mean the Push Hurt.",
-    subtitle="A product review, a slide that says pushes hurt, and twelve users who say otherwise. Selection bias, regression weights, omitted variables and bad controls, worked by hand.",
+    subtitle="A product review, a slide that says pushes hurt, and twelve users who say otherwise. Selection bias, regression weights, omitted variables and bad controls, checked on every row.",
     intro=[
-        "Two numbers came out of that week: the slide's {naive}, and a regression with a device control that flips the sign to {b_dev} sessions a week. Both come from the same twelve rows, and neither is the effect yet.",
-        "This story works through that disagreement by hand, in three steps. First, where the naive gap goes wrong and what a regression with controls is really averaging. Then, when that average deserves to be called an effect. Last, which controls help the estimate and which quietly break it.",
-        "The data: twelve users, one week after launch. Each has a device (4 on iOS, 6 on Android, 2 on the web), a yes-or-no for push notifications and a count of sessions that week. Web users can't receive pushes at all. Two more columns arrive later: how many of the two months before launch each user spent as a heavy user, and how many pushes they opened this week. The first was fixed before anyone saw the opt-in prompt; the second exists only because of the pushes. That difference decides whether a column belongs in a regression.",
-        "Each user has a name so you can follow them through every By-hand table. Three are tinted blue throughout: Ava, the one iOS user with pushes; Eli, an Android user with pushes; and Kai, a web user who can't get them.",
+        "By Tuesday there were two numbers going around. The slide said pushes cost {naive_abs} sessions a week. An analyst who controlled for device said they added {b_dev}. Both came from the same twelve users, so at least one of them answers a different question than the room thinks.",
+        "This story settles it in three moves. First you check what each number is actually averaging. Then you ask what would have to be true for either one to count as the effect of a push. Last, you sort the extra columns people want to add into the ones that help and the ones that quietly break the answer.",
+        "Here is everything the team has. Twelve users, one week after launch: four on iOS, six on Android and two on the web, where pushes don't exist. For each one you know whether they opted in and how many sessions they had. Two more columns show up as the story goes on. One records how heavily each user used the app in the two months before launch, so it was fixed before anyone saw the opt-in prompt. The other counts the pushes each user opened, which exists only because of the pushes. That difference decides which column belongs in the model.",
+        "Every user has a name, so you can follow the same people from the slide to the final decision. Three come up again and again, tinted blue: Ava, the only iOS user with pushes; Eli, an Android user with pushes; and Kai, on the web, who can't get pushes at all.",
     ],
+    guide="Each section tells the short version and links to the full one, where you can change any number and watch the rest follow.",
     bridges={
-        2: ["That {b_dev} is a careful comparison, but a comparison is not yet an effect. The next four sections ask what has to be true for it to be one, and put an exact number on what goes wrong when it isn't."],
-        3: ["Adding U made the estimate more believable. Not every control does. Add one more column, the number of pushes each user opened, and the coefficient turns into {b_bad}: pushes now appear to cost a session."],
+        2: ["The analyst's {b_dev} is a careful comparison, and the growth lead's next question is the right one: is it the effect? The next four sections say what has to be true for that, and put an exact number on what goes wrong when it isn't."],
+        3: ["Adding heavy use made the estimate more believable, so someone reaches for another control: the number of pushes each user opened. The coefficient turns into {b_bad}, and pushes suddenly appear to cost a session."],
     },
     closing=[
         "Four numbers came out of the same twelve rows: {naive} from the raw gap, {b_dev} after controlling for device, {b_long} after adding heavy use before launch, and {b_bad} after a control that never belonged in the model. Only {b_long} compares like with like and is free of the confounder we could measure, and even it rests on an assumption you argue for rather than one the data proves.",
@@ -62,7 +63,7 @@ STORY = dict(
     tags=["Causal Inference", "Data Science", "Statistics", "Regression", "AB Testing"],
 )
 
-SPOTLIGHT = ["Ava", "Eli", "Kai"]   # tinted in every By-hand table: iOS push user, Android push user, web user
+SPOTLIGHT = ["Ava", "Eli", "Kai"]   # tinted in every worked-example table: iOS push user, Android push user, web user
 AUDIT_ALLOW = AUDIT_ALLOW + TRACE_NUMBERS   # table cells are computed in traces.py from data.py
 
 # The business question and the end-to-end process (engine/arch.py): site stepper, per-section map, Medium GIF.

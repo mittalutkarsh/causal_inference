@@ -72,11 +72,11 @@ def page(P):
         svg = re.sub(r'(xlink:href|href)="#([^"]+)"', lambda m: f'{m.group(1)}="#{pre}{m.group(2)}"', svg)
         svg = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{pre}{m.group(1)})', svg)
         svg = svg.replace('role="img"', f'role="img" aria-label="{html.escape(s["eq_alt"])}"', 1)
-        o.append(f'<section id="{s["id"]}"><h2>{html.escape(s["title"])}</h2>{here(s["id"])}<div class="eqblock">{svg}</div><p class="idea">{fmt(s["idea"])}</p>')
+        o.append(f'<section id="{s["id"]}"><h2>{html.escape(s["title"])}</h2><p class="opener">{fmt(s["opener"])}</p>{here(s["id"])}<div class="eqblock">{svg}</div><p class="idea">{fmt(s["idea"])}</p>')
         o.append(story(s["fig"], FIGS[s["fig"]]["alt"]))
         o += [f"<p>{fmt(t)}</p>" for t in s["body"]]
         o.append(f'<div id="w-{s["widget"]}"></div>')
-        o.append(trace.story_html(s["trace"], fmt) if s.get("trace") else f'<div class="lab">By hand</div><pre>{html.escape(s["byhand"])}</pre>')
+        o.append(trace.story_html(s["trace"], fmt) if s.get("trace") else f'<div class="lab">Worked example</div><pre>{html.escape(s["byhand"])}</pre>')
         o.append(f'<p class="why"><b>Why ML cares.</b> {fmt(s["why"])}</p><p class="cannot"><b>What it cannot do.</b> {fmt(s["cannot"])}</p></section>')
     o.append('<section id="next"><h2>Where this leaves us</h2>')
     if P.get("closing_fig"): o.append(story(P["closing_fig"], FIGS[P["closing_fig"]]["alt"]))

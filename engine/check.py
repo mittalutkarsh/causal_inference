@@ -111,7 +111,8 @@ def main(browser=True):
     secs = [x["id"] for i in parts() for x in importlib.import_module(f"content_p{i}").PART["sections"]]
     results["process map"] = (arch.validate(meta.ARCH, secs) if getattr(meta, "ARCH", None) else []) + \
         ([] if getattr(meta, "ARCH", None) or not getattr(meta, "CASE", None) else ["CASE without ARCH"])   # every section lights a box
-    results["hook"] = arch.validate_case(getattr(meta, "CASE", None))   # hook, stakes, punch, question type and rung open every article
+    results["hook"] = arch.validate_case(getattr(meta, "CASE", None)) + \
+        arch.validate_openers([x for i in parts() for x in importlib.import_module(f"content_p{i}").PART["sections"]])   # hook, stakes, punch, question type and rung open every article
     big = [(g, os.path.getsize(g) / 1e6) for g in sorted(glob.glob("out/site/gifs/*.gif"))]
     results["gif size"] = [f"{g}: {mb:.2f} MB > gif.max_mb {GIF_MAX_MB:g}" for g, mb in big if mb > GIF_MAX_MB] + ([] if big else ["no GIFs in out/site/gifs/"])
     from . import look
@@ -132,7 +133,7 @@ def main(browser=True):
     pages = [p for p in imports if os.path.basename(p).startswith(("part-", "story-"))]
     print("== prose lint"); results["prose lint"] = lint_prose(pages)
     from . import voice
-    print("== voice"); results["voice"] = voice.lint(pages)[0]   # sentence length, filler openers, intensifiers, caption length
+    print("== voice"); results["voice"] = voice.lint(pages)[0] + voice.banned(htmls + mds)   # sentence length, filler openers, intensifiers, caption length
     if browser:
         from . import test_site
         print("== browser tests"); results["browser"] = test_site.main()

@@ -19,6 +19,10 @@ Then the **business case**, in the order a decision-maker reads it: who is askin
 what it is worth, how it is measured, what data exists, and last the question stated precisely (for an effect
 question, "if we did X for a user, how much would Y change?").
 
+Every section then opens the same way, with an `opener`: one to three sentences in which someone in that room asks the
+question the section answers ("The growth lead asks the obvious follow-up…"). The equation and the mechanics come
+after it. **[check: hook]**
+
 Then a card names the question type (prediction, effect, targeting or root cause) and the rung of Pearl's Ladder of
 Causation (seeing, doing, imagining), so a reader knows which tools apply before the first section. The end-to-end
 diagram starts at the claim and ends at the punch and the decision. **[check: hook]**

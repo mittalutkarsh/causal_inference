@@ -12,6 +12,23 @@ FILLER = [r"^Importantly,", r"^Interestingly,", r"^Notably,", r"^Crucially,", r"
 RATES = {"significantly": 0.6, "novel": 0.3, "very": 1.5, "really": 0.6, "simply": 1.0}   # max per 1,000 words
 
 
+BANNED = [r"\bby[- ]hand\b"]   # the author's rule: never in reader-facing text
+
+def banned(paths):
+    """Banned phrases in the visible text of every page and Medium file (image paths, URLs and code names excluded)."""
+    from bs4 import BeautifulSoup
+    bad = []
+    for path in paths:
+        raw = open(path, encoding="utf-8").read()
+        if path.endswith(".html"):
+            soup = BeautifulSoup(raw, "html.parser")
+            for e in soup.select("script, style"): e.decompose()
+            raw = soup.get_text(" ") + " " + " ".join(v for t in soup.find_all(True) for k, v in t.attrs.items() if k in ("alt", "aria-label", "title", "content") and isinstance(v, str))
+        else: raw = re.sub(r"\]\([^)]*\)|https?://\S+", " ", raw)
+        bad += [f"{path}: banned phrase {m.group(0)!r}" for p in BANNED for m in [re.search(p, raw, re.I)] if m]
+    return bad
+
+
 def texts(path):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(open(path, encoding="utf-8").read(), "html.parser")

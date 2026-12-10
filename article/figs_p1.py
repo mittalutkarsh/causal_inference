@@ -11,7 +11,7 @@ from figs_common import user, DEV_COL
 ROWS = {d: [i for i in range(N) if DEV[i] == d] for d in DEVICES}
 
 def f_users():
-    caps = ["Twelve users on three devices; Ava, Eli and Kai come back in every By-hand table", f"Four turned push notifications on: 1 on iOS, 3 on Android",
+    caps = ["Twelve users on three devices; Ava, Eli and Kai come back in every worked example", f"Four turned push notifications on: 1 on iOS, 3 on Android",
             "The number in each circle is sessions this week", "Web users can't receive pushes, so none of them is a push user"]
     def draw(fig, k):
         ax = blank_ax(fig, (0.04, 0.06, 0.92, 0.74), xr=(0, 16), yr=(0, 8))
@@ -20,7 +20,7 @@ def f_users():
             ax.text(1.9, y, d, fontsize=28, ha="right", va="center", color=DEV_COL[d], fontweight="bold")
             for j, i in enumerate(ROWS[d]):
                 user(ax, 3.0 + j * 1.25, y, i, show_y=k >= 2, push_fill=k >= 1)
-                sp = NAMES[i] in SPOTLIGHT   # the three users every By-hand table follows
+                sp = NAMES[i] in SPOTLIGHT   # the three users every worked example follows
                 ax.text(3.0 + j * 1.25, y - 0.72, NAMES[i], fontsize=18, ha="center", va="center", color=S.BLUE if sp else S.MUTED, fontweight="bold" if sp else "normal")
             if k >= 3 and d == "Web":
                 ax.text(3.0 + 2 * 1.25 + 0.5, y, "no push possible on the web", fontsize=22, va="center", color=S.PURPLE)

@@ -1,6 +1,6 @@
 """Static, script-free pages for Medium's 'Import a story'. Built from the Medium markdown.
 Images use absolute URLs on the GitHub Pages site. The credit line is left out (it never goes in HTML);
-it is added by hand in Medium after import. Only the -v{IMPORT_V} pages are written: By-hand blocks are GIFs,
+it is added by hand in Medium after import. Only the -v{IMPORT_V} pages are written: worked-example blocks are GIFs,
 because Medium's importer flattens <pre>. One page per part, plus story-v{IMPORT_V}.html: the whole series as one
 coherent story whose sections link to their full versions on the companion site."""
 import re, html, os, glob, shutil, json
@@ -9,7 +9,7 @@ from .config import SITE, GIF_W, IMPORT_V
 OUT = "out/site"
 
 def codeblock(lines):
-    """Intermediate only: to_v3 replaces every <pre> with its By-hand GIF."""
+    """Intermediate only: to_v3 replaces every <pre> with its worked-example GIF."""
     out = []
     for ln in lines:
         e = html.escape(ln)
@@ -63,7 +63,7 @@ def main():
             fid = next(it); alt = html.escape(BH[fid]["alt"])
             return f'<figure><img src="{SITE}gifs/{fid}.gif" alt="{alt}" width="{GIF_W}"></figure>'
         out = re.sub(r"<pre>.*?</pre>", rep, src, flags=re.S)
-        out = out.replace("<p>By hand:</p>", "")
+        out = out.replace("<p>Worked example:</p>", "")
         assert "<pre" not in out and next(it, None) is None
         return out
 

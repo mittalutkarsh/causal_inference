@@ -102,6 +102,10 @@ def hook_html(C, fmt):
             f'<div class="qtype"><div class="kick">What kind of question this is</div><div class="qcols">{cols}</div>'
             f'<div class="rungs">{rungs}</div><div class="qsrc">{html.escape(RUNG_SRC)}</div></div>')
 
+def validate_openers(sections):
+    """Every section opens with a short scene before its equation (CLAUDE.md, Rules)."""
+    return [f"section {s['id']}: no opener" for s in sections if not s.get("opener")]
+
 def validate_case(C):
     """The opening every article needs: hook, stakes, punch, a known question type and rung."""
     if not C: return []

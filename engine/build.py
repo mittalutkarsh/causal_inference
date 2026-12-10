@@ -1,4 +1,4 @@
-"""python -m engine.build : article/ -> out/ (GIFs, equations, By-hand GIFs, Medium markdown, site, import pages)."""
+"""python -m engine.build : article/ -> out/ (GIFs, equations, worked-example GIFs, Medium markdown, site, import pages)."""
 import os, shutil, sys
 from .config import ROOT, ARTICLE, parts
 

@@ -1,16 +1,16 @@
 # Part 2 text. Numbers come from data.V through {placeholders}. Written for this series in the author's own words and example.
-from traces import TR   # 'By hand': real rows of the named users, computed from data.py
+from traces import TR   # worked examples: real rows of the named users, computed from data.py
 PART = dict(
  n=2, slug="part-2-when-causal", title="When Is a Regression Coefficient a Causal Effect?",
- subtitle="Causal Inference, by Hand (part 2 of 3): randomisation, conditional independence, the omitted-variable formula, and how to sign a bias you can't measure.",
+ subtitle="Causal Inference, Row by Row (part 2 of 3): randomisation, conditional independence, the omitted-variable formula, and how to sign a bias you can't measure.",
  tags=["Causal Inference", "Data Science", "Statistics", "Econometrics", "Machine Learning"],
  hook=[
-  "Part 1 ended with a push coefficient of {b_dev}: within each device, push users had more sessions, and regression averaged the device gaps with weights n·p·(1 − p). That number is a careful comparison. It is not yet an effect.",
-  "This part asks what has to be true for it to be one, and what happens when that fails. The answer comes with a formula that turns a vague worry (\"maybe heavy users opt in more\") into an exact number: the bias equals how much the missing variable moves with treatment, times how much it moves the outcome.",
+  "Part 1 ended with the analyst's {b_dev}: inside each device, push users had more sessions, and regression averaged those gaps with weights n·p·(1 − p). That is a careful comparison. The growth lead still wants to know whether it is the effect.",
+  "This part answers that. It names what has to be true for {b_dev} to be an effect, and it turns the room's vague worry, \"maybe heavy users just opted in more\", into an exact number you can check.",
  ],
  model_intro=[
-  "The same twelve users. One new column: U, the number of the two months before launch in which the user was a heavy user (0, 1 or 2). It was recorded before the opt-in prompt appeared, so pushes can't have changed it.",
-  "Push users had U = {u1} on average; everyone else had U = {u0}. Heavy users opted in more. If heavy users also have more sessions for reasons unrelated to pushes, part 1's {b_dev} is carrying some of that.",
+  "Same twelve users, one new column. U counts how many of the two months before launch each user spent as a heavy user (0, 1 or 2). It was recorded before anyone saw the opt-in prompt, so pushes can't have changed it.",
+  "Push users had U = {u1} on average; everyone else had U = {u0}. So heavy users did opt in more. If heavy users also open the app more for reasons that have nothing to do with pushes, part 1's {b_dev} is carrying some of that.",
  ],
  closing=[
   "The coefficient is causal when, after the controls, treatment is as good as random. A coin flip guarantees it; without one, it is an assumption you argue for. When a confounder is missing, the omitted-variable formula says by how much the estimate moves: here {b_short} − {b_long} = {pi} × {gamma}. When it can't be measured, the signs of the two pieces still say which way you are wrong.",
@@ -20,6 +20,7 @@ PART = dict(
  ],
  sections=[
  dict(id="experiment", n="06", title="What a coin flip buys",
+  opener="The growth lead asks what it would take to stop arguing. The short answer is a coin flip: let chance decide who gets pushes, and see what that buys you.",
   eq=[r"$T\perp(Y_0,Y_1)\;\Rightarrow\;\bar{Y}_1-\bar{Y}_0\;\to\;\mathrm{ATE}$"],
   eq_alt="If treatment T is independent of the potential outcomes Y0 and Y1, the difference in means converges to the average treatment effect.",
   idea="Randomising push makes the opt-in share the same everywhere, so selection bias disappears and the weights stop surprising you.",
@@ -35,6 +36,7 @@ PART = dict(
   cannot="Most data was not randomised. We need a weaker condition that can hold after controls, and a way to see what goes wrong when it fails.",
   widget="experiment"),
  dict(id="confounders", n="07", title="Conditional independence, and what makes a confounder",
+  opener="Without an experiment, the {b_dev} is only as good as one assumption. Someone raises the worry that sinks most analyses like this one: maybe the users who opted in were heavier users to begin with.",
   eq=[r"$T\perp(Y_0,Y_1)\mid X$"],
   eq_alt="Treatment T is independent of the potential outcomes Y0 and Y1 given the controls X.",
   idea="After the controls, treatment must be as good as random; a variable breaks that only if it moves both treatment and outcome.",
@@ -50,6 +52,7 @@ PART = dict(
   cannot="The graph says whether there is bias, not how much. The omitted-variable formula gives the amount.",
   widget="graphs"),
  dict(id="ovb", n="08", title="The omitted-variable formula, computed",
+  opener="You pull one more column, how heavily each user used the app before launch, and refit. The push coefficient moves, and the size of the move has an exact formula you can check on the rows.",
   eq=[r"$\beta_{\mathrm{short}}-\beta_{\mathrm{long}}=\pi\cdot\gamma\qquad 2.0-0.5=1.0\times1.5$"],
   eq_alt="Beta short minus beta long equals pi times gamma; here 2.0 minus 0.5 equals 1.0 times 1.5.",
   idea="Leaving out a confounder shifts the coefficient by (how the confounder moves with treatment) × (how it moves the outcome).",
@@ -65,6 +68,7 @@ PART = dict(
   cannot="The formula measures the bias of a confounder after you've measured it. The next section uses its signs for confounders you can't measure.",
   widget="ovb"),
  dict(id="signs", n="09", title="Signing a bias you can't measure",
+  opener="There is always a column you don't have. The PM suspects home-screen placement matters, and nobody logged it. You can't measure that bias, but you can often tell which way it points.",
   eq=[r"$\mathrm{sign}(\beta_{\mathrm{short}}-\beta_{\mathrm{long}})=\mathrm{sign}(\pi)\cdot\mathrm{sign}(\gamma)$"],
   eq_alt="The sign of the bias equals the sign of pi times the sign of gamma.",
   idea="Even without the data, the signs of π and γ tell you whether your estimate is too high or too low.",

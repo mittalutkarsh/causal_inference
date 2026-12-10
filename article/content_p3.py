@@ -1,16 +1,16 @@
 # Part 3 text. Numbers come from data.V through {placeholders}. Written for this series in the author's own words and example.
-from traces import TR   # 'By hand': real rows of the named users, computed from data.py
+from traces import TR   # worked examples: real rows of the named users, computed from data.py
 PART = dict(
  n=3, slug="part-3-controls", title="Which Controls Help Your Estimate, and Which Ones Hurt It?",
- subtitle="Causal Inference, by Hand (part 3 of 3): post-treatment controls, standard errors, what residuals can and can't show, and effects that differ by group.",
+ subtitle="Causal Inference, Row by Row (part 3 of 3): post-treatment controls, standard errors, what residuals can and can't show, and effects that differ by group.",
  tags=["Causal Inference", "Data Science", "Statistics", "AB Testing", "Machine Learning"],
  hook=[
-  "\"Add more controls\" sounds like the safe default. In part 2, adding pre-launch heavy use moved the push coefficient from {b_short} to a more believable {b_long}. Add one more column, the number of pushes each user opened, and the coefficient becomes {b_bad}: pushes now appear to cost a session.",
-  "This part sorts controls by what they do to the estimate and to its precision, then checks what residuals can tell you and what a single average hides.",
+  "\"Just add more controls\" sounds like the safe move, and in part 2 it worked: adding pre-launch heavy use took the push coefficient from {b_short} to a more believable {b_long}. Then someone adds the number of pushes each user opened, and the coefficient becomes {b_bad}. Now pushes appear to cost a session.",
+  "This part sorts controls by what they do to the estimate and to how sure you can be of it. Then it checks what residuals can tell you, and what a single average hides from the iOS team.",
  ],
  model_intro=[
-  "The same twelve users, now with all five columns: device, push, sessions, U (heavy months before launch) and M, the number of pushes opened this week. M is zero for everyone without pushes, because there was nothing to open.",
-  "The reference model from part 2 is sessions on device, push and U, with a push coefficient of {b_long}.",
+  "Same twelve users, now with all five columns: device, push, sessions, U (heavy months before launch) and M, the pushes each user opened this week. M is zero for everyone without pushes, because there was nothing to open.",
+  "The model to beat is the one from part 2: sessions on device, push and U, with a push coefficient of {b_long}.",
  ],
  closing=[
   "The checklist this series leads to, in the order I'd use it on a real analysis:",
@@ -21,6 +21,7 @@ PART = dict(
  ],
  sections=[
  dict(id="bad-control", n="10", title="A control that eats the effect",
+  opener="An analyst suggests one more control that looks harmless: how many pushes each user opened. The coefficient flips negative, and the control is what's wrong, not the pushes.",
   eq=[r"$\mathrm{control\ for\ }X\mathrm{\ only\ if\ }X\mathrm{\ was\ fixed\ before\ }T$"],
   eq_alt="Control for a variable X only if X was fixed before treatment T was assigned.",
   idea="Pushes opened is caused by pushes; controlling for it blocks part of the effect and flips the sign to {b_bad}.",
@@ -36,6 +37,7 @@ PART = dict(
   cannot="Good controls change more than the estimate. They also change how sure you can be of it.",
   widget="badcontrol"),
  dict(id="standard-errors", n="11", title="Controls and standard errors",
+  opener="Before the number goes back on a slide, someone asks how sure you are. Controls change that answer too, and not always in the direction you'd hope.",
   eq=[r"$\mathrm{SE}(\hat\beta)=\dfrac{\hat\sigma_e}{\sqrt{n}\;\mathrm{sd}(\tilde{T})}$"],
   eq_alt="The standard error of beta hat equals the residual standard deviation sigma e, divided by the square root of n times the standard deviation of T tilde, the part of the push flag not explained by the other controls.",
   idea="A control helps precision by shrinking the residual noise σ̂ₑ and hurts it by explaining away variation in push, sd(T̃).",
@@ -52,6 +54,7 @@ PART = dict(
   cannot="Standard errors say how noisy the estimate is, not whether a confounder is missing. Residuals are often used for that, with mixed success.",
   widget="se"),
  dict(id="residuals", n="12", title="What residuals can and can't show",
+  opener="A colleague suggests checking the residuals to see whether the model missed anything. Residuals catch some problems and are blind to others, and it pays to know which.",
   eq=[r"$\sum_i e_i\,x_{ij}=0\quad\mathrm{for\ every\ regressor\ }x_j\mathrm{\ in\ the\ model}$"],
   eq_alt="The residuals multiplied by any regressor in the model sum to zero.",
   idea="Residuals are uncorrelated with everything you included by construction, so they can only point at what you left out.",
@@ -67,6 +70,7 @@ PART = dict(
   cannot="One coefficient still describes everyone. If the effect differs by device, a single number hides it.",
   widget="residuals"),
  dict(id="interactions", n="13", title="One average, two effects",
+  opener="The iOS team asks whether one average is fair to them. Their users gained far more from pushes than Android users did, and a single coefficient hides that.",
   eq=[r"$Y=\alpha+\delta_d+\beta\,T+\theta\,(T\times\mathrm{iOS})+\gamma\,U+e$"],
   eq_alt="Sessions equal a constant plus a device shift plus beta times push plus theta times push times the iOS dummy plus gamma times U plus an error.",
   idea="With an interaction, the push effect is {ixu_ios} on iOS and {ixu_and} on Android; the single average of {b_long} described neither.",
@@ -78,7 +82,7 @@ PART = dict(
    "With one iOS push user, the iOS estimate rests on a single person, and nothing here is statistically distinguishable from zero. The structure is still worth seeing: an average effect of {b_long} can sit on top of a clear gain on one platform and a small loss on another, and a team that ships on the average ships both.",
   ],
   trace=TR["interactions"],
-  why="Heterogeneous effects are what targeting models (uplift models, CATE estimators) try to learn. Fitting one interaction by hand shows what they are estimating, and how little data each group may have.",
+  why="Heterogeneous effects are what targeting models (uplift models, CATE estimators) try to learn. Fitting one interaction on twelve rows shows what they are estimating, and how little data each group may have.",
   cannot="This is the last section. The checklist below collects the rules from all three parts.",
   widget="interaction"),
  ])

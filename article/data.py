@@ -1,6 +1,6 @@
 """Single source of truth: the 12-user push-notification example and every number the series uses.
 Every value is computed here and asserted two ways where a second route exists: exact fractions (normal equations
-solved by hand) against numpy least squares, and group-mean arithmetic against regression."""
+solved exactly) against numpy least squares, and group-mean arithmetic against regression."""
 import math
 import numpy as np
 from fractions import Fraction as Fr

@@ -1,18 +1,17 @@
 # Part 1 text. Numbers come from data.V through {placeholders}. Written for this series in the author's own words and example.
-from traces import TR   # 'By hand': real rows of the named users, computed from data.py
+from traces import TR   # worked examples: real rows of the named users, computed from data.py
 PART = dict(
  model_fig="fig-p1-01-users",
  n=1, slug="part-1-weighted-average", title="Why Does Your Regression Say Push Notifications Work?",
- subtitle="Causal Inference, by Hand (part 1 of 3): the naive gap, selection bias, overlap, and why a regression coefficient is a weighted average you probably would not pick.",
+ subtitle="Causal Inference, Row by Row (part 1 of 3): the naive gap, selection bias, overlap, and why a regression coefficient is a weighted average you probably would not pick.",
  tags=["Causal Inference", "Data Science", "Statistics", "Regression", "Machine Learning"],
  hook=[
-  "Two numbers came out of that week: the slide's {naive}, and a regression with a device control that flips the sign to {b_dev} sessions a week. Both come from the same twelve rows, and neither is the effect yet.",
-  "This series works through that disagreement by hand. Every number is small enough to check on paper, and every number is computed from the same twelve users. Part 1 shows where the naive gap goes wrong and what a regression with controls is actually averaging. Part 2 asks when that average deserves to be called an effect. Part 3 is about which controls help and which ones quietly break the estimate.",
+  "By Tuesday there were two numbers going around. The slide said pushes cost {naive_abs} sessions a week. An analyst who controlled for device said they added {b_dev}. Both came from the same twelve users, so at least one of them answers a different question than the room thinks.",
+  "This series settles it on those twelve rows, small enough that you can check every number yourself. Part 1 is about what the two numbers are averaging. Part 2 asks when an average like that deserves to be called an effect. Part 3 sorts the controls people want to add into the ones that help and the ones that break the estimate.",
  ],
  model_intro=[
-  "Twelve users, one week after launch. Each has a device (4 on iOS, 6 on Android, 2 on the web), a yes-or-no for push notifications, and a count of sessions that week. Web users can't receive pushes at all.",
-  "Each user has a name so you can follow them. Three come back in every By-hand table, tinted blue: Ava, the one iOS user with pushes; Eli, an Android user with pushes; and Kai, a web user who can't get them.",
-  "Two more columns come in later parts: how many of the two months before launch each user spent as a heavy user (0, 1 or 2), and how many pushes they opened this week. The first was fixed before anyone saw the opt-in prompt. The second only exists because of the pushes. That difference decides whether a column belongs in a regression.",
+  "Here is everything the team has: twelve users, one week after launch. Four are on iOS, six on Android and two on the web, where pushes don't exist. For each one you know whether they opted in and how many sessions they had.",
+  "Every user has a name so you can follow them from the slide to the decision. Three come up again and again, tinted blue: Ava, the only iOS user with pushes; Eli, an Android user with pushes; and Kai, on the web, who can't get pushes at all.",
  ],
  closing=[
   "Part 1 ends with one number, {b_dev}, and an exact account of where it comes from: two within-device gaps, {tau_ios} and {tau_and}, averaged with weights n·p·(1 − p). Regression did that averaging for us, and the web users dropped out because they offer no comparison.",
@@ -21,6 +20,7 @@ PART = dict(
  ],
  sections=[
  dict(id="naive-gap", n="01", title="The naive gap",
+  opener="Back to Monday's slide. Before you argue with it, check it: the slide is two averages and one subtraction, and on twelve users you can redo it in your head.",
   eq=[r"$\bar{Y}_{\mathrm{push}}-\bar{Y}_{\mathrm{no\ push}}=6.5-8.0=-1.5$"],
   eq_alt="Mean sessions of push users minus mean sessions of the others equals 6.5 minus 8.0, which is minus 1.5.",
   idea="Comparing users who turned pushes on with users who didn't says pushes cost {naive} sessions a week.",
@@ -36,6 +36,7 @@ PART = dict(
   cannot="The gap can't say how much of {naive} is the notification and how much is who chose it. The next section splits it in two.",
   widget="naive"),
  dict(id="selection-bias", n="02", title="Selection bias: the gap has two parts",
+  opener="The growth lead asks the obvious follow-up: if the slide's arithmetic is right, how can it be wrong about the pushes? Because the gap is two things added together, and only one of them is about pushes.",
   eq=[r"$\bar{Y}_{1}-\bar{Y}_{0}=(\bar{Y}_{1}-\bar{Y}_{0|T=1})+(\bar{Y}_{0|T=1}-\bar{Y}_{0})=1.75+(-3.25)$"],
   eq_alt="The naive gap equals the effect on push users, which is their mean minus what they would have had without pushes, plus selection bias, which is what push users would have had without pushes minus the mean of the others.",
   idea="The naive gap is the effect on the push users plus a term that only measures who opted in.",
@@ -51,6 +52,7 @@ PART = dict(
   cannot="The split leaned on one assumption: within a device, push users and others are comparable. Next we make that comparison explicit, device by device.",
   widget="selection"),
  dict(id="like-with-like", n="03", title="Compare like with like",
+  opener="Someone in the room points out that most push users are on Android, where people barely open the app in any week. So compare iOS users with iOS users and Android users with Android users, and see what pushes look like then.",
   eq=[r"$\tau_d=\bar{Y}_{1,d}-\bar{Y}_{0,d}\qquad \tau_{\mathrm{iOS}}=17-13=4,\quad \tau_{\mathrm{Android}}=3-2=1$"],
   eq_alt="The gap within device d is the push mean minus the no-push mean on that device: 17 minus 13 is 4 on iOS, and 3 minus 2 is 1 on Android.",
   idea="Inside each device the gap is positive; the web users can't be compared at all.",
@@ -66,6 +68,7 @@ PART = dict(
   cannot="Two gaps are not one number. Combining them needs a choice of weights, and the obvious choices disagree.",
   widget="strata"),
  dict(id="three-averages", n="04", title="Three ways to combine, and the one regression picks",
+  opener="Now you have two answers, one per device, and the slide has room for one number. There are several honest ways to combine them, and they don't agree.",
   eq=[r"$\beta=\dfrac{\sum_d w_d\,\tau_d}{\sum_d w_d},\qquad w_d=n_d\,p_d\,(1-p_d)$"],
   eq_alt="Beta is the weighted average of the device gaps tau d, with weights w d equal to n d times p d times one minus p d, where n d is the number of users on the device and p d the share who opted in.",
   idea="There are several defensible ways to average {tau_ios} and {tau_and}; regression uses the variance of push inside each device as the weight.",
@@ -81,13 +84,14 @@ PART = dict(
   cannot="We computed {byvar} from group means. The next section shows that a single regression produces the same number, and why the web users don't move it.",
   widget="weights"),
  dict(id="regression", n="05", title="Regression does the averaging for you",
+  opener="The analyst who ran the regression says it settles the question: with device controlled, a push adds {b_dev} sessions. Here is what that coefficient actually averaged, and with which weights.",
   eq=[r"$Y=\alpha+\delta_{\mathrm{iOS}}\,\mathrm{iOS}+\delta_{\mathrm{And}}\,\mathrm{Android}+\beta\,T+e$"],
   eq_alt="Sessions equal a constant, plus a shift for iOS, plus a shift for Android, plus beta times the push flag T, plus an error.",
   idea="A regression of sessions on device dummies and the push flag returns β = {b_dev}, the variance-weighted average, exactly.",
   story=["Fit sessions on device dummies and the push flag and β comes out at {b_dev}, the hand-made weighted average to every decimal. The dummies give each device its own baseline; β is the one shift push adds on top. Drop the web users and β doesn't move: a group with no push users adds nothing to it, and β says nothing about them either."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p1-06-regression",
   body=[
-   "Fit sessions on a constant, one dummy for iOS, one for Android (web is the baseline) and the push flag. The fitted coefficients are α = {a_web}, δ_iOS = {d_ios}, δ_Android = {d_and} and β = {b_dev}. The push coefficient is the number we got by hand in the last section, to every decimal.",
+   "Fit sessions on a constant, one dummy for iOS, one for Android (web is the baseline) and the push flag. The fitted coefficients are α = {a_web}, δ_iOS = {d_ios}, δ_Android = {d_and} and β = {b_dev}. The push coefficient is the number you worked out on the rows in the last section, to every decimal.",
    "The device dummies let each device have its own level of sessions. β is the one shift that push adds on top, shared by all devices. Because the real gaps differ ({tau_ios} and {tau_and}), no single shift fits both; least squares settles on the n·p·(1 − p) average.",
    "The web users set the baseline α = {web0}, the web mean, and do nothing else. Drop them and refit: β stays at {b_dev}. A group with no push users has no comparison to offer, and regression quietly ignores it, which is better than mixing it in, but it also means {b_dev} says nothing about web users.",
   ],

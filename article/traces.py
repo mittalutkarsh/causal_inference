@@ -1,4 +1,4 @@
-"""The 'By hand' traces: the twelve named users' real rows, step by step, one trace per section.
+"""The worked-example traces: the twelve named users' real rows, step by step, one trace per section.
 Every cell is computed here from data.py; nothing is typed. Ava (iOS, push), Eli (Android, push) and Kai (web)
 are meta.SPOTLIGHT and are tinted in every table."""
 import math
@@ -88,7 +88,7 @@ TR = {
        rows=[[d, f2(a), f2(c), f2(a - c)] for d, (a, c) in udiff.items()], hl=[3], src={3: [1, 2]},
        result="U moves with push and with sessions: a confounder")]),
 "ovb": dict(title="the omitted-variable formula", steps=[
-  dict(cap="π by hand: each push user's U against the U of the no-push users on the same device.",
+  dict(cap="π, row by row: each push user's U against the U of the no-push users on the same device.",
        cols=["user", "device", "U", "U, same-device no push", "difference"],
        rows=rows(PUSH, dev, uu, lambda i: f2(u0dev(i)), lambda i: f2(int(U[i]) - u0dev(i))), hl=[4], src={4: [2, 3]},
        result="per device, push users average {pi} more heavy month: π = {pi}"),

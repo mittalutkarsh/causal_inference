@@ -60,6 +60,7 @@ button:hover{border-color:var(--amber)}button:focus-visible,input:focus-visible,
 .trace td.lit{outline:3px solid var(--amber);outline-offset:-3px}.trace td[data-src]{cursor:help}
 .trace .tres{font:700 16px 'Fira Sans',sans-serif;padding:2px 12px 10px}
 section.first{border-top:none;margin-top:8px;padding-top:8px}
+p.opener{font-size:1.06em;margin:6px 0 14px}
 .hook{margin:6px 0 14px}.hook .claim{margin:4px 0 10px;padding:14px 18px;border-left:5px solid var(--red,#c8382e);background:var(--card);font:600 20px/1.45 'Lora',serif}
 .hook .stakes{margin:6px 0;color:var(--muted)}.hook .punch{margin:10px 0 0;font:700 19px/1.5 'Fira Sans',sans-serif}
 .qtype{border:1px solid var(--rule);background:var(--paper);padding:12px 14px;margin:14px 0 22px}
@@ -141,7 +142,7 @@ $$('.arch').forEach(fg=>{
   fg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(k+1);e.preventDefault()}if(e.key==='ArrowLeft'){stop();go(k-1);e.preventDefault()}});
   draw();
 });
-// ---------- by-hand traces: hover or focus a computed cell to light the cells it came from ----------
+// ---------- worked-example traces: hover or focus a computed cell to light the cells it came from ----------
 $$('.trace td[data-src]').forEach(td=>{
   const lit=on=>td.dataset.src.split(' ').forEach(j=>{const c=td.parentElement.children[+j];if(c)c.classList.toggle('lit',on)});
   ['mouseenter','focus'].forEach(e=>td.addEventListener(e,()=>lit(true)));['mouseleave','blur'].forEach(e=>td.addEventListener(e,()=>lit(false)));
