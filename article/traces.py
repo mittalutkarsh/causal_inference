@@ -4,7 +4,7 @@ are meta.SPOTLIGHT and are tinted in every table."""
 import math
 from fractions import Fraction as Fr
 import numpy as np
-from data import (NAMES, DEV, T, Y, U, M, TX, YX, N, C, V, SE, IOS, AND, grp, s, f1, f2, ols_exact, mean)
+from data import (NAMES, DEV, T, Y, U, M, TX, YX, N, C, V, SE, IOS, AND, grp, s, f1, f2, ols_exact, mean, e_long)
 
 idx = lambda cond: [i for i in range(N) if cond(i)]
 PUSH, NOPUSH = idx(lambda i: T[i]), idx(lambda i: not T[i])
@@ -17,6 +17,14 @@ y0 = lambda i: C['mean_dev'][DEV[i]][1]                                         
 udiff = {d: (mean(U[grp[d] & (T == 1)]), mean(U[grp[d] & (T == 0)])) for d in ("iOS", "Android")}
 assert all(a - c == C['pi'] for a, c in udiff.values())                           # π is the same on both devices here
 ios_x = [i for i in range(N) if DEV[i] == "iOS"]
+WHATIF = ", ".join(f"{NAMES[i]} {int(YX[i])}" for i in ios_x if YX[i] != Y[i])   # the iOS rows changed in the coin-flip what-if
+CAST = [NAMES.index(n) for n in ("Ava", "Eli", "Kai")]
+wdev = lambda i: f2(C['w'].get(DEV[i], 0))                                        # web: p = 0, so weight 0
+u0dev = lambda i: mean(U[grp[DEV[i]] & (T == 0)])
+_d = [abs(float(e_long[i])) - abs(float(res[i])) for i in range(N)]   # residual size change when U is added
+_sh, _gr = [NAMES[i] for i in range(N) if _d[i] < -1e-9], [NAMES[i] for i in range(N) if _d[i] > 1e-9]
+SHRINK = ", ".join(_sh[:-1]) + " and " + _sh[-1]; GROW = " and ".join(_gr)
+assert (_sh, _gr) == (["Eli", "Fay", "Hana", "Jo"], ["Ivo"])
 assert mean(YX[[i for i in ios_x if TX[i]]]) - mean(YX[[i for i in ios_x if not TX[i]]]) == C['tau']['iOS']
 
 TR = {
@@ -44,6 +52,9 @@ TR = {
   dict(cap="Web: Kai and Lia can't receive pushes, so there is no one to compare them with.", cols=["user", "push", "sessions"],
        rows=rows(idx(lambda i: DEV[i] == "Web"), tt, yy), result="no push user: no gap (no overlap)")]),
 "three-averages": dict(title="weighting the two gaps", steps=[
+  dict(cap="Each user's device decides how much their lane counts. Kai's web lane has no push user, so p = 0 and its weight is 0.",
+       cols=["user", "device", "push", "lane gap", "lane weight"],
+       rows=rows(CAST, dev, tt, lambda i: s(C['tau'][DEV[i]]) if DEV[i] in C['tau'] else "none", wdev), hl=[4], src={4: [1]}),
   dict(cap="One row per device that has both push and no-push users.", cols=["device", "users n", "share pushed p", "gap"],
        rows=[[d, C['n'][d], s(C['p'][d], 2), s(C['tau'][d])] for d in ("iOS", "Android")]),
   dict(cap="Regression's weight is n × p × (1 − p): largest where pushed and unpushed are evenly split.",
@@ -61,7 +72,7 @@ TR = {
        rows=rows(range(N), dev, lambda i: f1(b[0] + b[1] * int(IOS[i]) + b[2] * int(AND[i])), lambda i: f1(b[3] * int(T[i])), lambda i: f1(fit(i))),
        hl=[4], src={4: [2, 3]}, result="α = {a_web}, δ iOS = {d_ios}, δ Android = {d_and}, β = {b_dev}")]),
 "experiment": dict(title="if a coin had decided", steps=[
-  dict(cap="Suppose a coin gave pushes to two of four iOS users, Ava and Ben, with the same iOS gap.",
+  dict(cap=f"What-if: a coin gives pushes to Ava and Ben. Sessions are made up here ({WHATIF}) so the iOS gap stays the same.",
        cols=["user", "push (coin)", "sessions"], rows=[[NAMES[i], int(TX[i]), int(YX[i])] for i in ios_x], hl=[1],
        result="iOS gap = {tau_ios}, as before"),
   dict(cap="With half pushed on every device, each weight n × ½ × ½ is a quarter of the device's size.",
@@ -77,6 +88,10 @@ TR = {
        rows=[[d, f2(a), f2(c), f2(a - c)] for d, (a, c) in udiff.items()], hl=[3], src={3: [1, 2]},
        result="U moves with push and with sessions: a confounder")]),
 "ovb": dict(title="the omitted-variable formula", steps=[
+  dict(cap="π by hand: each push user's U against the U of the no-push users on the same device.",
+       cols=["user", "device", "U", "U, same-device no push", "difference"],
+       rows=rows(PUSH, dev, uu, lambda i: f2(u0dev(i)), lambda i: f2(int(U[i]) - u0dev(i))), hl=[4], src={4: [2, 3]},
+       result="per device, push users average {pi} more heavy month: π = {pi}"),
   dict(cap="Add U to the regression and the push coefficient falls.", cols=["model", "push β", "U γ"],
        rows=[["device + push", V['b_short'], "–"], ["device + push + U", V['b_long'], V['gamma']]], mark=[(1, 2)]),
   dict(cap="π: how much more U push users have on the same device. γ: sessions per heavy month.",
@@ -96,6 +111,10 @@ TR = {
        cols=["model", "push β", "opened"], rows=[["device + push + U", V['b_long'], "–"], ["+ pushes opened", V['b_bad'], V['g_m']]],
        mark=[(1, 1)], result="push now 'costs' a session: {b_bad}")]),
 "standard-errors": dict(title="what each control does to the SE", steps=[
+  dict(cap=f"The noise is what's left over. Adding U shrinks the residuals of {SHRINK}; only {GROW}'s grows; the rest don't move.",
+       cols=["user", "U", "residual, device", "residual, device + U"],
+       rows=rows(range(N), uu, lambda i: f1(res[i]), lambda i: s(e_long[i], 2)), hl=[3], src={3: [1, 2]},
+       result="noise {sig_dev} → {sig_u}"),
   dict(cap="SE = noise / (√n × push variation left after the controls).",
        cols=["model", "noise", "push variation", "R²", "SE of β"],
        rows=[[k, f"{SE[k]['sig']:.3f}", f"{SE[k]['sdt']:.3f}", f"{SE[k]['r2']:.3f}", f2(SE[k]['se'])] for k in ("none", "device", "device+U")],
