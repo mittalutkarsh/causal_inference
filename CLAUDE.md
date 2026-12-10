@@ -30,6 +30,10 @@ Copy the shapes in `examples/math-for-ml/`; `make build` fails on anything missi
 - `meta.py`: `TOPICS` (roadmap), `COMBINED_TITLE`, `COMBINED_SUB`, `COMBINED_OG_FIG`, `INDEX_*`,
   `CAST`, `FOOTER`, `EMOJI`, `PANELS` (browser-test expectations), `AUDIT_ARRAYS`, `AUDIT_ALLOW`, `SPOTLIGHT`
   (cast names tinted in every trace table);
+- `meta.CASE` (business question, decision at stake, why the obvious analysis fails) and `meta.ARCH` (the end-to-end
+  process: groups, boxes, labelled arrows, 1-2 scenarios of steps, and `where`, the box each section lights).
+  `engine/arch.py` puts the case and a Step / Play-all diagram on the home page and part 1, a "You are here" map in
+  every section, and a GIF of the scenarios in the Medium pages. `make check` fails if a section has no box.
   optional `SANDBOX`, `PHONE_ANCHOR`, and `STORY` (the one-story Medium import, `medium/story-vN.html`):
   `title`, `subtitle`, `fig`, `intro` (paragraphs), `bridges` ({part n: [paragraphs]} opening each
   part), `closing`, `tags`. Each falls back to the combined title or part 1/last part's text.
@@ -56,20 +60,23 @@ Run `/build-article` to start.
 4. Research how the topics are best taught (textbooks, education research, good visual
    explainers), with citations, and say where each principle shows up. If web search is
    unavailable, say so and mark every citation unverified.
-5. Choose ONE running example that every section computes on (in the reference, a 2-feature
+5. Start from the business use case: the question a team asks, the decision it drives, and why the obvious
+   analysis fails. Draw the end-to-end process from question to decision (`ARCH`), with a naive and a careful
+   scenario, and map every section to one box.
+6. Choose ONE running example that every section computes on (in the reference, a 2-feature
    model σ(Ax + b)). Give its rows invented names and pick 2-3 to follow (`SPOTLIGHT`), so a reader can
    track one row from the first section to the last. Tabulate which example values each section uses and
    the number it produces, and sketch each section's By-hand trace (2-4 steps of real rows).
-6. Recommend the split (one article or N parts, 8–14 minutes each on Medium). Respect `parts`,
+7. Recommend the split (one article or N parts, 8–14 minutes each on Medium). Respect `parts`,
    `title_hint` and `audience` in `article.config.yaml` unless you argue for a change.
-7. Plan every section: governing equation, one-sentence idea, by-hand numbers, GIF frames
+8. Plan every section: governing equation, one-sentence idea, by-hand numbers, GIF frames
    (one change per frame, the tempting wrong frame first where one exists), interactive panel
    controls, and a "what it cannot do" bridge to the next section. Mark which sections get an
    explainer diagram (comparison, parallel/grouped steps, formula punchline; see
    `explainer-article-utkarsh`) and plan each section's "Go deeper" list from
    `explainer-article-utkarsh/scripts/go_deeper.py` (alive links only, primary sources first).
-8. Write 3 sample sections in full: one easy, one where intuition fails, one heavy.
-9. Verify every number in Python, then STOP and wait for "go".
+9. Write 3 sample sections in full: one easy, one where intuition fails, one heavy.
+10. Verify every number in Python, then STOP and wait for "go".
 
 **Phase 2: build (only after "go").**
 1. Write `article/` following `examples/math-for-ml/`.

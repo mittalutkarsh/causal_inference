@@ -2,7 +2,7 @@
 originality guard (perceptual hash vs library figures), look-match report (warning), prose lint, browser tests.
 Exits non-zero if anything fails."""
 import glob, hashlib, html, json, os, re, sys
-from .config import ROOT, CREDIT, SITE, GIF_MAX_MB
+from .config import parts, ROOT, CREDIT, SITE, GIF_MAX_MB
 
 def plain(s):
     """Visible text of markdown/HTML, whitespace collapsed, for the credit search."""
@@ -106,6 +106,11 @@ def main(browser=True):
     notes, results["credit"] = check_credit(mds, htmls)
     results["import pages"] = check_import(imports) or ([] if imports else ["no import pages in out/site/medium/"])
     results["alt text"] = check_alt(htmls, mds)
+    import meta, importlib
+    from . import arch
+    secs = [x["id"] for i in parts() for x in importlib.import_module(f"content_p{i}").PART["sections"]]
+    results["process map"] = (arch.validate(meta.ARCH, secs) if getattr(meta, "ARCH", None) else []) + \
+        ([] if getattr(meta, "ARCH", None) or not getattr(meta, "CASE", None) else ["CASE without ARCH"])   # every section lights a box
     big = [(g, os.path.getsize(g) / 1e6) for g in sorted(glob.glob("out/site/gifs/*.gif"))]
     results["gif size"] = [f"{g}: {mb:.2f} MB > gif.max_mb {GIF_MAX_MB:g}" for g, mb in big if mb > GIF_MAX_MB] + ([] if big else ["no GIFs in out/site/gifs/"])
     from . import look

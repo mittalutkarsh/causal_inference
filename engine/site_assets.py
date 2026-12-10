@@ -59,6 +59,32 @@ button:hover{border-color:var(--amber)}button:focus-visible,input:focus-visible,
 .trace .new{background:var(--tint-a)}.trace .mark{background:var(--tint-g);font-weight:700}
 .trace td.lit{outline:3px solid var(--amber);outline-offset:-3px}.trace td[data-src]{cursor:help}
 .trace .tres{font:700 16px 'Fira Sans',sans-serif;padding:2px 12px 10px}
+section.first{border-top:none;margin-top:8px;padding-top:8px}
+.case{border:1px solid var(--rule);background:var(--paper);padding:14px 18px;margin:18px 0}
+.kick{font:600 12px 'Fira Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.case blockquote{margin:6px 0 12px;padding:14px 16px;background:#162033;color:#f2a7b8;font:15.5px/1.6 'Fira Mono','DejaVu Sans Mono',monospace}
+.case .trap{border-left:4px solid var(--blue);background:var(--card);padding:10px 14px;margin-top:10px}.case .trap p{margin:6px 0}
+.arch{border:1px solid var(--rule);background:var(--card);margin:16px 0 22px}
+.arch .ah{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--code);border-bottom:1px solid var(--rule)}
+.arch .ah .kick{margin:0;color:var(--muted)}.arch .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.arch .tab{font:13px 'Fira Mono',monospace}.arch .tab[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.arch .asvg{padding:10px 8px;overflow-x:auto}.archsvg{width:100%;min-width:560px;height:auto;display:block}
+.arch .anote{font:italic 16px Lora,serif;padding:8px 16px 12px;border-top:1px solid var(--rule);min-height:2.2em}
+.arch .actl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--code);border-top:1px solid var(--rule);font:13px 'Fira Mono',monospace}
+.arch .astep{background:var(--ink);color:var(--card)}.arch .alegend{margin-left:auto;color:var(--muted)}
+.lg{display:inline-block;width:11px;height:11px;border:1.5px solid var(--rule);background:var(--card);margin:0 4px 0 10px;vertical-align:-1px}
+.lg.on{border-color:var(--red);background:var(--tint-r)}.lg.done{border-color:var(--green);background:var(--tint-g)}
+.archsvg .ag rect{fill:none;stroke:var(--rule);stroke-dasharray:5 4}.archsvg .ag text{font:12px 'Fira Mono',monospace;fill:var(--muted);letter-spacing:.06em}
+.archsvg .an rect{fill:var(--card);stroke:var(--rule);stroke-width:1.5}.archsvg .an text{font:15px 'Fira Sans',sans-serif;fill:var(--ink);text-anchor:middle}
+.archsvg .an text.sub{font:11.5px 'Fira Mono',monospace;fill:var(--muted)}
+.archsvg .ae path{fill:none;stroke:var(--muted);stroke-width:1.4}.archsvg .ae.dash path{stroke-dasharray:5 4}
+.archsvg .ae text{font:11.5px 'Fira Mono',monospace;fill:var(--muted);text-anchor:middle}.archsvg .lb{fill:var(--card)}
+.archsvg .mk-0{fill:var(--muted)}.archsvg .mk-on{fill:var(--red)}.archsvg .mk-done{fill:var(--green)}
+.archsvg .an.on rect{stroke:var(--red);stroke-width:2.6;fill:var(--tint-r)}.archsvg .an.done rect{stroke:var(--green);stroke-width:2;fill:var(--tint-g)}
+.archsvg .ae.on path{stroke:var(--red);stroke-width:2.4}.archsvg .ae.done path{stroke:var(--green);stroke-width:2}
+.amini{border:1px solid var(--rule);background:var(--paper);padding:8px 10px 4px;margin:0 0 14px}.amini .kick{color:var(--muted);font-size:11px}
+.archsvg.mini{min-width:0;max-width:520px;margin:0 auto}.archsvg.mini .an rect{opacity:.45}.archsvg.mini .an text{opacity:.5}.archsvg.mini .ae{opacity:.35}
+.archsvg.mini .an.here rect{opacity:1;stroke:var(--red);stroke-width:3;fill:var(--tint-r)}.archsvg.mini .an.here text{opacity:1;font-weight:700}
 .plot{width:100%;max-width:380px;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
 .flex{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 footer{margin-top:40px;font:15px 'Fira Sans',sans-serif;color:var(--muted)}
@@ -87,6 +113,22 @@ $$('.story').forEach(st=>{
   if(a)a.addEventListener('click',()=>{st.classList.toggle('all');a.setAttribute('aria-pressed',st.classList.contains('all'))});
   st.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){show(k+1);e.preventDefault()}if(e.key==='ArrowLeft'){show(k-1);e.preventDefault()}});
   show(0);
+});
+// ---------- process stepper: Step / Play all through a scenario; red = this step, green = already passed ----------
+$$('.arch').forEach(fg=>{
+  const S=JSON.parse(fg.dataset.steps), uid=fg.dataset.uid, tabs=$$('.tab',fg), note=$('.anote',fg), cnt=$('.acount',fg); let s=0,k=0,timer=null;
+  const draw=()=>{const st=S[s].steps;$$('.an,.ae',fg).forEach(e=>e.classList.remove('on','done'));
+    st.slice(0,k).forEach((p,j)=>{const c=j===k-1?'on':'done';p.on.forEach(i=>{const e=$('.an[data-id="'+i+'"]',fg);if(e){e.classList.remove('done');e.classList.add(c)}});
+      p.edges.forEach(i=>{const e=$('.ae[data-id="'+i+'"]',fg);if(e){e.classList.remove('done');e.classList.add(c)}})});
+    $$('.ae',fg).forEach(e=>{const c=e.classList.contains('on')?'on':e.classList.contains('done')?'done':'0';$('path',e).setAttribute('marker-end','url(#'+uid+'-'+c+')')});
+    note.textContent=k?st[k-1].note:'Press Step to walk this scenario one move at a time.';cnt.textContent=k+' / '+st.length};
+  const go=i=>{k=Math.max(0,Math.min(S[s].steps.length,i));draw()};
+  const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+  $('.astep',fg).addEventListener('click',()=>{stop();go(k+1)});$('.aback',fg).addEventListener('click',()=>{stop();go(k-1)});
+  $('.aplay',fg).addEventListener('click',()=>{stop();go(0);timer=setInterval(()=>{if(k>=S[s].steps.length)stop();else go(k+1)},1400)});
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{stop();s=i;tabs.forEach((u,j)=>u.setAttribute('aria-pressed',j===i));go(0)}));
+  fg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(k+1);e.preventDefault()}if(e.key==='ArrowLeft'){stop();go(k-1);e.preventDefault()}});
+  draw();
 });
 // ---------- by-hand traces: hover or focus a computed cell to light the cells it came from ----------
 $$('.trace td[data-src]').forEach(td=>{

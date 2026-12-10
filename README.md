@@ -50,6 +50,9 @@ is empty.
    are at `<site_url>medium/part-N-<topic>-v3.html` if you'd rather publish them one by one.
    Every "By hand" block that is a trace (real rows of the named running example, step by step) is an
    animated GIF there, and a step-through table on the site where hovering a computed cell lights its inputs.
+   Every article opens with its business question and an end-to-end process diagram (`meta.CASE`, `meta.ARCH`):
+   a GIF that walks the naive and the careful path on Medium, and a Step / Play-all diagram plus a "You are here"
+   map in every section on the site.
 10. **Paste the credit line.** If `medium_credit` is set, paste it as the last line of the
     Medium story. The import page leaves it out on purpose. You can copy it from the end of
     `out/medium/story-medium.md`.

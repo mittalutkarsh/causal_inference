@@ -10,6 +10,15 @@ def main():
     fmt = lambda t: t.format_map(V)
     N = parts(); last = N[-1]
 
+    import meta as M0
+    def process(L, img):
+        """The business question first, then the end-to-end process GIF (meta.CASE, meta.ARCH)."""
+        C = getattr(M0, "CASE", None)
+        if not C: return
+        L += ["## The business question and the process", "", f"“{fmt(C['question'])}”", "", "Decision at stake: " + fmt(C["decision"]), ""]
+        for t in C.get("trap", []): L += [fmt(t), ""]
+        if getattr(M0, "ARCH", None): img("fig-arch-process")
+
     def build(i):
         P = importlib.import_module(f"content_p{i}").PART; page = f"{SITE}{P['slug']}.html"
         L = [f"# {P['title']}", "", f"## {fmt(P['subtitle'])}", ""]
@@ -21,6 +30,7 @@ def main():
                 fn[0] += 1; cap = f"Figure {i}.{fn[0]}. {meta['caption']}"; L.append(cap)
             else: cap = ""
             L.append(""); paste.append((f"{fid}.gif", alt, cap))
+        if i == N[0]: process(L, img)   # the business question always comes first
         img(f"fig-p{i}-00-roadmap")
         for t in P["hook"]: L += [fmt(t), ""]
         L += ["## The tiny model", ""]
@@ -79,6 +89,7 @@ def main():
                 fn[0] += 1; cap = f"Figure {fn[0]}. {meta['caption']}"; L.append(cap)
             else: cap = ""
             L.append(""); paste.append((f"{fid}.gif", alt, cap))
+        process(L, img)   # the business question always comes first
         img(ST.get("fig", M.COMBINED_OG_FIG))
         for t in ST.get("intro", PS[0]["hook"] + PS[0]["model_intro"]): L += [fmt(t), ""]
         L += [f"Each section below is the short version. The full one, worked step by step with a live panel, is linked at its end; the whole series is at [{SERIES}]({SITE}).", ""]

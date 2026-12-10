@@ -1,7 +1,7 @@
 import json, importlib, base64, html, os, re
 from .config import SERIES, ARTICLE, IMPORT_V, parts      # NOTE: CREDIT is deliberately not imported here
 from .site_assets import CSS, JS
-from . import trace
+from . import trace, arch
 OUT = "out/site"
 uri = lambda p: "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700&family=Fira+Mono&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">'
@@ -29,6 +29,15 @@ def story(fid, alt):
            f'<div class="dots" aria-hidden="true">{dots}</div><span class="count" aria-live="polite"></span><button type="button" class="all" aria-pressed="false">Show all steps</button></div>') if n > 1 else ""
     return f'<figure class="story" tabindex="0" aria-label="{html.escape(F["title"])}: step-through story">{frames}{ctl}</figure>'
 
+def process():
+    """The business question, then the end-to-end process as a stepper (meta.CASE, meta.ARCH); empty if not set."""
+    C, A = getattr(M, "CASE", None), getattr(M, "ARCH", None)
+    return (arch.case_html(C, fmt) if C else "") + (arch.stepper(A) if A else "")
+
+def here(sid):
+    A = getattr(M, "ARCH", None)
+    return arch.mini(A, sid, A["where"][sid]) if A and sid in A.get("where", {}) else ""
+
 def head(title, desc, emoji):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">'
@@ -44,8 +53,9 @@ def page(P):
     i = P["n"]; secs = P["sections"]
     toc = "".join(f'<a href="#{s["id"]}">{s["n"].lstrip("0")} · {html.escape(s["title"].split(":")[0])}</a>' for s in secs)
     o = [head(f'{P["title"]} · {SERIES}, part {i}', P["subtitle"], M.EMOJI),
-         f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary>{series_nav(i)}<div style="height:10px"></div><a href="#model">The tiny model</a>{toc}<a href="#next">Where this leaves us</a></details></nav><main>',
+         f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary>{series_nav(i)}<div style="height:10px"></div>{'<a href="#case">The business question</a>' if i == 1 and getattr(M, "CASE", None) else ""}<a href="#model">The tiny model</a>{toc}<a href="#next">Where this leaves us</a></details></nav><main>',
          f'<header><button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Toggle dark mode">◐ Theme</button><div class="kicker">{SERIES} · part {i} of {NP}</div><h1>{html.escape(P["title"])}</h1><p class="sub">{fmt(P["subtitle"])}</p></header>',
+         f'<section id="case" class="first"><h2>The business question and the process</h2>{process()}</section>' if i == 1 and getattr(M, "CASE", None) else "",
          story(f"fig-p{i}-00-roadmap", FIGS[f"fig-p{i}-00-roadmap"]["alt"])]
     o += [f"<p>{fmt(t)}</p>" for t in P["hook"]]
     o.append('<section id="model"><h2>The tiny model</h2>')
@@ -57,7 +67,7 @@ def page(P):
         svg = re.sub(r'(xlink:href|href)="#([^"]+)"', lambda m: f'{m.group(1)}="#{pre}{m.group(2)}"', svg)
         svg = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{pre}{m.group(1)})', svg)
         svg = svg.replace('role="img"', f'role="img" aria-label="{html.escape(s["eq_alt"])}"', 1)
-        o.append(f'<section id="{s["id"]}"><h2>{html.escape(s["title"])}</h2><div class="eqblock">{svg}</div><p class="idea">{fmt(s["idea"])}</p>')
+        o.append(f'<section id="{s["id"]}"><h2>{html.escape(s["title"])}</h2>{here(s["id"])}<div class="eqblock">{svg}</div><p class="idea">{fmt(s["idea"])}</p>')
         o.append(story(s["fig"], FIGS[s["fig"]]["alt"]))
         o += [f"<p>{fmt(t)}</p>" for t in s["body"]]
         o.append(f'<div id="w-{s["widget"]}"></div>')
@@ -77,6 +87,7 @@ def index():
     o = [head(SERIES, M.INDEX_DESC, M.EMOJI),
          f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Series</summary>{series_nav(0)}</details></nav><main>',
          f'<header><button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Toggle dark mode">◐ Theme</button><div class="kicker">{html.escape(M.INDEX_KICKER)}</div><h1>{SERIES}</h1><p class="sub">{html.escape(M.INDEX_SUB)}</p></header>',
+         process(),
          story(M.INDEX_FIG, FIGS[M.INDEX_FIG]["alt"]),
          f"<p>{fmt(M.INDEX_LEAD)}</p>"]
     for P in PARTS:

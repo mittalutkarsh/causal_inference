@@ -31,6 +31,10 @@ def main():
                           st.query_selector(".next").click(); on = st.eval_on_selector_all(".frame", "els=>els.findIndex(e=>e.classList.contains('on'))")
                           st.focus(); pg.keyboard.press("ArrowRight"); on2 = st.eval_on_selector_all(".frame", "els=>els.findIndex(e=>e.classList.contains('on'))")
                           if on != 1 or on2 != 2 and n > 2: res["story_fail"].append(f"{f}: {on},{on2}")
+                  for fg in pg.query_selector_all(".arch")[:1]:   # process stepper: Step lights a box, Back clears it
+                      fg.query_selector(".astep").click(); n1 = len(fg.query_selector_all(".an.on")); fg.query_selector(".aback").click()
+                      n0 = len(fg.query_selector_all(".an.on,.an.done")); res["steppers"] = res.get("steppers", 0) + 1
+                      if not n1 or n0: res["errors"].append(f"{f}: process stepper (on after Step {n1}, lit after Back {n0})")
                   for td in pg.query_selector_all(".trace .frame.on td[data-src]")[:1]:   # hover trace lights its inputs
                       td.hover(); res["traces"] = res.get("traces", 0) + 1
                       if not pg.query_selector(".trace td.lit"): res["errors"].append(f"{f}: trace hover lit nothing")

@@ -64,3 +64,55 @@ STORY = dict(
 
 SPOTLIGHT = ["Ava", "Eli", "Kai"]   # tinted in every By-hand table: iOS push user, Android push user, web user
 AUDIT_ALLOW = AUDIT_ALLOW + TRACE_NUMBERS   # table cells are computed in traces.py from data.py
+
+# The business question and the end-to-end process (engine/arch.py): site stepper, per-section map, Medium GIF.
+CASE = dict(
+    question="Push notifications launched to users who opted in. Do they raise weekly sessions, and should we turn them on by default for everyone?",
+    decision="Default-on reaches every user, including the ones who never asked for pushes. Getting the sign wrong either gives up engagement or annoys everyone.",
+    trap=["The obvious analysis compares users who opted in with users who didn't. On our twelve users it says pushes cost {naive} sessions a week. The people who opted in were mostly Android users, who use the app less anyway, so the comparison measures who chose pushes, not what pushes do.",
+          "The process below is the route this series takes instead, one box per section. It walks the naive read first, then the careful one."],
+)
+_n = lambda id, label, sub, x, y, w=200: dict(id=id, label=label, sub=sub, x=x, y=y, w=w)
+ARCH = dict(
+    title="From the business question to a decision", h=570,
+    groups=[dict(label="BUSINESS QUESTION", x=10, y=6, w=1180, h=106), dict(label="DATA", x=10, y=128, w=250, h=416),
+            dict(label="ANALYSIS", x=280, y=128, w=910, h=252), dict(label="DECISION", x=280, y=440, w=910, h=104)],
+    nodes=[_n("q", "The question", "pushes → more sessions? default-on?", 30, 34, 460),
+           _n("users", "Twelve users", "device · push · sessions", 30, 160, 210), _n("pre", "Heavy use before", "U · pre-treatment", 30, 300, 210),
+           _n("post", "Pushes opened", "M · post-treatment", 30, 440, 210),
+           _n("raw", "Raw gap", "{naive}", 300, 160, 190), _n("within", "Within device", "iOS {tau_ios} · Android {tau_and}", 510, 160, 190),
+           _n("reg", "Regression", "+ device: β = {b_dev}", 720, 160, 190), _n("addu", "+ heavy use U", "β = {b_long}", 930, 160, 240),
+           _n("ix", "By device", "iOS {ixu_ios} · Android {ixu_and}", 300, 300, 190), _n("resid", "Residual check", "rises with U", 510, 300, 190),
+           _n("se", "Standard error", "SE = {se_u}", 720, 300, 190), _n("addm", "+ pushes opened", "β = {b_bad} · rejected", 930, 300, 240),
+           _n("exp", "A/B test", "randomise, iOS first", 300, 466, 300), _n("dec", "The decision", "test before default-on", 870, 466, 300)],
+    edges=[dict(a="q", b="users", label="pull the data"), dict(a="users", b="raw"),
+           dict(a="raw", b="within"), dict(a="within", b="reg"),
+           dict(a="reg", b="addu"),
+           dict(a="pre", b="addu", label="pre-treatment: allowed", via=[(262, 262), (1000, 262)]),
+           dict(a="post", b="addm", label="post-treatment: not allowed", dash=True, via=[(262, 410), (1100, 410)]),
+           dict(a="addu", b="addm", label="✗", dash=True, lx=14), dict(a="addu", b="se", label="precision", lx=-14, ly=24),
+           dict(a="se", b="resid"), dict(a="resid", b="ix"),
+           dict(a="ix", b="exp"), dict(a="exp", b="dec", label="clean answer", ly=-12)],
+    scenarios=[
+        dict(name="Naive read", steps=[
+            dict(on=["q"], note="The team asks: do pushes raise sessions, and should they be on for everyone?"),
+            dict(on=["users"], edges=["q>users"], note="Pull the twelve users: device, push flag, sessions."),
+            dict(on=["raw"], edges=["users>raw"], note="Compare push users with the rest: {naive} sessions a week."),
+            dict(on=["dec"], note="Jump to a decision: pushes hurt, turn them off. Wrong: the gap is mostly who opted in.")]),
+        dict(name="Careful read", steps=[
+            dict(on=["q"], note="Same question: do pushes raise sessions, and should they be on for everyone?"),
+            dict(on=["users"], edges=["q>users"], note="Same twelve users."),
+            dict(on=["raw"], edges=["users>raw"], note="Raw gap {naive}: the effect on push users plus a selection term of {sel}."),
+            dict(on=["within"], edges=["raw>within"], note="Within each device: +{tau_ios} on iOS, +{tau_and} on Android; the web has no push users to compare."),
+            dict(on=["reg"], edges=["within>reg"], note="Regression with device: β = {b_dev}, the n·p(1−p)-weighted average of those gaps."),
+            dict(on=["addu", "pre"], edges=["reg>addu", "pre>addu"], note="Add heavy use before launch, fixed before the opt-in: β = {b_long}."),
+            dict(on=["addm", "post"], edges=["addu>addm", "post>addm"], note="Pushes opened is caused by pushes; adding it gives {b_bad}. Rejected."),
+            dict(on=["se"], edges=["addu>se"], note="Standard error {se_u}: twelve users can't pin the effect down."),
+            dict(on=["resid"], edges=["se>resid"], note="Residuals still rise with U: look for what is missing."),
+            dict(on=["ix"], edges=["resid>ix"], note="By device: iOS {ixu_ios}, Android {ixu_and}. One average hid two effects."),
+            dict(on=["exp"], edges=["ix>exp"], note="Randomise pushes in an A/B test, iOS first: nothing left to argue about selection."),
+            dict(on=["dec"], edges=["exp>dec"], note="Decision: don't turn pushes off; test before turning them on by default.")])],
+    where={"naive-gap": ["raw"], "selection-bias": ["raw"], "like-with-like": ["within"], "three-averages": ["reg"], "regression": ["reg"],
+           "experiment": ["exp"], "confounders": ["addu"], "ovb": ["addu"], "signs": ["addu"], "bad-control": ["addm"],
+           "standard-errors": ["se"], "residuals": ["resid"], "interactions": ["ix"]},
+)
