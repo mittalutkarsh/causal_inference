@@ -21,6 +21,7 @@ def codeblock(lines):
 def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
 
 def read_md(md):

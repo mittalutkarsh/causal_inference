@@ -15,6 +15,8 @@ def main():
         """The business question first, then the end-to-end process GIF (meta.CASE, meta.ARCH)."""
         C = getattr(M0, "CASE", None)
         if not C: return
+        if C.get("hook"):   # the hook and the punch open every article (CLAUDE.md, Phase 1)
+            L += [f"“{fmt(C['hook'])}”", "", fmt(C["stakes"]), "", f"**{fmt(C['punch'])}**", ""]; img("fig-question-type")
         L += ["## The business question and the process", "", f"“{fmt(C['question'])}”", "", "Decision at stake: " + fmt(C["decision"]), ""]
         for t in C.get("trap", []): L += [fmt(t), ""]
         if getattr(M0, "ARCH", None): img("fig-arch-process")

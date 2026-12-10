@@ -11,6 +11,7 @@ def main(mods=None):
     figs = [(m, F) for m in mods for F in importlib.import_module(m).FIGS]
     import meta
     if getattr(meta, "ARCH", None): figs.append(("arch", arch.ArchFig(meta.ARCH)))   # the end-to-end process GIF for Medium
+    if getattr(meta, "CASE", {}).get("hook"): figs.append(("arch", arch.QuestionFig(meta.CASE)))   # the question-type card for Medium
     for m, F in figs:
         t = time.time(); path, frs, thumbs = frames.save(F, "out/gifs", "out/frames")
         sz = os.path.getsize(path)

@@ -111,6 +111,7 @@ def main(browser=True):
     secs = [x["id"] for i in parts() for x in importlib.import_module(f"content_p{i}").PART["sections"]]
     results["process map"] = (arch.validate(meta.ARCH, secs) if getattr(meta, "ARCH", None) else []) + \
         ([] if getattr(meta, "ARCH", None) or not getattr(meta, "CASE", None) else ["CASE without ARCH"])   # every section lights a box
+    results["hook"] = arch.validate_case(getattr(meta, "CASE", None))   # hook, stakes, punch, question type and rung open every article
     big = [(g, os.path.getsize(g) / 1e6) for g in sorted(glob.glob("out/site/gifs/*.gif"))]
     results["gif size"] = [f"{g}: {mb:.2f} MB > gif.max_mb {GIF_MAX_MB:g}" for g, mb in big if mb > GIF_MAX_MB] + ([] if big else ["no GIFs in out/site/gifs/"])
     from . import look

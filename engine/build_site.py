@@ -34,6 +34,11 @@ def process():
     C, A = getattr(M, "CASE", None), getattr(M, "ARCH", None)
     return (arch.case_html(C, fmt) if C else "") + (arch.stepper(A) if A else "")
 
+def hook():
+    """The claim you will hear, what it would trigger, the punch, and the question-type card (meta.CASE)."""
+    C = getattr(M, "CASE", None)
+    return arch.hook_html(C, fmt) if C and C.get("hook") else ""
+
 def here(sid):
     A = getattr(M, "ARCH", None)
     return arch.mini(A, sid, A["where"][sid]) if A and sid in A.get("where", {}) else ""
@@ -55,7 +60,7 @@ def page(P):
     o = [head(f'{P["title"]} · {SERIES}, part {i}', P["subtitle"], M.EMOJI),
          f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary>{series_nav(i)}<div style="height:10px"></div>{'<a href="#case">The business question</a>' if i == 1 and getattr(M, "CASE", None) else ""}<a href="#model">The tiny model</a>{toc}<a href="#next">Where this leaves us</a></details></nav><main>',
          f'<header><button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Toggle dark mode">◐ Theme</button><div class="kicker">{SERIES} · part {i} of {NP}</div><h1>{html.escape(P["title"])}</h1><p class="sub">{fmt(P["subtitle"])}</p></header>',
-         f'<section id="case" class="first"><h2>The business question and the process</h2>{process()}</section>' if i == 1 and getattr(M, "CASE", None) else "",
+         f'<section id="case" class="first">{hook()}<h2>The business question and the process</h2>{process()}</section>' if i == 1 and getattr(M, "CASE", None) else "",
          story(f"fig-p{i}-00-roadmap", FIGS[f"fig-p{i}-00-roadmap"]["alt"])]
     o += [f"<p>{fmt(t)}</p>" for t in P["hook"]]
     o.append('<section id="model"><h2>The tiny model</h2>')
@@ -87,7 +92,7 @@ def index():
     o = [head(SERIES, M.INDEX_DESC, M.EMOJI),
          f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Series</summary>{series_nav(0)}</details></nav><main>',
          f'<header><button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Toggle dark mode">◐ Theme</button><div class="kicker">{html.escape(M.INDEX_KICKER)}</div><h1>{SERIES}</h1><p class="sub">{html.escape(M.INDEX_SUB)}</p></header>',
-         process(),
+         hook(), process(),
          story(M.INDEX_FIG, FIGS[M.INDEX_FIG]["alt"]),
          f"<p>{fmt(M.INDEX_LEAD)}</p>"]
     for P in PARTS:

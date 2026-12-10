@@ -73,6 +73,74 @@ def case_html(C, fmt):
             f'<p><b>Decision at stake.</b> {fmt(C["decision"])}</p>'
             + (f'<div class="trap"><div class="kick">Why the obvious analysis fails</div>{trap}</div>' if trap else "") + "</div>")
 
+# ---------- hook, punch and question type (CASE.hook / punch / stakes / kind / also / rung) ----------
+# Our own one-line examples; the article's own question replaces the example in its lit column.
+TYPES = [("predict", "Prediction", "What will happen?", "Will this order be returned?"),
+         ("effect", "Effect", "What did X do, or what will it do?", "Did the redesign raise sign-ups?"),
+         ("target", "Targeting", "Who responds most to X?", "Which members should get the discount?"),
+         ("cause", "Root cause", "What is causing Y?", "Why did support tickets double?")]
+RUNGS = [("seeing", "1 · Seeing", "what goes with what"), ("doing", "2 · Doing", "what happens if we act"),
+         ("imagining", "3 · Imagining", "what would have happened")]
+RUNG_SRC = "Rungs: Judea Pearl's Ladder of Causation (The Book of Why)."
+HOOK_KEYS = ("hook", "stakes", "punch", "kind", "rung")
+
+def qtypes(C):
+    """[(key, name, question, text, level)] with level 2 = this article, 1 = also covered, 0 = not this article."""
+    also = C.get("also", {})
+    return [(k, n, q, _v(C["kind_note"]) if k == C["kind"] else _v(also[k]) if k in also else ex, 2 if k == C["kind"] else 1 if k in also else 0)
+            for k, n, q, ex in TYPES]
+
+def hook_html(C, fmt):
+    cols = "".join(f'<div class="qc l{lv}"><b>{html.escape(n)}</b><span>{html.escape(q)}</span><i>{html.escape(t)}</i></div>' for _, n, q, t, lv in qtypes(C))
+    rungs = "".join(f'<div class="rg{" on" if k == C["rung"] else ""}"><b>{html.escape(n)}</b><span>{html.escape(d)}</span></div>' for k, n, d in RUNGS)
+    return (f'<div class="hook"><div class="kick">What you will hear</div><blockquote class="claim">{fmt(C["hook"])}</blockquote>'
+            f'<p class="stakes">{fmt(C["stakes"])}</p><p class="punch">{fmt(C["punch"])}</p></div>'
+            f'<div class="qtype"><div class="kick">What kind of question this is</div><div class="qcols">{cols}</div>'
+            f'<div class="rungs">{rungs}</div><div class="qsrc">{html.escape(RUNG_SRC)}</div></div>')
+
+def validate_case(C):
+    """The opening every article needs: hook, stakes, punch, a known question type and rung."""
+    if not C: return []
+    bad = [f"CASE['{k}'] missing" for k in HOOK_KEYS if not C.get(k)]
+    keys = [t[0] for t in TYPES]
+    if C.get("kind") and C["kind"] not in keys: bad.append(f"CASE['kind'] = {C['kind']!r}, not one of {keys}")
+    if C.get("kind") and not C.get("kind_note"): bad.append("CASE['kind_note'] missing: the article's own question for its type")
+    bad += [f"CASE['also'] key {k!r} is not a question type" for k in C.get("also", {}) if k not in keys]
+    if C.get("rung") and C["rung"] not in [r[0] for r in RUNGS]: bad.append(f"CASE['rung'] = {C['rung']!r}, not one of {[r[0] for r in RUNGS]}")
+    return bad
+
+class QuestionFig:
+    """The question-type card as a one-frame image for Medium (fig-question-type)."""
+    def __init__(self, C, fid="fig-question-type"):
+        self.C, self.fid, self.title = C, fid, "What kind of question this is"
+        self.caps = [self.title]; self.hold = [4000]; self.style = "house"
+        q = qtypes(C); lit = [t for t in q if t[4] == 2][0]; also = [t for t in q if t[4] == 1]
+        rung = [r for r in RUNGS if r[0] == C["rung"]][0]
+        self.caption = (f"Four kinds of data question. This article answers {lit[1].lower()}" + (f", with {', '.join(t[1].lower() for t in also)} on the side" if also else "")
+                        + f", on the {rung[1].split(' · ')[1].lower()} rung of Pearl's Ladder of Causation.")
+        self.alt = ("Four cards: " + "; ".join(f"{n}: {qq} ({t})" + (", this article" if lv == 2 else ", also covered" if lv == 1 else "") for _, n, qq, t, lv in q)
+                    + ". Below, three rungs: seeing, doing, imagining; this article sits on " + rung[1].split(" · ")[1].lower() + ".")
+
+    def render_frames(self):
+        fig = plt.figure(figsize=(14, 6.6), dpi=S.DPI); FH = 660
+        fig.text(40 / 1400, 1 - 42 / FH, self.title, fontsize=28, fontfamily=S.SERIF, fontweight="bold", color=S.INK, va="center")
+        ax = fig.add_axes((0, 0, 1, 1)); ax.set_xlim(0, 1400); ax.set_ylim(FH, 0); ax.axis("off")
+        for j, (_, n, q, t, lv) in enumerate(qtypes(self.C)):
+            x = 40 + j * 335; fc, ec, ls = ((S.TINT["amber"], S.AMBER, "-") if lv == 2 else (S.PAPER, S.AMBER, (0, (5, 3))) if lv == 1 else ("white", S.GRID, "-"))
+            ax.add_patch(FancyBboxPatch((x, 92), 315, 300, boxstyle="round,pad=0,rounding_size=10", fc=fc, ec=ec, lw=3 if lv else 1.6, ls=ls))
+            ax.text(x + 20, 128, n, fontsize=22, fontweight="bold", color=S.INK if lv else S.MUTED, va="center")
+            if lv: ax.text(x + 295, 128, "this article" if lv == 2 else "also", fontsize=14, color=S.AMBER, ha="right", va="center", fontweight="bold")
+            for li, l in enumerate(textwrap.wrap(q, 22)): ax.text(x + 20, 178 + li * 30, l, fontsize=18, color=S.INK if lv else S.MUTED, va="center")
+            for li, l in enumerate(textwrap.wrap(t, 30)[:4]): ax.text(x + 20, 270 + li * 28, l, fontsize=16, style="italic", color=S.INK if lv else S.MUTED, va="center")
+        for j, (k, n, d) in enumerate(RUNGS):
+            x = 40 + j * 447; on = k == self.C["rung"]
+            ax.add_patch(FancyBboxPatch((x, 430), 427, 110, boxstyle="round,pad=0,rounding_size=10", fc=S.TINT["blue"] if on else "white", ec=S.BLUE if on else S.GRID, lw=3 if on else 1.6))
+            ax.text(x + 20, 468, n, fontsize=21, fontweight="bold", color=S.INK if on else S.MUTED, va="center")
+            ax.text(x + 20, 508, d, fontsize=17, color=S.INK if on else S.MUTED, va="center")
+        ax.text(40, 590, RUNG_SRC, fontsize=15, color=S.MUTED, va="center")
+        buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=S.DPI); plt.close(fig)
+        return [Image.open(buf).convert("RGB")]
+
 def stepper(A, uid="arch"):
     sc = [dict(name=_v(s["name"]), steps=[dict(on=st.get("on", []), edges=st.get("edges", []), note=_v(st["note"])) for st in s["steps"]]) for s in A["scenarios"]]
     tabs = "".join(f'<button type="button" class="tab" aria-pressed="{"true" if i == 0 else "false"}">{html.escape(s["name"])}</button>' for i, s in enumerate(sc))

@@ -4,6 +4,18 @@ Adapted from ScholarForge (`mittalutkarsh/Paper_Writing_Code`: FIGURE-ENGINEERIN
 the manuscript style contract §1A, §8A–§8C and the SF-087 diagram rules), cut down for Medium explainers. What a
 check enforces is marked **[check]**; the rest is for the writer and the reviewer.
 
+## Opening: hook, punch, question type
+
+Every article opens with three beats before the business question (`meta.CASE`, rendered by `engine/arch.py`):
+
+1. **Hook**: the claim a stakeholder would say out loud, in their words ("Push users opened the app 1.5 fewer times").
+2. **Stakes**: the action that claim would trigger if nobody checked it.
+3. **Punch**: what the article's own numbers say instead, with the number in the sentence.
+
+Then a card names the question type (prediction, effect, targeting or root cause) and the rung of Pearl's Ladder of
+Causation (seeing, doing, imagining), so a reader knows which tools apply before the first section. The end-to-end
+diagram starts at the claim and ends at the punch and the decision. **[check: hook]**
+
 ## Plots
 
 - **One message per figure.** Each frame adds one idea; the caption says what the figure shows.
