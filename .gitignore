@@ -16,3 +16,6 @@ library/*/figures/*
 upload_files/*
 !upload_files/.gitkeep
 !upload_files/README.md
+
+# third-party book text: local only, never in git
+library/*/source.md

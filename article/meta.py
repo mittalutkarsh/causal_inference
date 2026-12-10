@@ -40,8 +40,8 @@ AUDIT_ALLOW = ["0.75", "1.5", "1.50", "2.25", "4.5", "5.5", "95", "100", "1200",
 
 # The whole series as ONE Medium story (medium/story-vN.html); each section links to its full version on the site.
 STORY = dict(
-    title="When Is a Regression Coefficient an Effect? Causal Inference Worked by Hand on Twelve Users",
-    subtitle="One push-notification launch, four answers from the same twelve rows: {naive}, {b_dev}, {b_long} and {b_bad}. Selection bias, regression weights, the omitted-variable formula and bad controls, each checked on paper.",
+    title="Push Users Used the App Less. That Doesn't Mean the Push Hurt.",
+    subtitle="A causal-inference walkthrough on twelve users. The same rows give four estimates, {naive}, {b_dev}, {b_long} and {b_bad}, as selection bias, regression weights, an omitted variable and a bad control each move the number.",
     intro=[
         "A product team ships push notifications. A week later someone pulls the numbers: users who turned pushes on had fewer sessions than users who didn't. Another analyst adds a device control to a regression and the sign flips: pushes now add {b_dev} sessions a week. Both numbers come from the same twelve rows.",
         "This story works through that disagreement by hand, in three steps. First, where the naive gap goes wrong and what a regression with controls is really averaging. Then, when that average deserves to be called an effect. Last, which controls help the estimate and which quietly break it.",
