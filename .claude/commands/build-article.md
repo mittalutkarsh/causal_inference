@@ -1,8 +1,8 @@
 ---
 description: Ingest upload_files/ and run Phase 1 (plan only), then stop for approval
 ---
-1. Read CLAUDE.md and article.config.yaml. If target_repo or site_url still contains
-   REPLACE_ME, ask me for them first.
+1. Read CLAUDE.md and article.config.yaml. If site_url still contains REPLACE_ME,
+   ask me for it first.
 2. Run `make ingest` and report the manifest, including any failed files.
 3. Load the skills in .claude/skills/ (article-factory first, then ai-style-avoided,
    ds-article-utkarsh, medium-article-utkarsh, by-hand-book, explainer-article-utkarsh).

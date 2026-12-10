@@ -35,6 +35,10 @@ def check_import(pages):
         if DATA_URI.search(t): bad.append(f"data: URI in import page: {f}")
         for src in re.findall(r"""<img\b[^>]*?\bsrc\s*=\s*["']([^"']*)""", t, re.I):
             if not src.startswith(SITE): bad.append(f"image not under site_url in import page: {f}: {src[:80]}")
+        for href in re.findall(r"""<a\b[^>]*?\bhref\s*=\s*["']([^"']*)""", t, re.I):   # links into the companion site must land
+            if not href.startswith(SITE): continue
+            path, _, anc = href[len(SITE):].partition("#"); target = os.path.join("out/site", path or "index.html")
+            if not os.path.isfile(target) or (anc and f'id="{anc}"' not in open(target).read()): bad.append(f"dead site link in import page: {f}: {href}")
     return bad
 
 ALT_HTML = re.compile(r"""<img\b[^>]*?\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
@@ -93,7 +97,7 @@ def main(browser=True):
     from .config import ARTICLE
     if not (ARTICLE / "data.py").exists(): sys.exit("article/ has no data.py: check needs the article that built out/ (run `make example` or `make build check`)")
     htmls = sorted(glob.glob("out/**/*.html", recursive=True))
-    mds = sorted(glob.glob("out/medium/part-*-medium.md"))
+    mds = sorted(glob.glob("out/medium/part-*-medium.md")) + sorted(glob.glob("out/medium/story-medium.md"))
     imports = sorted(glob.glob("out/site/medium/*.html"))
     results = {}
     from . import audit_numbers
@@ -119,7 +123,7 @@ def main(browser=True):
     else: print("skipped: no library figures or look-index.json")
     if edge: print("== look-match (warning only)"); look.report(edge, lib, guard=False)
     results["library"] = check_library([f for f in glob.glob("out/**/*", recursive=True) if os.path.isfile(f)], mds + htmls)
-    print("== prose lint"); results["prose lint"] = lint_prose([p for p in imports if os.path.basename(p).startswith("part-")])
+    print("== prose lint"); results["prose lint"] = lint_prose([p for p in imports if os.path.basename(p).startswith(("part-", "story-"))])
     if browser:
         from . import test_site
         print("== browser tests"); results["browser"] = test_site.main()

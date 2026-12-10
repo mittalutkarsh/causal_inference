@@ -22,6 +22,7 @@ PART = dict(
   eq=[r"$T\perp(Y_0,Y_1)\;\Rightarrow\;\bar{Y}_1-\bar{Y}_0\;\to\;\mathrm{ATE}$"],
   eq_alt="If treatment T is independent of the potential outcomes Y0 and Y1, the difference in means converges to the average treatment effect.",
   idea="Randomising push makes the opt-in share the same everywhere, so selection bias disappears and the weights stop surprising you.",
+  story=['Had the team flipped a coin for each iOS and Android user, getting pushes would have nothing to do with how much anyone used the app anyway, and the selection term would average to zero. The coin also sets the opt-in share to one half on every device, so the regression weights become proportional to device size. With the same device gaps, regression would return {b_coin}, the size-weighted average, instead of {b_dev}.'],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p2-01-experiment",
   body=[
    "Suppose the team had flipped a coin for each iOS and Android user instead of letting them opt in. Then whether a user gets pushes has nothing to do with how much they would have used the app anyway. In symbols, T is independent of the two potential outcomes Y₀ (sessions without pushes) and Y₁ (with). The selection term from part 1 averages to zero, and the gap in means estimates the average treatment effect.",
@@ -36,6 +37,7 @@ PART = dict(
   eq=[r"$T\perp(Y_0,Y_1)\mid X$"],
   eq_alt="Treatment T is independent of the potential outcomes Y0 and Y1 given the controls X.",
   idea="After the controls, treatment must be as good as random; a variable breaks that only if it moves both treatment and outcome.",
+  story=['Without a coin, the claim that rescues {b_dev} is conditional independence: inside each device, opting in is unrelated to the sessions a user would have had anyway. A variable breaks it only if it moves both opt-in and sessions. Heavy use before launch, U, plausibly does both: push users had {u1} heavy months on average against {u0} for everyone else.'],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p2-02-graphs",
   body=[
    "The condition that justifies part 1's {b_dev} is weaker than randomisation: inside each device, opting in must be unrelated to the sessions a user would have had anyway. This is conditional independence (also called unconfoundedness or selection on observables). It can't be tested from the data alone; it is a claim about how users came to opt in.",
@@ -50,6 +52,7 @@ PART = dict(
   eq=[r"$\beta_{\mathrm{short}}-\beta_{\mathrm{long}}=\pi\cdot\gamma\qquad 2.0-0.5=1.0\times1.5$"],
   eq_alt="Beta short minus beta long equals pi times gamma; here 2.0 minus 0.5 equals 1.0 times 1.5.",
   idea="Leaving out a confounder shifts the coefficient by (how the confounder moves with treatment) × (how it moves the outcome).",
+  story=["Add U and the push coefficient falls from {b_short} to {b_long}. The {ovb} between them has an exact source. Push users had π = {pi} more heavy months than no-push users on the same device, and each heavy month is worth γ = {gamma} sessions: {pi} × {gamma} = {ovb}. The formula is an identity in the sample, and its real use comes when the confounder isn't in your data."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p2-03-ovb",
   body=[
    "Add U to the regression. The push coefficient drops from {b_short} to {b_long}. Call the model without U the short regression and the one with it the long regression. The {ovb} between them has a formula.",
@@ -64,6 +67,7 @@ PART = dict(
   eq=[r"$\mathrm{sign}(\beta_{\mathrm{short}}-\beta_{\mathrm{long}})=\mathrm{sign}(\pi)\cdot\mathrm{sign}(\gamma)$"],
   eq_alt="The sign of the bias equals the sign of pi times the sign of gamma.",
   idea="Even without the data, the signs of π and γ tell you whether your estimate is too high or too low.",
+  story=["Take a confounder nobody logged: whether the app sits on the user's home screen. Those users likely accept pushes more (π > 0) and open the app more (γ > 0), so the bias is positive and the effect sits below {b_long}. Flip one sign and the bias flips. The signs give the direction of the error, never its size; for the size you need a sensitivity analysis."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p2-04-signs",
   body=[
    "Suppose there is one more confounder we never logged: whether the app sits on the user's home screen. Users who keep it there are probably more likely to accept pushes (π > 0) and probably open the app more often (γ > 0). Both signs positive means the bias is positive: our {b_long} is too high, and the effect of pushes is below it.",

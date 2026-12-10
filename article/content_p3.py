@@ -23,6 +23,7 @@ PART = dict(
   eq=[r"$\mathrm{control\ for\ }X\mathrm{\ only\ if\ }X\mathrm{\ was\ fixed\ before\ }T$"],
   eq_alt="Control for a variable X only if X was fixed before treatment T was assigned.",
   idea="Pushes opened is caused by pushes; controlling for it blocks part of the effect and flips the sign to {b_bad}.",
+  story=['With pushes opened in the model, push gets {b_bad} and each opened push gets {g_m}: opening pushes looks good and receiving them looks bad. The trouble is timing. Opens exist only because of pushes; they are one of the ways pushes work. Holding opens fixed compares push users with no-push users who opened just as many pushes, and every no-push user opened zero. Control only for what was fixed before treatment was decided.'],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p3-01-bad-control",
   body=[
    "Add M, pushes opened, to the model with device, push and U. The push coefficient goes from {b_long} to {b_bad}, and M gets a coefficient of {g_m} sessions per opened push. Read naively: opening pushes is good, receiving them is bad.",
@@ -37,6 +38,7 @@ PART = dict(
   eq=[r"$\mathrm{SE}(\hat\beta)=\dfrac{\hat\sigma_e}{\sqrt{n}\;\mathrm{sd}(\tilde{T})}$"],
   eq_alt="The standard error of beta hat equals the residual standard deviation sigma e, divided by the square root of n times the standard deviation of T tilde, the part of the push flag not explained by the other controls.",
   idea="A control helps precision by shrinking the residual noise σ̂ₑ and hurts it by explaining away variation in push, sd(T̃).",
+  story=["Adding device cuts the leftover noise: R² jumps from {r2_none} to {r2_dev}, and the standard error drops from {se_none} to {se_dev}. Adding U lifts R² again, to {r2_u}, yet the standard error rises to {se_u}, because U predicts push and leaves less push variation to learn from. A higher R² doesn't mean a tighter estimate. We keep U anyway: a wider interval around the right quantity beats a tight one around a biased one."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p3-02-se",
   body=[
    "The standard error of the push coefficient has three ingredients: the leftover noise σ̂ₑ, the sample size n, and sd(T̃), the spread of push after the other controls are regressed out of it. Regression only learns from the part of push that the controls don't predict.",
@@ -52,6 +54,7 @@ PART = dict(
   eq=[r"$\sum_i e_i\,x_{ij}=0\quad\mathrm{for\ every\ regressor\ }x_j\mathrm{\ in\ the\ model}$"],
   eq_alt="The residuals multiplied by any regressor in the model sum to zero.",
   idea="Residuals are uncorrelated with everything you included by construction, so they can only point at what you left out.",
+  story=["The short model's residuals average exactly zero on every device and are exactly uncorrelated with push. That is least squares at work, not evidence of a good model. Plot them against something you left out and they speak: against U, the residual means are {res0}, {res1} and {res2} at zero, one and two heavy months. They rise, which is the γ > 0 half of the omitted-variable formula. A confounder you never logged leaves no such trace."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p3-03-residuals",
   body=[
    "Take the residuals of the short model, sessions on device and push. Their average is exactly 0 on every device, and they are exactly uncorrelated with push. That is not a sign of a good model. Least squares forces it: the residuals are orthogonal to every column in the model.",
@@ -66,6 +69,7 @@ PART = dict(
   eq=[r"$Y=\alpha+\delta_d+\beta\,T+\theta\,(T\times\mathrm{iOS})+\gamma\,U+e$"],
   eq_alt="Sessions equal a constant plus a device shift plus beta times push plus theta times push times the iOS dummy plus gamma times U plus an error.",
   idea="With an interaction, the push effect is {ixu_ios} on iOS and {ixu_and} on Android; the single average of {b_long} described neither.",
+  story=['Add push × iOS and the single {b_long} splits into {ixu_ios} on iOS and {ixu_and} on Android. Without U, the same model returns the device gaps from part 1 exactly, {tau_ios} and {tau_and}: an interaction is how a regression stops averaging. With one iOS push user nothing here is statistically clear, but the shape is the lesson: a team that ships on the average ships a gain on one platform and a loss on the other.'],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p3-04-interaction",
   body=[
    "Add one column, push × iOS, to the model with device, push and U. Now push gets one coefficient for Android, β = {ixu_and}, and iOS adds θ = {ixu_int} on top: {ixu_ios} on iOS. The model without the interaction had reported {b_long} for everyone.",

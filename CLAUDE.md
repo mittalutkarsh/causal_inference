@@ -24,7 +24,12 @@ Copy the shapes in `examples/math-for-ml/`; `make build` fails on anything missi
 - `figs_pN.py`: `FIGS`, a list that includes `roadmap(N-1)` and every figure a section names.
 - `meta.py`: `TOPICS` (roadmap), `COMBINED_TITLE`, `COMBINED_SUB`, `COMBINED_OG_FIG`, `INDEX_*`,
   `CAST`, `FOOTER`, `EMOJI`, `PANELS` (browser-test expectations), `AUDIT_ARRAYS`, `AUDIT_ALLOW`;
-  optional `SANDBOX`, `PHONE_ANCHOR`.
+  optional `SANDBOX`, `PHONE_ANCHOR`, and `STORY` (the one-story Medium import, `medium/story-vN.html`):
+  `title`, `subtitle`, `fig`, `intro` (paragraphs), `bridges` ({part n: [paragraphs]} opening each
+  part), `closing`, `tags`. Each falls back to the combined title or part 1/last part's text.
+- Optional per section: `story`, 1-2 paragraphs for the one-story import (default: the first body
+  paragraph). Write them so the sections read as one argument; the story links each section to
+  `part-N-*.html#<id>` for the full version.
 - `widgets.js`: one panel per section `widget` id.
 - The engine writes these headings itself: "The tiny model", "Why ML cares", "What it cannot do",
   "Where this leaves us". Plan sections to fit them.
@@ -87,8 +92,8 @@ Run `/build-article` to start.
   freely, never trace, redraw or closely paraphrase a specific figure, no source branding. `make check`
   fails on any GIF within the perceptual-hash limit of a library figure (`engine/look.py`).
 - Never put work or company data, credentials or personal data into an article.
-- Don't change GitHub settings or push to the target repo yourself. Publishing is done by the
-  `publish` workflow.
+- Don't change GitHub settings yourself. This repo is also the site: pushing to `main` deploys it
+  (`.github/workflows/pages.yml`), so commit and push only when asked.
 
 ## Commands
 `make setup` · `make ingest` · `make build` · `make check` · `make example` ·

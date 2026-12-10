@@ -16,7 +16,7 @@ def main(files):
     for f in files:
         t = open(f).read()
         t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t); t = re.sub(r"\(https?://[^)]*\)", "", t)
-        t = re.sub(r"\b(fig|eq)-p\d+-[\w-]+", "", t); t = re.sub(r"part-\d+", "", t); t = re.sub(r"Figure \d+\.\d+", "", t); t = re.sub(r"\(0, ?1\)|\(1, ?0\)", "", t)   # unit basis vectors, with or without the space
+        t = re.sub(r"\b(fig|eq)-p\d+-[\w-]+", "", t); t = re.sub(r"part-\d+", "", t); t = re.sub(r"Figure \d+(?:\.\d+)?", "", t); t = re.sub(r"\(0, ?1\)|\(1, ?0\)", "", t)   # unit basis vectors, with or without the space
         for m in num.findall(t):
             k = m.replace("−", "-").replace(",", "")
             if k not in allowed and k.lstrip("-") not in allowed: bad.setdefault(f, set()).add(m)

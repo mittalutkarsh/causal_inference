@@ -3,76 +3,57 @@
 A template repo for by-hand technical articles. You drop source files into `upload_files/`.
 Claude Code plans the article (Phase 1) and, after you say "go", writes it (Phase 2). The
 engine then builds a Medium import page, an interactive companion site and the Medium markdown.
-A GitHub Action publishes the site to a separate repo, where GitHub Pages serves it for Medium's
-"Import a story".
+The article repo is also the site: on every push to `main`, the **Deploy Pages** workflow
+builds, checks and serves `out/site/` on GitHub Pages. Medium's "Import a story" reads one page
+from there: the whole series as **one story**, each section linking to its full version.
 
 `CLAUDE.md` holds the workflow rules; `examples/math-for-ml/` is a finished four-part article.
 
 ## One-time setup
 
-1. **Mark this repo as a template.** On GitHub: this repo → Settings → General → tick
-   **Template repository**.
-2. **Create a fine-grained personal access token** that can push to your site repos (the
-   repos GitHub Pages serves, not the article repos):
-   - GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens →
-     **Generate new token**.
-   - Resource owner: your account. Expiration: your choice (you'll renew it when it expires).
-   - Repository access: **Only select repositories** → pick your site repos. You add each new
-     site repo here later (step 4 of "Per article").
-   - Permissions → Repository permissions: **Contents: Read and write** and **Workflows: Read and
-     write**. The first publish pushes `.github/workflows/pages.yml` into the site repo, and
-     GitHub refuses that push without the Workflows permission.
-   - Copy the token into your password manager. GitHub shows it only once, and you'll paste it
-     into each new article repo.
-3. **Know where the token goes.** It's used as the Actions secret `TARGET_REPO_TOKEN`, but in
-   each *article* repo, not here: GitHub doesn't copy secrets into repos created from a template.
-   You add it in step 4 of "Per article". The template repo itself never publishes.
+**Mark this repo as a template.** On GitHub: this repo → Settings → General → tick
+**Template repository**. The template itself never deploys: Deploy Pages skips while `article/`
+is empty.
 
 ## Per article
 
 1. **Use this template.** On this repo's page: **Use this template** → Create a new repository
-   (for example `article-softmax`). It can be private.
-2. **Clone it and set up Python:**
+   (for example `softmax-by-hand`). Make it **public**: Pages on free accounts needs a public repo,
+   and Medium's importer must reach the site. Everything in it is published except what
+   `.gitignore` keeps out (`upload_files/`, `work/`, `out/`).
+2. **Turn on Pages.** New repo → Settings → Pages → Source: **GitHub Actions**. Without it the
+   first Deploy Pages run fails at `configure-pages`; turn it on and re-run.
+3. **Clone it and set up Python:**
    ```bash
-   git clone https://github.com/<you>/article-softmax.git
-   cd article-softmax
+   git clone https://github.com/<you>/softmax-by-hand.git
+   cd softmax-by-hand
    uv venv --seed -p 3.12 .venv     # Homebrew Python refuses pip; make uses .venv when present
    make setup
    ```
-3. **Create the empty site repo.** GitHub → New repository (for example `softmax-by-hand`):
-   **public** (Pages on free accounts needs a public repo, and Medium's importer needs to reach
-   it), with no README, .gitignore or license. Then site repo → Settings → Pages → Source:
-   **GitHub Actions**.
-4. **Give the token access:**
-   - Edit the token from one-time step 2 and add the new site repo under Repository access.
-   - In the article repo, add the secret `TARGET_REPO_TOKEN`: Settings → Secrets and variables
-     → Actions.
-5. **Fill in `article.config.yaml`:**
-   - `target_repo`: `<you>/softmax-by-hand`
+4. **Fill in `article.config.yaml`:**
    - `site_url`: `https://<you>.github.io/softmax-by-hand/` (it must end with `/`)
    - optionally `series_name`, `title_hint`, `parts`, `audience`, `medium_credit`
-6. **Drop the source files into `upload_files/`:** pptx, pdf, docx, html, md, txt, vtt/srt
+5. **Drop the source files into `upload_files/`:** pptx, pdf, docx, html, md, txt, vtt/srt
    transcripts, ipynb, or images. Only material you have the right to publish; no work or
-   company data.
-7. **Run `claude`, then `/build-article`.** It runs `make ingest`, reads the skills and writes
+   company data. They stay on your machine (git-ignored).
+6. **Run `claude`, then `/build-article`.** It runs `make ingest`, reads the skills and writes
    the Phase 1 plan to `work/phase1-plan.md`, then stops.
-8. **Review the plan**, answer its decisions, and reply **"go"**. Phase 2 writes `article/`
+7. **Review the plan**, answer its decisions, and reply **"go"**. Phase 2 writes `article/`
    and runs `make build check` until it passes. Look at `out/review/` (contact sheets of every
-   GIF) and `out/site/` before you push.
-9. **Commit and push.** The **Check** workflow rebuilds and checks the article on GitHub.
-10. **Publish.** Article repo → Actions → **Publish article** → Run workflow. It builds, checks
-    and pushes `out/site/` to the site repo. The site repo's **Deploy Pages** workflow then
-    puts it online, usually within a minute.
-11. **Import into Medium.** Open Medium's **Import a story** page (`https://medium.com/p/import`,
-    also under your Stories) and paste `<site_url>medium/all-parts-v3.html`. The single parts are at
-    `<site_url>medium/part-N-<topic>-v3.html` if you'd rather import them one by one.
-12. **Paste the credit line.** If `medium_credit` is set, paste it as the last line of the
+   GIF), `out/site/` and `out/medium/story-medium.md` before you push.
+8. **Commit and push.** **Check** and **Deploy Pages** both run; the site is online about a
+   minute after Deploy Pages finishes.
+9. **Import into Medium.** Open Medium's **Import a story** page (`https://medium.com/p/import`,
+   also under your Stories) and paste `<site_url>medium/story-v3.html`. That is the whole series
+   as one story: each section is short (equation, idea, figure, a paragraph, the By-hand block)
+   and ends with a link to its full version on the site, with the live panel. The single parts
+   are at `<site_url>medium/part-N-<topic>-v3.html` if you'd rather publish them one by one.
+10. **Paste the credit line.** If `medium_credit` is set, paste it as the last line of the
     Medium story. The import page leaves it out on purpose. You can copy it from the end of
-    `out/medium/part-1-*-medium.md`.
+    `out/medium/story-medium.md`.
 
 **Re-importing after changes:** Medium may cache an import by URL. Bump `import_version` in
-`article.config.yaml` (3 → 4), push, run **Publish article** again, and import
-`all-parts-v4.html`.
+`article.config.yaml` (3 → 4), push, wait for Deploy Pages, and import `story-v4.html`.
 
 ## Source library
 
@@ -145,10 +126,8 @@ Replace them with repo paths (`.claude/skills/...`, `out/`, `upload_files/`).
   network): either point Node at your company CA with `export NODE_EXTRA_CA_CERTS=/path/to/ca.pem`
   before `make setup`, or pin the venv's `playwright` to the version that matches a Chromium
   already in `~/Library/Caches/ms-playwright`.
-- **The Publish push is rejected with "refusing to allow a Personal Access Token to create or
-  update workflow"**: the token is missing the **Workflows: Read and write** permission.
-- **The site doesn't update**: check the site repo's Actions tab for the **Deploy Pages** run,
-  and that its Pages source is "GitHub Actions".
+- **The site doesn't update**: check the Actions tab for the **Deploy Pages** run, and that
+  Settings → Pages → Source is "GitHub Actions".
 
 ## Layout
 
@@ -160,6 +139,5 @@ engine/               generic build and check code (python -m engine.build / eng
 examples/math-for-ml/ a finished article to copy patterns from
 library/              reference material from `make library` (third-party; never published)
 .claude/              /build-article command and skills
-.github/workflows/    check.yml (every push), pages.yml (build and deploy this repo's own site on push to main)
-templates/pages.yml   copied into the site repo on first publish
+.github/workflows/    check.yml (every push), pages.yml (build, check and deploy the site on push to main)
 ```

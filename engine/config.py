@@ -7,7 +7,6 @@ ARTICLE = ROOT / "article"
 CFG = yaml.safe_load(open(ROOT / "article.config.yaml"))
 SITE = CFG["site_url"]; assert SITE.endswith("/"), "site_url must end with /"
 SERIES = CFG["series_name"]
-TARGET = CFG["target_repo"]
 CREDIT = (CFG.get("medium_credit") or "").strip()   # Medium markdown only, never HTML
 GIF_W = int(CFG["gif"]["width"])
 GIF_MAX_MB = float(CFG["gif"].get("max_mb", 5))

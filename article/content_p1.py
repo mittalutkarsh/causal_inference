@@ -22,6 +22,7 @@ PART = dict(
   eq=[r"$\bar{Y}_{\mathrm{push}}-\bar{Y}_{\mathrm{no\ push}}=6.5-8.0=-1.5$"],
   eq_alt="Mean sessions of push users minus mean sessions of the others equals 6.5 minus 8.0, which is minus 1.5.",
   idea="Comparing users who turned pushes on with users who didn't says pushes cost {naive} sessions a week.",
+  story=['Four users turned pushes on and averaged {m1} sessions; the other eight averaged {m0}. The gap, {naive}, says notifications make people use the app less. Look at who sits in each group, though: three of the four push users are on Android, the lightest device in the sample, while the no-push side holds the heavy iOS and web users. The comparison is mostly Android against everyone else.'],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p1-02-naive",
   body=[
    "Four users turned push notifications on and averaged {m1} sessions. The other eight averaged {m0}. Subtract and you get {naive}: by this count, notifications make people use the app less.",
@@ -36,6 +37,7 @@ PART = dict(
   eq=[r"$\bar{Y}_{1}-\bar{Y}_{0}=(\bar{Y}_{1}-\bar{Y}_{0|T=1})+(\bar{Y}_{0|T=1}-\bar{Y}_{0})=1.75+(-3.25)$"],
   eq_alt="The naive gap equals the effect on push users, which is their mean minus what they would have had without pushes, plus selection bias, which is what push users would have had without pushes minus the mean of the others.",
   idea="The naive gap is the effect on the push users plus a term that only measures who opted in.",
+  story=["Add and subtract the one number we can't observe: the sessions push users would have had without pushes. If a push user would have behaved like the no-push users on the same device, that number is {y0t}. The gap then splits cleanly. {att} is the effect on the push users, and {sel} is selection bias, a difference between two groups of people who were both unpushed. Pushes helped; the people who chose them were lighter users to begin with."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p1-03-selection",
   body=[
    "Add and subtract one quantity we never observe: the sessions the push users would have had without pushes. Call it Ȳ₀|T=1. The gap splits into the effect on the people who got pushes (the average treatment effect on the treated, ATT) and a second term that compares two groups of people who were both, in that imagined world, unpushed. The second term is selection bias. It has nothing to do with notifications.",
@@ -50,6 +52,7 @@ PART = dict(
   eq=[r"$\tau_d=\bar{Y}_{1,d}-\bar{Y}_{0,d}\qquad \tau_{\mathrm{iOS}}=17-13=4,\quad \tau_{\mathrm{Android}}=3-2=1$"],
   eq_alt="The gap within device d is the push mean minus the no-push mean on that device: 17 minus 13 is 4 on iOS, and 3 minus 2 is 1 on Android.",
   idea="Inside each device the gap is positive; the web users can't be compared at all.",
+  story=["Inside each device the comparison is fair, and both gaps are positive: {tau_ios} on iOS, {tau_and} on Android. Web users can't receive pushes, so their lane has no push user and nothing to compare. That is a lack of overlap, and no model fills it in: any number for web borrows the very device difference we were trying to remove."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p1-04-strata",
   body=[
    "Split the twelve users into three lanes, one per device, and take the gap inside each lane. On iOS the one push user had {ios1} sessions against a no-push mean of {ios0}: a gap of {tau_ios}. On Android the push users averaged {and1} against {and0}: a gap of {tau_and}. Both are positive.",
@@ -64,6 +67,7 @@ PART = dict(
   eq=[r"$\beta=\dfrac{\sum_d w_d\,\tau_d}{\sum_d w_d},\qquad w_d=n_d\,p_d\,(1-p_d)$"],
   eq_alt="Beta is the weighted average of the device gaps tau d, with weights w d equal to n d times p d times one minus p d, where n d is the number of users on the device and p d the share who opted in.",
   idea="There are several defensible ways to average {tau_ios} and {tau_and}; regression uses the variance of push inside each device as the weight.",
+  story=['Two gaps need one summary. A plain average gives {simple}, weighting by users per device gives {bysize}, and regression gives {byvar}. Regression weights each device by n·p·(1 − p): {w_ios} for iOS, {w_and} for Android. That weight peaks where opt-in is half and half, so regression leans on the best-balanced comparison, not on the biggest group or the most-treated one.'],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p1-05-weights",
   body=[
    "We want one number from {tau_ios} and {tau_and}. Averaging the two gaps gives {simple}. Weighting by users per device (4 iOS, 6 Android) gives {bysize}. Both are defensible: the first treats the devices as equally important, the second matches the sample.",
@@ -78,6 +82,7 @@ PART = dict(
   eq=[r"$Y=\alpha+\delta_{\mathrm{iOS}}\,\mathrm{iOS}+\delta_{\mathrm{And}}\,\mathrm{Android}+\beta\,T+e$"],
   eq_alt="Sessions equal a constant, plus a shift for iOS, plus a shift for Android, plus beta times the push flag T, plus an error.",
   idea="A regression of sessions on device dummies and the push flag returns β = {b_dev}, the variance-weighted average, exactly.",
+  story=["Fit sessions on device dummies and the push flag and β comes out at {b_dev}, the hand-made weighted average to every decimal. The dummies give each device its own baseline; β is the one shift push adds on top. Drop the web users and β doesn't move: a group with no push users adds nothing to it, and β says nothing about them either."],  # the one-story Medium import (medium/story-vN.html)
   fig="fig-p1-06-regression",
   body=[
    "Fit sessions on a constant, one dummy for iOS, one for Android (web is the baseline) and the push flag. The fitted coefficients are α = {a_web}, δ_iOS = {d_ios}, δ_Android = {d_and} and β = {b_dev}. The push coefficient is the number we got by hand in the last section, to every decimal.",
