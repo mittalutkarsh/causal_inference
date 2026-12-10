@@ -1,6 +1,7 @@
 import json, importlib, os, re
 from .config import SITE, SERIES, CREDIT, parts
 from .trace import text as trace_text
+from . import arch
 byhand_text = lambda s: trace_text(s["trace"]) if s.get("trace") else s["byhand"]   # a trace section prints its tables
 
 def main():
@@ -16,10 +17,10 @@ def main():
         C = getattr(M0, "CASE", None)
         if not C: return
         if C.get("hook"):   # the hook and the punch open every article (CLAUDE.md, Phase 1)
-            L += [f"“{fmt(C['hook'])}”", "", fmt(C["stakes"]), "", f"**{fmt(C['punch'])}**", ""]; img("fig-question-type")
-        L += ["## The business question and the process", "", f"“{fmt(C['question'])}”", "", "Decision at stake: " + fmt(C["decision"]), ""]
+            L += [fmt(C["hook"]), "", fmt(C["stakes"]), "", f"**{fmt(C['punch'])}**", ""]; img("fig-question-type")
+        L += ["## The business case", ""] + [x for k, lab in arch.BRIEF if C.get(k) for x in (f"**{lab}.** {fmt(C[k])}", "")]
         for t in C.get("trap", []): L += [fmt(t), ""]
-        if getattr(M0, "ARCH", None): img("fig-arch-process")
+        if getattr(M0, "ARCH", None): L += ["## The process, end to end", ""]; img("fig-arch-process")
 
     def build(i):
         P = importlib.import_module(f"content_p{i}").PART; page = f"{SITE}{P['slug']}.html"

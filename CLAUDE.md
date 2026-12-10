@@ -60,9 +60,13 @@ Run `/build-article` to start.
 4. Research how the topics are best taught (textbooks, education research, good visual
    explainers), with citations, and say where each principle shows up. If web search is
    unavailable, say so and mark every citation unverified.
-5. Open with the hook and the punch (`CASE.hook`, `stakes`, `punch`): the claim a stakeholder would say out
-   loud, the action it would trigger, and what the article's own numbers say instead (a `{placeholder}`
-   from data.V). Name the question type (`kind`: predict, effect, target or cause, with `kind_note` the
+5. Open with the hook and the punch (`CASE.hook`, `stakes`, `punch`), told as a scene, not a statistic.
+   The hook puts the reader in the room where a decision is about to be made (a review, a dashboard, a
+   message), names the number on screen and the claim someone says out loud. The stakes say, in business
+   terms and to "you", what happens if the room acts on that claim. The punch says plainly what the
+   article's own numbers show instead, with one number (a `{placeholder}` from data.V) and no hedges;
+   the hedges belong in the sections. Then the business case (`who`, `decision`, `worth`, `metric`,
+   `data`, `question`), with the question last and stated precisely. Name the question type (`kind`: predict, effect, target or cause, with `kind_note` the
    article's own question and `also` for types it touches) and the rung on Pearl's ladder (`rung`: seeing,
    doing or imagining). Then the business use case: the question a team asks, the decision it drives, and
    why the obvious analysis fails. Never use internal company material (meeting notes, slides, colleagues'

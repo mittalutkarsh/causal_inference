@@ -58,9 +58,9 @@ def page(P):
     i = P["n"]; secs = P["sections"]
     toc = "".join(f'<a href="#{s["id"]}">{s["n"].lstrip("0")} · {html.escape(s["title"].split(":")[0])}</a>' for s in secs)
     o = [head(f'{P["title"]} · {SERIES}, part {i}', P["subtitle"], M.EMOJI),
-         f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary>{series_nav(i)}<div style="height:10px"></div>{'<a href="#case">The business question</a>' if i == 1 and getattr(M, "CASE", None) else ""}<a href="#model">The tiny model</a>{toc}<a href="#next">Where this leaves us</a></details></nav><main>',
+         f'<div class="wrap"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary>{series_nav(i)}<div style="height:10px"></div>{'<a href="#case">The business case</a>' if i == 1 and getattr(M, "CASE", None) else ""}<a href="#model">The tiny model</a>{toc}<a href="#next">Where this leaves us</a></details></nav><main>',
          f'<header><button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Toggle dark mode">◐ Theme</button><div class="kicker">{SERIES} · part {i} of {NP}</div><h1>{html.escape(P["title"])}</h1><p class="sub">{fmt(P["subtitle"])}</p></header>',
-         f'<section id="case" class="first">{hook()}<h2>The business question and the process</h2>{process()}</section>' if i == 1 and getattr(M, "CASE", None) else "",
+         f'<section id="case" class="first">{hook()}<h2>The business case and the process</h2>{process()}</section>' if i == 1 and getattr(M, "CASE", None) else "",
          story(f"fig-p{i}-00-roadmap", FIGS[f"fig-p{i}-00-roadmap"]["alt"])]
     o += [f"<p>{fmt(t)}</p>" for t in P["hook"]]
     o.append('<section id="model"><h2>The tiny model</h2>')

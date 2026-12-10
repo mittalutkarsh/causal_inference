@@ -6,7 +6,7 @@ PART = dict(
  subtitle="Causal Inference, by Hand (part 1 of 3): the naive gap, selection bias, overlap, and why a regression coefficient is a weighted average you probably would not pick.",
  tags=["Causal Inference", "Data Science", "Statistics", "Regression", "Machine Learning"],
  hook=[
-  "A product team ships push notifications. A week later someone pulls the numbers: users who turned pushes on had fewer sessions than users who didn't. Another analyst adds a device control to a regression and the sign flips: pushes now add {b_dev} sessions a week. Both numbers come from the same twelve rows.",
+  "Two numbers came out of that week: the slide's {naive}, and a regression with a device control that flips the sign to {b_dev} sessions a week. Both come from the same twelve rows, and neither is the effect yet.",
   "This series works through that disagreement by hand. Every number is small enough to check on paper, and every number is computed from the same twelve users. Part 1 shows where the naive gap goes wrong and what a regression with controls is actually averaging. Part 2 asks when that average deserves to be called an effect. Part 3 is about which controls help and which ones quietly break the estimate.",
  ],
  model_intro=[

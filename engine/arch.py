@@ -1,4 +1,4 @@
-"""The business question and the end-to-end process, from meta.CASE and meta.ARCH.
+"""The hook, the business case and the end-to-end process, from meta.CASE and meta.ARCH.
 
 ARCH = dict(title, h, groups, nodes, edges, scenarios, where). Coordinates are px in a 1200-wide space.
   groups     [dict(label, x, y, w, h)]                dashed containers
@@ -67,10 +67,14 @@ def svg(A, uid, here=(), mini=False):
                  f'<text x="{n["x"] + n["w"] / 2:.0f}" y="{ly:.0f}" style="font-size:{fit(_v(n["label"]), n["w"], 15):.1f}px">{html.escape(_v(n["label"]))}</text>{sub}</g>')
     return "".join(o) + "</svg>"
 
+# The business case, in the order a decision-maker reads it; the question comes last, stated precisely.
+BRIEF = [("who", "Who is asking"), ("decision", "The decision"), ("worth", "What it's worth"), ("metric", "How it is measured"),
+         ("data", "What data there is"), ("question", "The question, precisely")]
+
 def case_html(C, fmt):
     trap = "".join(f"<p>{fmt(t)}</p>" for t in C.get("trap", []))
-    return (f'<div class="case"><div class="kick">The business question</div><blockquote>{fmt(C["question"])}</blockquote>'
-            f'<p><b>Decision at stake.</b> {fmt(C["decision"])}</p>'
+    rows = "".join(f'<div class="br{" q" if k == "question" else ""}"><dt>{lab}</dt><dd>{fmt(C[k])}</dd></div>' for k, lab in BRIEF if C.get(k))
+    return (f'<div class="case"><div class="kick">The business case</div><dl class="brief">{rows}</dl>'
             + (f'<div class="trap"><div class="kick">Why the obvious analysis fails</div>{trap}</div>' if trap else "") + "</div>")
 
 # ---------- hook, punch and question type (CASE.hook / punch / stakes / kind / also / rung) ----------
@@ -93,7 +97,7 @@ def qtypes(C):
 def hook_html(C, fmt):
     cols = "".join(f'<div class="qc l{lv}"><b>{html.escape(n)}</b><span>{html.escape(q)}</span><i>{html.escape(t)}</i></div>' for _, n, q, t, lv in qtypes(C))
     rungs = "".join(f'<div class="rg{" on" if k == C["rung"] else ""}"><b>{html.escape(n)}</b><span>{html.escape(d)}</span></div>' for k, n, d in RUNGS)
-    return (f'<div class="hook"><div class="kick">What you will hear</div><blockquote class="claim">{fmt(C["hook"])}</blockquote>'
+    return (f'<div class="hook"><blockquote class="claim">{fmt(C["hook"])}</blockquote>'
             f'<p class="stakes">{fmt(C["stakes"])}</p><p class="punch">{fmt(C["punch"])}</p></div>'
             f'<div class="qtype"><div class="kick">What kind of question this is</div><div class="qcols">{cols}</div>'
             f'<div class="rungs">{rungs}</div><div class="qsrc">{html.escape(RUNG_SRC)}</div></div>')
@@ -101,7 +105,7 @@ def hook_html(C, fmt):
 def validate_case(C):
     """The opening every article needs: hook, stakes, punch, a known question type and rung."""
     if not C: return []
-    bad = [f"CASE['{k}'] missing" for k in HOOK_KEYS if not C.get(k)]
+    bad = [f"CASE['{k}'] missing" for k in HOOK_KEYS + tuple(k for k, _ in BRIEF) if not C.get(k)]
     keys = [t[0] for t in TYPES]
     if C.get("kind") and C["kind"] not in keys: bad.append(f"CASE['kind'] = {C['kind']!r}, not one of {keys}")
     if C.get("kind") and not C.get("kind_note"): bad.append("CASE['kind_note'] missing: the article's own question for its type")

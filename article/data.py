@@ -147,7 +147,7 @@ def s(v, d=None):
     return t.replace("-", "−")
 f1 = lambda v: s(v, 1); f2 = lambda v: s(v, 2)
 V = dict(
-  N=str(N), m1=f1(C['m1']), m0=f1(C['m0']), naive=f1(C['naive']), sum1="26", sum0="64",
+  N=str(N), m1=f1(C['m1']), m0=f1(C['m0']), naive=f1(C['naive']), naive_abs=f1(-C['naive']), sum1="26", sum0="64",
   att=f2(C['att']), sel=f2(C['selbias']), y0t=f2(C['y0_treated']),
   ios1=f"{C['mean_dev']['iOS'][0]:g}", ios0=f"{float(C['mean_dev']['iOS'][1]):g}", and1=f"{float(C['mean_dev']['Android'][0]):g}",
   and0=f"{float(C['mean_dev']['Android'][1]):g}", web0=f1(C['mean_dev']['Web'][1]),

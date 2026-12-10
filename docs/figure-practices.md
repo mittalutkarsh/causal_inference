@@ -8,9 +8,16 @@ check enforces is marked **[check]**; the rest is for the writer and the reviewe
 
 Every article opens with three beats before the business question (`meta.CASE`, rendered by `engine/arch.py`):
 
-1. **Hook**: the claim a stakeholder would say out loud, in their words ("Push users opened the app 1.5 fewer times").
-2. **Stakes**: the action that claim would trigger if nobody checked it.
-3. **Punch**: what the article's own numbers say instead, with the number in the sentence.
+1. **Hook, as a scene**: the room where a decision is about to be made, the number on the screen, and the claim
+   someone says out loud ("Monday's product review … the pushes aren't working, so let's turn them off").
+2. **Stakes, in business terms**: what the room will do with that claim and what it costs if the claim is wrong,
+   said to "you". Nobody in the room fits a model; they act on the slide.
+3. **Punch, in plain words**: what the article's own rows show instead, with one number and no hedges. The
+   uncertainty is real, and it belongs in the sections that can explain it.
+
+Then the **business case**, in the order a decision-maker reads it: who is asking, the decision and its options,
+what it is worth, how it is measured, what data exists, and last the question stated precisely (for an effect
+question, "if we did X for a user, how much would Y change?").
 
 Then a card names the question type (prediction, effect, targeting or root cause) and the rung of Pearl's Ladder of
 Causation (seeing, doing, imagining), so a reader knows which tools apply before the first section. The end-to-end

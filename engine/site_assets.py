@@ -72,6 +72,8 @@ section.first{border-top:none;margin-top:8px;padding-top:8px}
 .case{border:1px solid var(--rule);background:var(--paper);padding:14px 18px;margin:18px 0}
 .kick{font:600 12px 'Fira Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 .case blockquote{margin:6px 0 12px;padding:14px 16px;background:#162033;color:#f2a7b8;font:15.5px/1.6 'Fira Mono','DejaVu Sans Mono',monospace}
+.brief{margin:4px 0 0}.brief .br{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--rule)}.brief dt{font:600 13px 'Fira Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:3px}.brief dd{margin:0}
+.brief .br.q dd{font-weight:700}@media(max-width:560px){.brief .br{grid-template-columns:1fr;gap:2px}}
 .case .trap{border-left:4px solid var(--blue);background:var(--card);padding:10px 14px;margin-top:10px}.case .trap p{margin:6px 0}
 .arch{border:1px solid var(--rule);background:var(--card);margin:16px 0 22px}
 .arch .ah{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--code);border-bottom:1px solid var(--rule)}

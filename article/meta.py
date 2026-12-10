@@ -41,9 +41,9 @@ AUDIT_ALLOW = ["0.75", "1.5", "1.50", "2.25", "4.5", "5.5", "95", "100", "1200",
 # The whole series as ONE Medium story (medium/story-vN.html); each section links to its full version on the site.
 STORY = dict(
     title="Push Users Used the App Less. That Doesn't Mean the Push Hurt.",
-    subtitle="A causal-inference walkthrough on twelve users. The same rows give four estimates, {naive}, {b_dev}, {b_long} and {b_bad}, as selection bias, regression weights, an omitted variable and a bad control each move the number.",
+    subtitle="A product review, a slide that says pushes hurt, and twelve users who say otherwise. Selection bias, regression weights, omitted variables and bad controls, worked by hand.",
     intro=[
-        "A product team ships push notifications. A week later someone pulls the numbers: users who turned pushes on had fewer sessions than users who didn't. Another analyst adds a device control to a regression and the sign flips: pushes now add {b_dev} sessions a week. Both numbers come from the same twelve rows.",
+        "Two numbers came out of that week: the slide's {naive}, and a regression with a device control that flips the sign to {b_dev} sessions a week. Both come from the same twelve rows, and neither is the effect yet.",
         "This story works through that disagreement by hand, in three steps. First, where the naive gap goes wrong and what a regression with controls is really averaging. Then, when that average deserves to be called an effect. Last, which controls help the estimate and which quietly break it.",
         "The data: twelve users, one week after launch. Each has a device (4 on iOS, 6 on Android, 2 on the web), a yes-or-no for push notifications and a count of sessions that week. Web users can't receive pushes at all. Two more columns arrive later: how many of the two months before launch each user spent as a heavy user, and how many pushes they opened this week. The first was fixed before anyone saw the opt-in prompt; the second exists only because of the pushes. That difference decides whether a column belongs in a regression.",
         "Each user has a name so you can follow them through every By-hand table. Three are tinted blue throughout: Ava, the one iOS user with pushes; Eli, an Android user with pushes; and Kai, a web user who can't get them.",
@@ -67,13 +67,17 @@ AUDIT_ALLOW = AUDIT_ALLOW + TRACE_NUMBERS   # table cells are computed in traces
 
 # The business question and the end-to-end process (engine/arch.py): site stepper, per-section map, Medium GIF.
 CASE = dict(
-    hook="Push users averaged {m1} sessions last week; everyone else averaged {m0}. The pushes aren't working, so turn them off.",
-    stakes="Left unchecked, that claim switches pushes off for every user, including the ones they help.",
-    punch="Read carefully, the same twelve rows say a push adds about {b_long} sessions a week. Twelve users can't pin that down, but the {naive} was never about pushes: it measured who opted in.",
+    hook="Monday's product review. Push notifications have been live for three weeks, opt-in only, and the slide on screen says push users averaged {m1} sessions last week while everyone else averaged {m0}. Someone says what half the room is thinking: the pushes aren't working, so let's turn them off.",
+    stakes="Nobody in that room is going to fit a regression. They will act on the slide. If the slide is wrong, a feature that helps gets switched off for everyone, and nobody finds out, because once pushes are off there is nothing left to compare.",
+    punch="The slide is wrong, and the same twelve rows show it. Compare users on the same device and pushes add sessions on every device that has them. The {naive_abs}-session gap was never about pushes. It was about who opted in.",
     kind="effect", kind_note="Did pushes raise weekly sessions?", also={"target": "Part 3: iOS {ixu_ios} vs Android {ixu_and} per push"}, rung="doing",
-    question="Push notifications launched to users who opted in. Do they raise weekly sessions, and should we turn them on by default for everyone?",
-    decision="Default-on reaches every user, including the ones who never asked for pushes. Getting the sign wrong either gives up engagement or annoys everyone.",
-    trap=["The obvious analysis compares users who opted in with users who didn't. On our twelve users it says pushes cost {naive} sessions a week. The people who opted in were mostly Android users, who use the app less anyway, so the comparison measures who chose pushes, not what pushes do.",
+    who="The growth team that launched push notifications three weeks ago, to users who opted in.",
+    decision="Turn pushes on by default for every user, keep them opt-in, or switch them off.",
+    worth="Default-on changes the app for everyone at once. Get the sign right and weekly engagement rises across the user base. Get it wrong and you either annoy every user or throw away a feature that works.",
+    metric="Weekly sessions per user, the number the team reports every Monday.",
+    data="One week of sessions for twelve users, with each user's device and whether they opted in. Later we add how heavily each one used the app before launch. There has been no experiment yet.",
+    question="If we turned pushes on for a user, how many more sessions would that user have in a week?",
+    trap=["The slide compares users who opted in with users who didn't, and those are different people. Most push users are on Android, where everyone uses the app less, so the comparison measures who chose pushes, not what pushes do.",
           "The process below is the route this series takes instead, one box per section. It walks the naive read first, then the careful one."],
 )
 _n = lambda id, label, sub, x, y, w=200: dict(id=id, label=label, sub=sub, x=x, y=y, w=w)
