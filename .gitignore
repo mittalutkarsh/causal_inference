@@ -19,3 +19,5 @@ upload_files/*
 
 # third-party book text: local only, never in git
 library/*/source.md
+library/*/summary.md
+library/*/outline.md
