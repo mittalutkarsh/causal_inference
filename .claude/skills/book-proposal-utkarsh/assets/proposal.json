@@ -1,0 +1,47 @@
+{
+  "title": "Personalized Recommendation at Scale",
+  "subtitle": "Recommender Systems Explained by Hand and Deployed in Production",
+  "meta": [
+    "Utkarsh Mittal and Mogana Kumaran S.",
+    "250–300 pages, colour figures, companion code and workbooks",
+    "Computer Science / Machine Learning / Recommender Systems",
+    "[email] · linkedin.com/in/utkarsh-mittal-6b96076"
+  ],
+  "hook": "Learn how industrial recommender systems choose what people see by computing every step by hand, then build and deploy one.",
+  "sections": [
+    {"head": "The book", "paras": [
+      "Song queues, product carousels and video feeds are produced by recommender systems that pick a few items from tens of millions in about a tenth of a second. Engineers usually learn these systems from research papers and framework documentation, which describe the architecture but skip the arithmetic that decides what a user actually sees.",
+      "This book works through that arithmetic. Each method is computed by hand on the same small cast of users and songs, with matrices small enough to check with a pencil and the equation printed above each one. The same ideas are then carried into production code: two-tower retrieval, multi-task ranking and bandit-based reranking, served from a feature store on Kubernetes."
+    ]},
+    {"head": "Why now", "paras": [
+      "Two-tower retrieval, multi-task rankers and contextual bandits are now standard parts of production recommenders, and teams hiring for this work want engineers who understand both the models and the serving stack."
+    ]},
+    {"head": "After reading this book, readers will be able to", "bullets": [
+      "Compute a recommendation by hand, from embeddings to a ranked list, and explain where any score came from.",
+      "Design a multi-stage funnel and estimate its cost and latency before writing code.",
+      "Train and evaluate two-tower, multi-task (MMoE) and bandit models, including diversity and multi-objective trade-offs.",
+      "Deploy them with a feature store, KServe on Kubernetes and a CI/CD pipeline."
+    ]},
+    {"head": "Audience", "paras": [
+      "ML engineers, recommender-systems engineers, data scientists and tech leads working on search, discovery and personalization; also graduate students, MLOps engineers and technical product managers. Readers should know Python and introductory linear algebra and machine learning."
+    ]},
+    {"head": "What makes it different", "paras": [
+      "Every chapter pairs step-by-step figures with by-hand matrix walk-throughs in the “AI by Hand” style, using one running example from the first chapter to the last. Each chapter also comes with an Excel workbook of live formulas, an interactive web version on the companion site, and runnable code."
+    ]},
+    {"head": "Contents (10 chapters)", "paras": [
+      "I. Problem formulation and multi-stage systems (ch. 1–2) · II. Candidate generation and vector retrieval: matrix factorization, two-tower models, ANN search, cold start (3–4) · III. Ranking and multi-task learning: feature interactions, neural CF, MMoE (5–6) · IV. User behaviour and multi-objective bandits: consumption diversity, intent, ε-greedy and UCB (7–8) · V. Deployment, MLOps and evaluation: feature stores, KServe, offline and online testing (9–10)"
+    ]},
+    {"head": "Competing titles", "table": [
+      ["Ricci, Rokach & Shapira (eds.), Recommender Systems Handbook, 3rd ed., Springer, 2022", "Broad research reference across methods. This book follows one system end to end, from worked numbers to deployment."],
+      ["Leskovec, Rajaraman & Ullman, Mining of Massive Datasets, 3rd ed., Cambridge, 2020", "Large-scale algorithms, with one chapter on recommendation. This book covers the full multi-stage funnel and modern neural models."],
+      ["Falk, Practical Recommender Systems, Manning, 2019", "Code-led introduction. This book adds two-tower, multi-task and bandit models and the serving stack."],
+      ["Bischof & Yee, Building Recommendation Systems in Python and JAX, O'Reilly, 2023", "Production systems taught through code. This book works the math out by hand before the code."]
+    ]},
+    {"head": "Authors", "paras": [
+      "Utkarsh Mittal designs and deploys personalization systems in industry, covering multi-stage funnels, two-tower retrieval, vector search and production MLOps, and has designed and taught internal courses for ML engineers. Mogana Kumaran S. is a senior staff software engineer specialising in large-scale system architecture, deep learning and low-latency inference, with hands-on experience building MLOps deployment pipelines for discovery engines."
+    ]},
+    {"head": "Status", "paras": [
+      "Chapters 1 and 2 are written and typeset with figures and workbooks (36-page sample available); chapter 3 is drafted. Full manuscript: [target date]."
+    ]}
+  ]
+}

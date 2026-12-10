@@ -1,0 +1,12 @@
+# Edit this file once per article.
+title_hint: ""                    # optional working title; Phase 1 proposes the final one
+series_name: "Math for ML, by Hand"  # shown as the kicker on pages; change per series
+parts: auto                       # auto, or a number (1 = single article)
+target_repo: mittalutkarsh/REPLACE_ME          # site repo that GitHub Pages serves
+site_url: https://mittalutkarsh.github.io/REPLACE_ME/   # must end with /
+medium_credit: ""                 # optional. Appears ONLY as the last line of the Medium markdown, never in HTML
+import_version: 3                 # import pages are *-v3.html; bump before every re-import (Medium caches by URL)
+gif:
+  width: 1400                     # Medium needs >= 1192 px for all image layouts
+  max_mb: 5
+audience: "ML engineers and data scientists who use these tools daily"

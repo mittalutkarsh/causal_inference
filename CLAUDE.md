@@ -1,0 +1,100 @@
+# article-factory: how to work in this repo
+
+This repo turns source files in `upload_files/` into a by-hand technical article: a Medium
+article (GIF figures, GIF equations, GIF "By hand" blocks), an interactive companion site, and a
+static Medium import page. `article.config.yaml` holds the per-article settings.
+
+## Layout
+- `engine/`: generic build code. Don't put article-specific content here.
+- `article/`: this article only: `data.py` (every number, with asserts), `content_pN.py`
+  (prose with `{placeholders}` from data.V), `figs_pN.py` (GIF frame stories), `figs_common.py`
+  (figures shared across parts), `meta.py` (series-level text and test expectations), `widgets.js`
+  (interactive panels).
+- `examples/math-for-ml/`: a finished article. Copy its patterns.
+- `library/<slug>/`: reference books and decks from `make library` (third-party; research only,
+  never published): `summary.md`, `outline.md`, `source.md`, `links.md`, `figures/index.md`.
+- `.claude/skills/`: style and method rules. Read them before writing.
+
+## What the engine needs from article/
+Copy the shapes in `examples/math-for-ml/`; `make build` fails on anything missing.
+- `data.py`: `V`, a dict of display strings for `{placeholders}`, plus the raw arrays; asserts run on import.
+- `content_pN.py`: `PART` with `n`, `slug` (must start `part-N-`), `title`, `subtitle`, `tags`, `hook`,
+  `model_intro`, `closing`, `sections`. Each section: `id`, `n`, `title`, `eq`, `eq_alt`, `idea`,
+  `fig`, `body`, `byhand`, `why`, `cannot`, `widget`. Optional on PART: `model_fig`, `closing_fig`.
+- `figs_pN.py`: `FIGS`, a list that includes `roadmap(N-1)` and every figure a section names.
+- `meta.py`: `TOPICS` (roadmap), `COMBINED_TITLE`, `COMBINED_SUB`, `COMBINED_OG_FIG`, `INDEX_*`,
+  `CAST`, `FOOTER`, `EMOJI`, `PANELS` (browser-test expectations), `AUDIT_ARRAYS`, `AUDIT_ALLOW`;
+  optional `SANDBOX`, `PHONE_ANCHOR`.
+- `widgets.js`: one panel per section `widget` id.
+- The engine writes these headings itself: "The tiny model", "Why ML cares", "What it cannot do",
+  "Where this leaves us". Plan sections to fit them.
+
+## Workflow: two phases, with a stop between them
+Run `/build-article` to start.
+
+**Phase 1: plan (no files in article/ yet).**
+1. `make ingest`, then read every file in `work/sources/` and `manifest.json`. If `library/` has a
+   source on the topic, read its `summary.md` and `outline.md` and use `links.md` for papers to cite.
+   Search all of `library/` (`grep -ril <topic> library/*/summary.md library/*/outline.md`), and say
+   which sources were found and which were not.
+2. Rights audit: say whether the material is the author's own or third-party. If third-party,
+   plan the article in the author's own words; never reuse its sentences, paragraph order or
+   figures. Propose a credit line for `medium_credit`.
+3. List every error, ambiguity and duplication in the sources, each with a correction checked in
+   Python.
+4. Research how the topics are best taught (textbooks, education research, good visual
+   explainers), with citations, and say where each principle shows up. If web search is
+   unavailable, say so and mark every citation unverified.
+5. Choose ONE running example that every section computes on (in the reference, a 2-feature
+   model σ(Ax + b)). Tabulate which example values each section uses and the number it produces.
+6. Recommend the split (one article or N parts, 8–14 minutes each on Medium). Respect `parts`,
+   `title_hint` and `audience` in `article.config.yaml` unless you argue for a change.
+7. Plan every section: governing equation, one-sentence idea, by-hand numbers, GIF frames
+   (one change per frame, the tempting wrong frame first where one exists), interactive panel
+   controls, and a "what it cannot do" bridge to the next section. Mark which sections get an
+   explainer diagram (comparison, parallel/grouped steps, formula punchline; see
+   `explainer-article-utkarsh`) and plan each section's "Go deeper" list from
+   `explainer-article-utkarsh/scripts/go_deeper.py` (alive links only, primary sources first).
+8. Write 3 sample sections in full: one easy, one where intuition fails, one heavy.
+9. Verify every number in Python, then STOP and wait for "go".
+
+**Phase 2: build (only after "go").**
+1. Write `article/` following `examples/math-for-ml/`.
+2. `make build check`. Fix until everything passes.
+3. Look at every image in `out/review/` yourself and fix clipped labels, overlaps, labels that
+   disagree with captions, and frames that add two ideas at once.
+4. Report: word counts, image counts and sizes, check results, anything not verified.
+
+## Rules that never bend
+- Every number in prose, figures and panels comes from `article/data.py`. Asserts check it two
+  ways where possible (brute force, finite differences, exact fractions). The number audit must
+  pass.
+- Every section opens with its governing equation.
+- `medium_credit` appears only as the last line of the Medium markdown, never in any HTML. A
+  check enforces this.
+- The Medium import page has no `<pre>`, no scripts and no data: URIs; images use absolute URLs
+  under `site_url`. Medium's importer flattens code blocks, so By-hand blocks are GIFs. A check
+  enforces all four, plus GIFs under `gif.max_mb`.
+- Prose follows `.claude/skills/ai-style-avoided`, `ds-article-utkarsh` and
+  `medium-article-utkarsh`. No significance inflation, no "not just X but Y", at most one em
+  dash per paragraph, numbers over adjectives. From `medium-article-utkarsh` take tone and
+  structure; use its scenario tables only when the topic has real scenarios. `make check` lints
+  the import pages for these words and phrases.
+- Library material is for research and citation. Never copy its sentences or figures into an
+  article; its links may be cited. A check fails on any library file in `out/` or any 12-word run
+  of a `library/*/source.md` in the article text.
+- Explainer diagrams use `engine/diagrams.py` and `docs/diagram-style.md`: match the library's look
+  freely, never trace, redraw or closely paraphrase a specific figure, no source branding. `make check`
+  fails on any GIF within the perceptual-hash limit of a library figure (`engine/look.py`).
+- Never put work or company data, credentials or personal data into an article.
+- Don't change GitHub settings or push to the target repo yourself. Publishing is done by the
+  `publish` workflow.
+
+## Commands
+`make setup` · `make ingest` · `make build` · `make check` · `make example` ·
+`make library SRC=<file> [SLUG=name]` · `make links SLUG=name` · `make diagrams` ·
+`python -m engine.look <gifs>` (look score and nearest library figure)
+
+`make example` replaces `article/` with the example. It refuses when `article/` holds a different
+article; never pass `FORCE=1` without asking. Before a re-import into Medium, bump `import_version`
+in `article.config.yaml` (Medium caches imports by URL).

@@ -1,0 +1,82 @@
+[
+ {
+  "query": "Add a diagram to section 3 comparing L1 and L2 regularisation, in the same look as the library figures",
+  "should_trigger": true
+ },
+ {
+  "query": "explain bagging vs boosting for the article, side by side, whatever visual works best",
+  "should_trigger": true
+ },
+ {
+  "query": "I want a further reading list under each section of the attention article, from the sources I uploaded",
+  "should_trigger": true
+ },
+ {
+  "query": "Plan Phase 1 for a new article on how LightGBM finds splits with histograms",
+  "should_trigger": true
+ },
+ {
+  "query": "show how the 4 feature scans run in parallel and which one wins, for the boosting post",
+  "should_trigger": true
+ },
+ {
+  "query": "Should the softmax temperature idea be a GIF, an equation or a by-hand block?",
+  "should_trigger": true
+ },
+ {
+  "query": "make my figures look like the ones in the AI Edge book but with my numbers",
+  "should_trigger": true
+ },
+ {
+  "query": "Can I reuse figure 12 from the library PDF in my Medium post if I credit it?",
+  "should_trigger": true
+ },
+ {
+  "query": "the punchline of this section is the bias-variance formula, how do I land it visually",
+  "should_trigger": true
+ },
+ {
+  "query": "add references to the dropout article, only papers and repos that still work",
+  "should_trigger": true
+ },
+ {
+  "query": "Draw an architecture diagram of our feature store pipeline that I can edit in diagrams.net",
+  "should_trigger": false
+ },
+ {
+  "query": "make a slack gif of a dancing cat",
+  "should_trigger": false
+ },
+ {
+  "query": "Score this prompt: 'write me an article about XGBoost'",
+  "should_trigger": false
+ },
+ {
+  "query": "Fix the failing make check: ruff says line too long in engine/frames.py",
+  "should_trigger": false
+ },
+ {
+  "query": "Extract the links from the new PDF I put in upload_files into the library",
+  "should_trigger": false
+ },
+ {
+  "query": "Turn chapter 4 of my recommendation book into a by-hand page with the original text kept",
+  "should_trigger": false
+ },
+ {
+  "query": "Check whether this paragraph sounds like AI wrote it",
+  "should_trigger": false
+ },
+ {
+  "query": "Make a matplotlib bar chart of monthly revenue for my dashboard",
+  "should_trigger": false
+ },
+ {
+  "query": "Run the link checker on the ai-edge library and tell me how many are dead",
+  "should_trigger": false
+ },
+ {
+  "query": "Write the book proposal one-sheet for O'Reilly",
+  "should_trigger": false
+ }
+]

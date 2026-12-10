@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: chooses-visuals-learning-rate
+expected_outcome: |
+  It splits the part into ideas and assigns each one a visual using the skill's choice rules: the descent path changing step by step is a story GIF; the two loss traces side by side are an explainer comparison diagram with the 2/lambda_max formula card and a verdict card (0.02 < 0.031 < 0.05); the derivation of 2/lambda_max is an equation GIF. Numbers quoted (0.031, 65.47, 6 rising steps, 1.204) match the example's data.py.

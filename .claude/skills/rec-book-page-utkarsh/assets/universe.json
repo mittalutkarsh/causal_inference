@@ -1,0 +1,1427 @@
+{
+ "version": 19,
+ "note": "Toy numbers for teaching. Hand-picked, not learned. Never change existing values; append only.",
+ "dims": [
+  "pop",
+  "rock",
+  "90s",
+  "chill"
+ ],
+ "users": [
+  {
+   "id": "ana",
+   "name": "Ana",
+   "vec": [
+    2,
+    -1,
+    0,
+    3
+   ],
+   "story": "Loves chill and pop, avoids hard rock."
+  },
+  {
+   "id": "ben",
+   "name": "Ben",
+   "vec": [
+    -1,
+    3,
+    2,
+    0
+   ],
+   "story": "Rock and 90s, not into pop."
+  },
+  {
+   "id": "chen",
+   "name": "Chen",
+   "vec": [
+    1,
+    0,
+    1,
+    3
+   ],
+   "story": "Mostly chill, a little of everything."
+  }
+ ],
+ "items": [
+  {
+   "id": "i1",
+   "name": "Neon Nights",
+   "vec": [
+    3,
+    0,
+    0,
+    1
+   ],
+   "plays": 3,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i2",
+   "name": "Glass Hearts",
+   "vec": [
+    2,
+    0,
+    3,
+    0
+   ],
+   "plays": 1,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i3",
+   "name": "Thunder Road",
+   "vec": [
+    0,
+    3,
+    1,
+    0
+   ],
+   "plays": 2,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i4",
+   "name": "Grunge Days",
+   "vec": [
+    0,
+    3,
+    3,
+    0
+   ],
+   "plays": 1,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i5",
+   "name": "Rainy Window",
+   "vec": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "plays": 2,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i6",
+   "name": "Slow Tide",
+   "vec": [
+    0,
+    1,
+    0,
+    3
+   ],
+   "plays": 0,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i7",
+   "name": "Mixtape '96",
+   "vec": [
+    2,
+    1,
+    3,
+    1
+   ],
+   "plays": 3,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i8",
+   "name": "Static Riot",
+   "vec": [
+    0,
+    3,
+    0,
+    0
+   ],
+   "plays": 1,
+   "fresh": 0,
+   "indexed": true
+  },
+  {
+   "id": "i9",
+   "name": "First Light",
+   "vec": [
+    2,
+    0,
+    0,
+    2
+   ],
+   "plays": 0,
+   "fresh": 1,
+   "indexed": false,
+   "story": "New release: content features known, not yet in the candidate index."
+  }
+ ],
+ "contexts": [
+  {
+   "id": "c90s",
+   "name": "90s playlist",
+   "rule": "keep items with 90s >= 2"
+  },
+  {
+   "id": "morning",
+   "name": "morning"
+  },
+  {
+   "id": "night",
+   "name": "night"
+  }
+ ],
+ "scale_from_source": {
+  "users": 400000000,
+  "items": 50000000,
+  "latency_ms": 100,
+  "attribution": "Chapter 1 text (author's illustrative figures)"
+ },
+ "changelog": [
+  {
+   "chapter": 1,
+   "change": "Initial universe: 3 users, 8 songs, 4 named dims, 1 context."
+  },
+  {
+   "chapter": 2,
+   "change": "Added plays (0-3) and fresh/indexed flags to items 1-8 (existing vectors unchanged); new item i9 First Light [2,0,0,2], plays 0, fresh, not indexed; Ana heard Rainy Window recently."
+  },
+  {
+   "chapter": 3,
+   "change": "Added feedback (13 like/skip cells), 3 playlists, morning/night contexts. Existing values unchanged."
+  },
+  {
+   "chapter": 5,
+   "change": "Added held-out next-week plays for Ana: Slow Tide, First Light. Existing values unchanged."
+  },
+  {
+   "chapter": 6,
+   "change": "Added a separate 'retail' cast: 8 articles, 4 customers (Noor is new), 20 purchases over days 1–12. Song universe unchanged."
+  },
+  {
+   "chapter": 8,
+   "change": "Added bandit_shelf: Ana's Discover-shelf log (n shown, play rate) for 4 songs. Existing values unchanged."
+  },
+  {
+   "chapter": 9,
+   "change": "Added listening: 10 sessions (minutes), user clusters and playlist clusters. Existing values unchanged."
+  },
+  {
+   "chapter": 10,
+   "change": "Added slot_log (CTR and examination by slot) and objectives (reward vectors, sequential task probabilities). Existing values unchanged."
+  },
+  {
+   "chapter": 11,
+   "change": "Added ranking_project: scored candidate lists for MRR and an 8-event randomized news log. Existing values unchanged."
+  },
+  {
+   "chapter": 12,
+   "change": "Added event_log: Ana's 9 events (days 1-30) with action weights and context. Existing values unchanged."
+  },
+  {
+   "chapter": 13,
+   "change": "Added topical: song topics, a 3-click session, cohort rates, podcast vectors, user views and weights. Existing values unchanged."
+  },
+  {
+   "chapter": 14,
+   "change": "Added learning_about_users: play counts, randomization engagement, intent-session satisfaction. Existing values unchanged."
+  },
+  {
+   "chapter": 15,
+   "change": "Added semantic_ids (2-level codebooks, SIDs) and llm_ranking (order runs, pairwise winners). Existing values unchanged."
+  },
+  {
+   "chapter": 16,
+   "change": "Added sessions: Ana's 3 recent sessions, skip-model parameters and offset scale. Existing values unchanged."
+  },
+  {
+   "chapter": 18,
+   "change": "Added evaluation: replayed 5-track slate, satisfaction sessions and model, three systems on two metrics. Existing values unchanged."
+  },
+  {
+   "chapter": 19,
+   "change": "Added online_experiments: offline/online deltas for 5 model pairs, 6 logged plays with propensities. Existing values unchanged."
+  },
+  {
+   "chapter": 20,
+   "change": "Added offline_ab: 6-play log (mu, pi, reward), toy orderings for Kendall tau, two correlated systems for P(best). Existing values unchanged."
+  },
+  {
+   "chapter": 21,
+   "change": "Added joint_launch: a symmetric two-treatment model with confounded noise, and a two-model counterexample. Existing values unchanged."
+  },
+  {
+   "chapter": 22,
+   "change": "Added capstone: Ana's 6-song skip session and the notebook's toy-world description. Existing values unchanged."
+  }
+ ],
+ "history": {
+  "ana": {
+   "heard_recently": [
+    "Rainy Window"
+   ],
+   "as_of_chapter": 2
+  }
+ },
+ "feedback": {
+  "note": "1 = liked, 0 = skipped; missing = never heard (chapter 3)",
+  "cells": [
+   [
+    "Ana",
+    "Rainy Window",
+    1
+   ],
+   [
+    "Ana",
+    "Neon Nights",
+    1
+   ],
+   [
+    "Ana",
+    "Thunder Road",
+    0
+   ],
+   [
+    "Ana",
+    "Static Riot",
+    0
+   ],
+   [
+    "Ben",
+    "Grunge Days",
+    1
+   ],
+   [
+    "Ben",
+    "Thunder Road",
+    1
+   ],
+   [
+    "Ben",
+    "Neon Nights",
+    0
+   ],
+   [
+    "Ben",
+    "Rainy Window",
+    0
+   ],
+   [
+    "Ben",
+    "Mixtape '96",
+    1
+   ],
+   [
+    "Chen",
+    "Rainy Window",
+    1
+   ],
+   [
+    "Chen",
+    "Slow Tide",
+    1
+   ],
+   [
+    "Chen",
+    "Mixtape '96",
+    1
+   ],
+   [
+    "Chen",
+    "Static Riot",
+    0
+   ]
+  ]
+ },
+ "playlists": [
+  {
+   "name": "Rainy Sunday",
+   "tracks": [
+    "Rainy Window",
+    "Slow Tide",
+    "Neon Nights"
+   ]
+  },
+  {
+   "name": "Garage 90s",
+   "tracks": [
+    "Grunge Days",
+    "Thunder Road",
+    "Mixtape '96"
+   ]
+  },
+  {
+   "name": "Late Night",
+   "tracks": [
+    "Slow Tide",
+    "Rainy Window",
+    "First Light"
+   ]
+  }
+ ],
+ "heldout": {
+  "note": "Songs each user played in the week after training (chapter 5 evaluation).",
+  "ana": [
+   "Slow Tide",
+   "First Light"
+  ]
+ },
+ "retail": {
+  "note": "Retail cast for the H&M project chapter (toy, hand-picked). Separate from the song universe.",
+  "articles": [
+   {
+    "id": "A1",
+    "name": "Jersey dress",
+    "group": "Garment Full body",
+    "price": 30
+   },
+   {
+    "id": "A2",
+    "name": "Denim jeans",
+    "group": "Garment Lower body",
+    "price": 40
+   },
+   {
+    "id": "A3",
+    "name": "Basic tee",
+    "group": "Garment Upper body",
+    "price": 8
+   },
+   {
+    "id": "A4",
+    "name": "Wool sweater",
+    "group": "Garment Upper body",
+    "price": 45
+   },
+   {
+    "id": "A5",
+    "name": "Running shoes",
+    "group": "Shoes",
+    "price": 60
+   },
+   {
+    "id": "A6",
+    "name": "Canvas tote",
+    "group": "Accessories",
+    "price": 12
+   },
+   {
+    "id": "A7",
+    "name": "Linen shirt",
+    "group": "Garment Upper body",
+    "price": 25
+   },
+   {
+    "id": "A8",
+    "name": "Silk scarf",
+    "group": "Accessories",
+    "price": 35
+   }
+  ],
+  "customers": [
+   {
+    "id": "Maya",
+    "age": 24
+   },
+   {
+    "id": "Raj",
+    "age": 41
+   },
+   {
+    "id": "Lena",
+    "age": 33
+   },
+   {
+    "id": "Noor",
+    "age": 29
+   }
+  ],
+  "transactions": [
+   [
+    "Maya",
+    "A3",
+    1
+   ],
+   [
+    "Maya",
+    "A7",
+    3
+   ],
+   [
+    "Maya",
+    "A3",
+    5
+   ],
+   [
+    "Maya",
+    "A6",
+    8
+   ],
+   [
+    "Raj",
+    "A2",
+    2
+   ],
+   [
+    "Raj",
+    "A5",
+    4
+   ],
+   [
+    "Raj",
+    "A3",
+    6
+   ],
+   [
+    "Raj",
+    "A2",
+    9
+   ],
+   [
+    "Lena",
+    "A4",
+    2
+   ],
+   [
+    "Lena",
+    "A8",
+    5
+   ],
+   [
+    "Lena",
+    "A1",
+    7
+   ],
+   [
+    "Lena",
+    "A3",
+    10
+   ],
+   [
+    "Noor",
+    "A6",
+    11
+   ],
+   [
+    "Maya",
+    "A7",
+    11
+   ],
+   [
+    "Maya",
+    "A4",
+    12
+   ],
+   [
+    "Raj",
+    "A5",
+    11
+   ],
+   [
+    "Raj",
+    "A6",
+    12
+   ],
+   [
+    "Lena",
+    "A1",
+    11
+   ],
+   [
+    "Lena",
+    "A8",
+    12
+   ],
+   [
+    "Lena",
+    "A2",
+    12
+   ]
+  ],
+  "split": {
+   "train_days": [
+    1,
+    10
+   ],
+   "test_days": [
+    11,
+    12
+   ]
+  }
+ },
+ "bandit_shelf": {
+  "note": "Ana's 'Discover' shelf log for chapter 8: times shown (n) and observed play rate (mean).",
+  "arms": [
+   {
+    "song": "Slow Tide",
+    "n": 20,
+    "mean": 0.7
+   },
+   {
+    "song": "First Light",
+    "n": 2,
+    "mean": 0.5
+   },
+   {
+    "song": "Glass Hearts",
+    "n": 0,
+    "mean": null
+   },
+   {
+    "song": "Static Riot",
+    "n": 15,
+    "mean": 0.1
+   }
+  ]
+ },
+ "listening": {
+  "note": "Chapter 9: listening sessions (minutes) and user/playlist clusters for distribution-based rewards.",
+  "sessions": [
+   [
+    "Ana",
+    "Late Night",
+    44
+   ],
+   [
+    "Ana",
+    "Rainy Sunday",
+    38
+   ],
+   [
+    "Chen",
+    "Late Night",
+    41
+   ],
+   [
+    "Chen",
+    "Rainy Sunday",
+    37
+   ],
+   [
+    "Ana",
+    "Garage 90s",
+    10
+   ],
+   [
+    "Chen",
+    "Garage 90s",
+    14
+   ],
+   [
+    "Ben",
+    "Late Night",
+    18
+   ],
+   [
+    "Ben",
+    "Rainy Sunday",
+    22
+   ],
+   [
+    "Ben",
+    "Garage 90s",
+    16
+   ],
+   [
+    "Ben",
+    "Garage 90s",
+    14
+   ]
+  ],
+  "user_clusters": {
+   "Ana": "chill listeners",
+   "Chen": "chill listeners",
+   "Ben": "rock listeners"
+  },
+  "playlist_clusters": {
+   "Late Night": "calm",
+   "Rainy Sunday": "calm",
+   "Garage 90s": "energetic"
+  }
+ },
+ "slot_log": {
+  "note": "Chapter 10: Ana's shelf, click-through rate by slot and examination probability by slot (position-based click model).",
+  "songs": [
+   "Neon Nights",
+   "Slow Tide",
+   "First Light"
+  ],
+  "ctr": [
+   0.15,
+   0.09,
+   0.06
+  ],
+  "examination": [
+   1.0,
+   0.6,
+   0.3
+  ]
+ },
+ "objectives": {
+  "note": "Chapter 10: reward vectors for multi-objective ranking (toy, 0-1 scale).",
+  "three": {
+   "names": [
+    "user satisfaction",
+    "supplier diversity",
+    "promotion"
+   ],
+   "policy A": [
+    0.9,
+    0.1,
+    0.5
+   ],
+   "policy B": [
+    0.6,
+    0.5,
+    0.4
+   ]
+  },
+  "two": {
+   "names": [
+    "stream time",
+    "new-artist discovery"
+   ],
+   "Rainy Window": [
+    0.8,
+    0.1
+   ],
+   "First Light": [
+    0.2,
+    0.7
+   ]
+  },
+  "sequential": {
+   "playlist": "Rainy Sunday",
+   "p_open": 0.3,
+   "p_stream_given_open": 0.8
+  }
+ },
+ "ranking_project": {
+  "note": "Chapter 11: scored candidate lists for MRR (retail cast) and an 8-event uniformly randomized news log (K = 4 arms).",
+  "scored_candidates": {
+   "Maya": [
+    [
+     "A7",
+     0.8,
+     1
+    ],
+    [
+     "A3",
+     0.6,
+     0
+    ],
+    [
+     "A5",
+     0.2,
+     0
+    ]
+   ],
+   "Raj": [
+    [
+     "A2",
+     0.7,
+     0
+    ],
+    [
+     "A5",
+     0.6,
+     1
+    ],
+    [
+     "A8",
+     0.1,
+     0
+    ]
+   ],
+   "Lena": [
+    [
+     "A3",
+     0.9,
+     0
+    ],
+    [
+     "A4",
+     0.7,
+     0
+    ],
+    [
+     "A1",
+     0.6,
+     1
+    ]
+   ]
+  },
+  "news_log": {
+   "arms": [
+    "N1",
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "logging_propensity": 0.25,
+   "events": [
+    [
+     "N1",
+     0
+    ],
+    [
+     "N2",
+     1
+    ],
+    [
+     "N3",
+     0
+    ],
+    [
+     "N2",
+     0
+    ],
+    [
+     "N4",
+     1
+    ],
+    [
+     "N1",
+     0
+    ],
+    [
+     "N2",
+     1
+    ],
+    [
+     "N3",
+     1
+    ]
+   ]
+  }
+ },
+ "event_log": {
+  "note": "Chapter 12: Ana's implicit-feedback events over 30 days (day, action, song, context). Today is day 30.",
+  "user": "Ana",
+  "today": 30,
+  "action_weights": {
+   "select": 2,
+   "play": 1,
+   "skip": -1
+  },
+  "events": [
+   [
+    1,
+    "select",
+    "Rainy Window",
+    "night"
+   ],
+   [
+    3,
+    "play",
+    "Neon Nights",
+    "night"
+   ],
+   [
+    5,
+    "skip",
+    "Thunder Road",
+    "morning"
+   ],
+   [
+    9,
+    "play",
+    "Slow Tide",
+    "night"
+   ],
+   [
+    14,
+    "select",
+    "Rainy Window",
+    "night"
+   ],
+   [
+    20,
+    "play",
+    "Neon Nights",
+    "night"
+   ],
+   [
+    28,
+    "play",
+    "Grunge Days",
+    "morning"
+   ],
+   [
+    29,
+    "select",
+    "Grunge Days",
+    "morning"
+   ],
+   [
+    30,
+    "play",
+    "Static Riot",
+    "morning"
+   ]
+  ]
+ },
+ "topical": {
+  "note": "Chapter 13: topics per song, a session, cohort rates, podcast vectors and a second user view.",
+  "song_topics": {
+   "Rainy Window": "chill-pop",
+   "Neon Nights": "chill-pop",
+   "Slow Tide": "chill-pop",
+   "First Light": "chill-pop",
+   "Glass Hearts": "chill-pop",
+   "Thunder Road": "rock-90s",
+   "Grunge Days": "rock-90s",
+   "Static Riot": "rock-90s",
+   "Mixtape '96": "rock-90s"
+  },
+  "session": {
+   "user": "Ana",
+   "clicks": [
+    "Slow Tide",
+    "Mixtape '96",
+    "Grunge Days"
+   ],
+   "targets": [
+    "Thunder Road",
+    "Rainy Window"
+   ]
+  },
+  "cohort": {
+   "name": "young shoppers",
+   "rate": 0.1,
+   "prior_strength": 10,
+   "members": {
+    "Noor": {
+     "n": 0,
+     "rate": null
+    },
+    "Maya": {
+     "n": 20,
+     "rate": 0.25
+    }
+   }
+  },
+  "podcasts": {
+   "sleep stories": [
+    0.9,
+    0.1
+   ],
+   "true crime": [
+    0.1,
+    0.9
+   ],
+   "pop culture": [
+    0.6,
+    0.4
+   ]
+  },
+  "views": {
+   "Ana": {
+    "music": [
+     1.0,
+     -0.3
+    ],
+    "social": [
+     0.6,
+     0.6
+    ]
+   },
+   "weights": {
+    "music": 0.7,
+    "social": 0.3
+   }
+  }
+ },
+ "learning_about_users": {
+  "note": "Chapter 14: play counts for the GS score, engagement before/during randomized recommendations, and satisfaction by session intent.",
+  "plays": {
+   "Ana": {
+    "Rainy Window": 4,
+    "Neon Nights": 3,
+    "Slow Tide": 2
+   },
+   "Ben": {
+    "Grunge Days": 2,
+    "Thunder Road": 1,
+    "Rainy Window": 1,
+    "Mixtape '96": 2,
+    "Slow Tide": 1
+   }
+  },
+  "randomization": {
+   "Chen": {
+    "activity": "light",
+    "normal": 6,
+    "random": 6
+   },
+   "Ben": {
+    "activity": "medium",
+    "normal": 20,
+    "random": 18
+   },
+   "Ana": {
+    "activity": "heavy",
+    "normal": 40,
+    "random": 30
+   }
+  },
+  "intent_sessions": {
+   "passive": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "active": [
+    0,
+    1
+   ]
+  },
+  "intent_prior_strength": 2
+ },
+ "semantic_ids": {
+  "note": "Chapter 15: 2-level residual-quantization semantic IDs from chapter 3's song vectors, plus a collision-breaking third token.",
+  "vectors": {
+   "Neon Nights": [
+    0.9,
+    -0.2
+   ],
+   "Rainy Window": [
+    0.9,
+    -0.2
+   ],
+   "Slow Tide": [
+    0.8,
+    0.2
+   ],
+   "Thunder Road": [
+    0.2,
+    0.7
+   ],
+   "Grunge Days": [
+    0.2,
+    0.7
+   ],
+   "Mixtape '96": [
+    0.7,
+    0.6
+   ]
+  },
+  "codebook_1": {
+   "1": [
+    0.85,
+    0.0
+   ],
+   "2": [
+    0.35,
+    0.65
+   ]
+  },
+  "codebook_2": {
+   "1": [
+    0.0,
+    -0.2
+   ],
+   "2": [
+    0.0,
+    0.2
+   ],
+   "3": [
+    0.3,
+    0.0
+   ]
+  },
+  "sids": {
+   "Neon Nights": [
+    1,
+    1,
+    1
+   ],
+   "Rainy Window": [
+    1,
+    1,
+    2
+   ],
+   "Slow Tide": [
+    1,
+    2,
+    1
+   ],
+   "Thunder Road": [
+    2,
+    2,
+    1
+   ],
+   "Grunge Days": [
+    2,
+    2,
+    2
+   ],
+   "Mixtape '96": [
+    2,
+    3,
+    1
+   ]
+  }
+ },
+ "llm_ranking": {
+  "note": "Chapter 15: an LLM ranking 3 candidates in two orders (position bias), and pairwise preferences (both orders agree).",
+  "candidates": [
+   "Slow Tide",
+   "Rainy Window",
+   "First Light"
+  ],
+  "order_runs": [
+   {
+    "shown": [
+     "Slow Tide",
+     "Rainy Window",
+     "First Light"
+    ],
+    "ranked": [
+     "Slow Tide",
+     "Rainy Window",
+     "First Light"
+    ]
+   },
+   {
+    "shown": [
+     "First Light",
+     "Rainy Window",
+     "Slow Tide"
+    ],
+    "ranked": [
+     "First Light",
+     "Slow Tide",
+     "Rainy Window"
+    ]
+   }
+  ],
+  "pairwise_winner": {
+   "Slow Tide|Rainy Window": "Slow Tide",
+   "Slow Tide|First Light": "Slow Tide",
+   "Rainy Window|First Light": "First Light"
+  }
+ },
+ "sessions": {
+  "note": "Chapter 16: Ana's last three sessions (oldest first) for session encoding and contextual offsets.",
+  "user": "Ana",
+  "list": [
+   [
+    "Rainy Window",
+    "Slow Tide"
+   ],
+   [
+    "Neon Nights",
+    "Rainy Window"
+   ],
+   [
+    "Grunge Days",
+    "Thunder Road"
+   ]
+  ],
+  "skip_model": {
+   "bias": 1.0,
+   "weight": 3.0
+  },
+  "offset_scale": 1.0
+ },
+ "evaluation": {
+  "note": "Chapter 18: a logged 5-track slate replayed under an experimental ranker, and sessions for satisfaction prediction.",
+  "replay": {
+   "production": [
+    "Thunder Road",
+    "Rainy Window",
+    "Static Riot",
+    "Grunge Days",
+    "Slow Tide"
+   ],
+   "streamed": [
+    "Rainy Window",
+    "Slow Tide"
+   ],
+   "experimental": [
+    "Rainy Window",
+    "Slow Tide",
+    "Thunder Road",
+    "Static Riot",
+    "Grunge Days"
+   ]
+  },
+  "sessions": {
+   "A": [
+    [
+     45,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "B": [
+    [
+     20,
+     1
+    ],
+    [
+     35,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ]
+  },
+  "sat_model": {
+   "w0": -2.0,
+   "w_dwell": 0.1,
+   "w_quickback": -2.0
+  },
+  "systems": {
+   "A": [
+    0.6,
+    0.1
+   ],
+   "B": [
+    0.55,
+    0.3
+   ],
+   "C": [
+    0.5,
+    0.2
+   ]
+  },
+  "system_metrics": [
+   "stream rate",
+   "discovery rate"
+  ]
+ },
+ "online_experiments": {
+  "note": "Chapter 19: offline vs online deltas for five model pairs, and a logged sample for counterfactual estimation.",
+  "pairs": {
+   "offline_pct": [
+    4.0,
+    2.0,
+    -1.0,
+    3.0,
+    1.0
+   ],
+   "online_pct": [
+    2.5,
+    1.0,
+    -0.5,
+    -0.4,
+    0.6
+   ]
+  },
+  "logged": [
+   [
+    "Rainy Window",
+    0.8,
+    1
+   ],
+   [
+    "First Light",
+    0.2,
+    1
+   ],
+   [
+    "Rainy Window",
+    0.8,
+    0
+   ],
+   [
+    "Rainy Window",
+    0.8,
+    1
+   ],
+   [
+    "First Light",
+    0.2,
+    0
+   ],
+   [
+    "Rainy Window",
+    0.8,
+    1
+   ]
+  ],
+  "new_policy": "First Light",
+  "baseline_rate": 0.3
+ },
+ "offline_ab": {
+  "note": "Chapter 20: a 6-play log with logging (mu) and target (pi) probabilities, one tiny propensity; a 4-system ordering for Kendall tau; two correlated systems for P(best).",
+  "log": [
+   [
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    0.5,
+    0.5,
+    0
+   ],
+   [
+    0.4,
+    0.4,
+    1
+   ],
+   [
+    0.001,
+    0.5,
+    1
+   ],
+   [
+    0.6,
+    0.1,
+    0
+   ],
+   [
+    0.6,
+    0.1,
+    1
+   ]
+  ],
+  "caps": [
+   1000000,
+   10
+  ],
+  "tau_toy": {
+   "online": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "offline": [
+    "A",
+    "C",
+    "B",
+    "D"
+   ]
+  },
+  "pbest": {
+   "mu": [
+    1.5,
+    1.55
+   ],
+   "sd": [
+    0.1,
+    0.12
+   ],
+   "rho": 0.9,
+   "draws": 100000,
+   "seed": 0
+  }
+ },
+ "joint_launch": {
+  "note": "Chapter 21: two changes launched together. X1 = new-release card shown, X2 = promo banner shown, Y = listening minutes; U = unobserved mood.",
+  "symmetric": {
+   "fY": "2*x1 + x2 + x1*x2",
+   "Sigma_U1_U2_UY": [
+    [
+     1,
+     0.2,
+     0.3
+    ],
+    [
+     0.2,
+     1,
+     0.5
+    ],
+    [
+     0.3,
+     0.5,
+     1
+    ]
+   ],
+   "query": {
+    "x1": 1.0,
+    "x2": 1.0
+   }
+  },
+  "counterexample": {
+   "M": {
+    "f2_slope": 1.0,
+    "cov_U1_U2": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0.5
+     ]
+    ]
+   },
+   "M_prime": {
+    "f2_slope": 0.5,
+    "cov_U1_U2": [
+     [
+      1,
+      0.5
+     ],
+     [
+      0.5,
+      0.75
+     ]
+    ]
+   },
+   "outcome": "x1 + x2"
+  }
+ },
+ "capstone": {
+  "note": "Chapter 22: one of Ana's sessions with skips (for the session metrics), and the evaluation pipeline's toy world (3 users, 7 products) used by the notebook.",
+  "ana_session": [
+   [
+    "Neon Nights",
+    false
+   ],
+   [
+    "Thunder Road",
+    true
+   ],
+   [
+    "Static Riot",
+    true
+   ],
+   [
+    "Grunge Days",
+    true
+   ],
+   [
+    "Rainy Window",
+    false
+   ],
+   [
+    "Slow Tide",
+    false
+   ]
+  ],
+  "toy_world": {
+   "users": 3,
+   "products": 7,
+   "logging": "uniform 1/7",
+   "mde": 10.0,
+   "candidates": [
+    "model A (target)",
+    "model B (popular)",
+    "model C (personal 0.8)",
+    "model D (personal 0.6)"
+   ]
+  }
+ }
+}

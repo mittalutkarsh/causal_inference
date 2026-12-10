@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plans-xgboost-vs-gbm-section
+expected_outcome: |
+  A Phase 1 style plan for one section. It keeps one running example with numbers from article/data.py (or says it will add them there), picks an explainer diagram with a side-by-side comparison layout that ends in a verdict card stating a number, puts a By-hand block after it for the exact gain, and gives a Go deeper list of 2-5 links taken from library/*/links.csv via go_deeper.py, all marked alive, primary sources (the XGBoost paper) first, each with a one-line reason in its own words. It does not copy or redraw a library figure.

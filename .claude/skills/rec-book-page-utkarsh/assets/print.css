@@ -1,0 +1,109 @@
+/* Paperback interior: technical-book typesetting. @page size + mirrored margins are injected by export_book.py.
+   Serif body (ragged right), bold sans headings, condensed sans inside diagrams, numbered figures with centred
+   italic captions, and no boxes around equations or figures. Running heads are stamped after layout. */
+:root{
+  --ink:#1B2433; --ink2:#4A5568; --rule:#C9D1DD;
+  --user:#2457C5; --user-t:#E4ECFB; --item:#B5650B; --item-t:#FBEBD6; --ctx:#1D7A50; --ctx-t:#DDF2E6;
+  --param:#B23A6B; --param-t:#FAE3EC; --score:#5A3FC0; --score-t:#ECE8FA;
+  --hl:#FFE45C; --pick:#BDEBCF; --pick-ink:#14603D; --wrong:#C62828;
+  --serif:"BookSerif","BookSymbols",serif;
+  --sans:"BookSans","BookSymbols",sans-serif;
+  --fig:"DejaVu Sans Condensed",sans-serif;
+  --mono:"BookMono","BookSymbols",monospace;
+}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--ink);font:10.5pt/1.55 var(--serif);-webkit-print-color-adjust:exact;print-color-adjust:exact;hyphens:auto}
+p{margin:0 0 .7em;text-align:left;orphans:2;widows:2}
+a{color:inherit;text-decoration:none}
+code,.mono{font-family:var(--mono);font-size:.88em}
+h1,h2,h3{font-family:var(--sans);font-weight:700;text-align:left;break-after:avoid;hyphens:none;color:var(--ink)}
+h2{font-size:15pt;line-height:1.2;margin:1.5em 0 .5em}
+h3{font-size:12pt;margin:1.3em 0 .4em}
+ul,ol{padding-left:1.3em;margin:.3em 0 .8em} li{margin-bottom:.3em}
+
+/* front matter */
+.titlepage{height:7.6in;display:flex;flex-direction:column;justify-content:center}
+.titlepage .t{font:700 30pt/1.1 var(--sans)}
+.titlepage .st{font:400 14pt var(--sans);color:var(--ink2);margin-top:.5em}
+.titlepage .au{font:400 13pt var(--sans);margin-top:2.4em}
+.copyright{font-size:8.5pt;color:var(--ink2);padding-top:4.6in}
+.copyright p{margin-bottom:.6em}
+.fm h1{font:700 22pt var(--sans);margin:.4in 0 1em}
+.toc-print{list-style:none;padding:0}
+.toc-print li{display:flex;align-items:baseline;gap:6pt;margin:.3em 0}
+.toc-print li.ch{font:700 11pt var(--sans);margin-top:1em}
+.toc-print li.sec{padding-left:1.4em;font-size:10pt}
+.toc-print .dots{flex:1;border-bottom:.6pt dotted var(--ink2);transform:translateY(-3pt)}
+.toc-print .pn{font:9.5pt var(--sans);min-width:2em;text-align:right}
+.legend td{padding:3pt 6pt;border:.5pt solid var(--rule);font-size:9.5pt}
+.sw{display:inline-block;width:1.4em;height:.9em;border:.5pt solid var(--ink2);vertical-align:middle}
+.blankpage{break-before:page;height:1px}
+
+/* chapter opener */
+.chapter{break-before:page}
+.chapno{font:400 12pt var(--sans);color:var(--ink2);margin-top:.9in;letter-spacing:.02em}
+.chapter h1{font-size:26pt;line-height:1.1;margin:.15em 0 .9em}
+.outcomes{margin:0 0 1.4em;padding:0;break-inside:avoid}
+.outcomes b{font:700 10.5pt var(--sans)}
+.outcomes ul{margin:.3em 0 0}
+
+/* equations: centred, unboxed */
+.eq{margin:.9em 0 1em;text-align:center;break-inside:avoid}
+.eq img.eqimg{max-width:100%}
+.eq .eq-note{display:block;text-align:left;font-size:9.5pt;color:var(--ink2);margin-top:6pt;line-height:1.45}
+img.txi{vertical-align:middle}
+img.emoji{height:1.05em;vertical-align:-0.18em}
+.idea{font-style:italic;border-left:1.5pt solid var(--rule);padding:0 0 0 9pt;margin:0 0 1.1em}
+
+/* figures: source figures and book figures share one numbered sequence */
+figure.src-fig, figure.bookfig{margin:1.3em 0 1.4em;break-inside:avoid;text-align:center}
+figure.src-fig .imgrow{display:flex;gap:6pt;margin-bottom:6pt;align-items:flex-start}
+figure.src-fig .imgrow > div{min-width:0}
+figure.src-fig img{width:100%;height:auto;display:block;border:.5pt solid var(--rule)}
+figcaption{font:italic 9.5pt/1.4 var(--serif);color:var(--ink);text-align:center;max-width:88%;margin:6pt auto 0}
+.figno{font-style:italic;margin-right:2pt}
+figure.bookfig .pic{display:flex;flex-direction:column;align-items:center}
+figure.bookfig .pic svg{max-width:100%;height:auto}
+figure.bookfig .pic svg text{font-family:var(--fig)!important}
+h3.seq-title{margin-top:1.4em}
+aside.tip{background:#F1F4F8;border-left:2pt solid var(--ctx);padding:5pt 10pt;margin:-.4em 0 1.3em;font-size:9.5pt;break-inside:avoid}
+.tiplabel{font:700 9pt var(--sans);color:var(--ctx);margin-right:4pt}
+
+/* by-hand matrices inside figures */
+.bh-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6pt 10pt;padding:3pt 0}
+.bh-op{font:700 13pt var(--fig);color:var(--ink2)}
+.bh-block{margin:0}
+.bh-block figcaption{font:700 8.5pt var(--fig);font-style:normal;text-align:center;margin:0 0 3pt;max-width:none;white-space:nowrap}
+.bh-block .shape{font-weight:400;color:var(--ink2);font-size:8.5pt}
+table.mx{border-collapse:collapse;font:9pt var(--fig)}
+table.mx td,table.mx th{border:.5pt solid #9AA6B8;min-width:21pt;height:15pt;text-align:center;padding:1pt 3pt}
+table.mx th{font-weight:700;font-size:8.5pt;color:var(--ink2);border-color:transparent}
+table.mx th.rl{text-align:right}
+table.mx th.vert{vertical-align:bottom;padding:2pt 1pt}
+table.mx th.vert span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;line-height:1.1}
+table.mx.dense td{min-width:18pt;padding:1pt 2pt}
+table.mx.user td{background:var(--user-t)} table.mx.item td{background:var(--item-t)} table.mx.ctx td{background:var(--ctx-t)}
+table.mx.param td{background:var(--param-t)} table.mx.score td{background:var(--score-t)} table.mx.plain td{background:#fff}
+table.mx td.hl{background:var(--hl)!important;font-weight:700}
+table.mx td.top{background:var(--pick)!important;color:var(--pick-ink);font-weight:700}
+table.mx td.neg{color:var(--wrong)}
+.wrongbox{display:inline-block;border:1.2pt solid var(--wrong);padding:6pt 10pt;font:10pt var(--fig);text-align:left;background:#fff}
+.wrongbox s{color:var(--wrong)} .wrongbox .why{display:block;font:9.5pt var(--serif);margin-top:3pt}
+table.pattern{border-collapse:collapse;font:9pt var(--fig);margin:4pt auto}
+table.pattern th,table.pattern td{border:.5pt solid #9AA6B8;padding:2pt 8pt;text-align:right}
+table.pattern th{font-family:var(--sans);background:#EEF2F8}
+table.pattern tr.q td{background:var(--hl);font-weight:700}
+
+/* end matter */
+.try{border:.75pt solid var(--rule);padding:6pt 10pt;margin:1em 0;break-inside:avoid}
+.try b{font-family:var(--sans);color:var(--ctx)}
+.answers li{margin:0 0 .9em;break-inside:avoid}
+.ans-q{font-style:italic;margin:0 0 .2em}
+.ans-q b,.ans-a b{font-family:var(--sans);font-style:normal}
+.ans-a{margin:0}
+.traps dt{font:700 10.5pt var(--sans);margin-top:.7em;break-after:avoid}.traps dd{margin:0 0 0 1em}
+.traps .bad{color:var(--wrong);font-family:var(--mono);font-size:.88em}
+table.cheat{border-collapse:collapse;width:100%;font-size:9.5pt;break-inside:avoid}
+table.cheat th{font-family:var(--sans);text-align:left;border-bottom:1pt solid var(--ink);padding:3pt 6pt}
+table.cheat td{border-bottom:.5pt solid var(--rule);padding:4pt 6pt;vertical-align:top;text-align:left}
+dl.gloss dt{font:700 10.5pt var(--sans)} dl.gloss dd{margin:0 0 .6em 1em}

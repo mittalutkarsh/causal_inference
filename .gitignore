@@ -1,0 +1,13 @@
+out/
+work/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.verify/
+
+# source library: originals and extracted images stay local (third-party); figures/index.md is committed
+library/*/original/
+library/*/figures/*
+!library/*/figures/index.md
+!library/*/figures/look-index.json

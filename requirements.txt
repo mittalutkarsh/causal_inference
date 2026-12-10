@@ -1,0 +1,9 @@
+numpy
+matplotlib
+pillow
+pyyaml
+playwright
+beautifulsoup4
+python-pptx
+pdfplumber
+python-docx

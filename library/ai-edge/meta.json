@@ -1,0 +1,30 @@
+{
+ "title": "Book",
+ "author": null,
+ "source_path": "/Users/umittal/Downloads/AI edge.pdf",
+ "source_file": "AI edge.pdf",
+ "slug": "ai-edge",
+ "extracted": "2026-12-10",
+ "rights": "third-party",
+ "use": "research and citation only; never copy sentences or figures into an article; links may be cited",
+ "headings_from": "font sizes (body 11.0 pt; headings [20.0, 16.0, 14.0] pt + bold)",
+ "counts": {
+  "pages": 93,
+  "words": 20347,
+  "headings": 79,
+  "chapters": 6,
+  "links_found": 433,
+  "links_unique": 379,
+  "links_by_category": {
+   "reference": 25,
+   "docs": 21,
+   "paper": 135,
+   "article": 77,
+   "code": 42,
+   "video": 25,
+   "asset": 54
+  },
+  "figures": 84,
+  "figures_described": 84
+ }
+}

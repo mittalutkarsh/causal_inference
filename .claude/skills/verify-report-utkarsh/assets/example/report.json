@@ -1,0 +1,115 @@
+{
+  "title": "Recency fallback for browse-only customers (example report)",
+  "repo": "cpm-two-tower (illustrative)",
+  "branch": "fix/browse-only-fallback",
+  "base": "main",
+  "date": "2026-10-22",
+  "ask": "Browse-only customers are getting near-random category scores. Add a recency fallback and show me champion vs challenger on that slice.",
+  "verdict": {"status": "needs-decision", "line": "Fallback fires on all 4 browse-only sample rows and leaves the purchaser row unchanged; recency window needs your call."},
+  "contract": {
+    "tex": "\\text{score}(c,k)=\\begin{cases}\\text{tower}(c)\\cdot\\text{tower}(k) & \\text{purchases}(c)>0\\\\ \\text{recency}_{7d}(c,k) & \\text{purchases}(c)=0\\end{cases}",
+    "plain": "Customers with purchases keep the two-tower score; browse-only customers are scored by 7-day browse recency per category."
+  },
+  "flow": [
+    {"id": "f1", "label": "feature_factory/browse_recency.py", "status": "verified"},
+    {"id": "f2", "label": "cpm/scorer.py", "status": "verified"},
+    {"id": "f3", "label": "eval/champion_challenger.sql", "status": "partial"},
+    {"id": "f4", "label": "dashboard/compare.tsx", "status": "verified"}
+  ],
+  "changes": [
+    {
+      "id": "c1",
+      "title": "Scorer branches on purchase history",
+      "contract": {
+        "tex": "\\text{purchases}(c)=0 \\Rightarrow \\text{score}(c,k)=\\frac{\\#\\text{browse}_{7d}(c,k)}{\\max_j \\#\\text{browse}_{7d}(c,j)}",
+        "plain": "Browse-only scores are the 7-day browse count per category, scaled so the top category is 1."
+      },
+      "idea": "The customer tower has no purchase signal to learn from for these customers, so its output is close to the prior.",
+      "status": "verified",
+      "evidence": [
+        {
+          "kind": "rows",
+          "decimals": 2,
+          "title": "One browse-only customer, by hand (toy numbers)",
+          "rule": {"tex": "s_k = b_k / \\max_j b_j", "plain": "divide each 7-day browse count by the largest one"},
+          "tables": [
+            {"label": "inputs: 7-day browse counts b_k", "role": "in", "cols": ["cust", "denim", "tops", "active", "kids"], "rows": [["C-02", 6, 3, 0, 1]], "hl": [[0, 1]]},
+            {"op": "÷ 6 →"},
+            {"label": "output: score s_k", "role": "out", "cols": ["cust", "denim", "tops", "active", "kids"], "rows": [["C-02", 1.00, 0.50, 0.00, 0.17]], "hl": [[0, 1]]}
+          ],
+          "caption": "Denim has the most browses (6), so it scores 1.00 and ranks first. This matches what the customer actually looked at."
+        },
+        {
+          "kind": "diff_rows",
+          "title": "Same five sample customers, old vs new top category",
+          "key": "cust",
+          "decimals": 2,
+          "cols": ["cust", "purchases", "top category", "top score"],
+          "before": [["C-01", 4, "tops", 0.71], ["C-02", 0, "kids", 0.26], ["C-03", 0, "active", 0.25], ["C-04", 0, "kids", 0.26], ["C-05", 0, "tops", 0.25]],
+          "after":  [["C-01", 4, "tops", 0.71], ["C-02", 0, "denim", 1.00], ["C-03", 0, "active", 1.00], ["C-04", 0, "tops", 1.00], ["C-05", 0, "kids", 1.00]],
+          "caption": "C-01 has purchases and is unchanged, as the contract requires. The four browse-only rows moved from near-uniform scores (~0.25) to their most-browsed category."
+        },
+        {
+          "kind": "terminal",
+          "cmd": "pytest -q tests/test_scorer.py",
+          "output": "......                                                    [100%]\n6 passed in 1.84s",
+          "exit": 0,
+          "caption": "Includes the new tests for zero purchases, zero browses (falls back to popularity) and a tie at the top."
+        }
+      ],
+      "files": [
+        {"path": "cpm/scorer.py", "delta": "+22 −3", "what": "branch on purchases; recency path"},
+        {"path": "feature_factory/browse_recency.py", "delta": "+41 −0", "what": "7-day browse counts per (customer, category)"},
+        {"path": "tests/test_scorer.py", "delta": "+58 −0", "what": "3 new edge-case tests"}
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Champion vs challenger shows the browse-only slice",
+      "contract": {"plain": "The comparison view reports Recall@10 on all customers and on browse-only customers, with the slice size n."},
+      "idea": "An overall lift can hide the segment the change was for, so the slice gets its own column.",
+      "status": "partial",
+      "evidence": [
+        {"kind": "before_after", "before": "shots/dashboard-720-before.png", "after": "shots/dashboard-720-after.png", "width": "720 px",
+         "caption": "The new browse-only column and its n. Illustrative app and toy numbers."},
+        {"kind": "metric", "before_label": "champion", "after_label": "challenger",
+         "items": [
+           {"name": "Recall@10, all customers", "before": 0.214, "after": 0.229, "better": "up"},
+           {"name": "Recall@10, browse-only (n = 1,200)", "before": 0.081, "after": 0.117, "better": "up"}
+         ],
+         "caption": "Sample of 1,200 browse-only customers from one week; not a full-population run."}
+      ],
+      "files": [
+        {"path": "eval/champion_challenger.sql", "delta": "+19 −2", "what": "adds browse-only slice and n"},
+        {"path": "dashboard/compare.tsx", "delta": "+14 −1", "what": "renders the two new columns"}
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "question": "Recency window for the fallback",
+      "options": [
+        {"label": "7 days", "tradeoff": "tracks current intent; 9% of browse-only customers have no browses in window and fall to popularity"},
+        {"label": "14 days", "tradeoff": "covers more customers (4% fall through) but mixes in stale sessions"}
+      ],
+      "recommend": "7 days",
+      "why": "Matches the window the recency baseline uses, so the comparison stays like-for-like."
+    }
+  ],
+  "unverified": [
+    "Ran on Databricks only; the GCP scoring job has not been run with this change.",
+    "Metric lift is on a one-week sample of 1,200 customers, not the full browse-only population.",
+    "Assumes browse events arrive within 24 h; late Kafka events were not tested."
+  ],
+  "not_done": [],
+  "teach_back": {
+    "explanation": "The fallback triggers when a customer has no purchases, uses the last 30 days of browses, and the two-tower score is thrown away for them.",
+    "claims": [
+      {"claim": "triggers when a customer has no purchases", "verdict": "correct", "evidence": "cpm/scorer.py:142"},
+      {"claim": "uses the last 30 days of browses", "verdict": "misunderstood", "actually": "uses 7 days, read from cfg.recency_days", "evidence": "conf/cpm.yaml:18"},
+      {"claim": "two-tower score is thrown away", "verdict": "partly", "actually": "it is still computed and logged for offline comparison, just not served", "evidence": "cpm/scorer.py:155"},
+      {"claim": "", "verdict": "missing", "actually": "zero browses in window falls back again, to category popularity", "evidence": "cpm/scorer.py:149"}
+    ],
+    "verdict": "Close: fix 3 points, then explain it back once more."
+  }
+}
