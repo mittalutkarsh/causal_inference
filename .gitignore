@@ -11,3 +11,8 @@ library/*/original/
 library/*/figures/*
 !library/*/figures/index.md
 !library/*/figures/look-index.json
+
+# Source documents stay on this machine (third-party course material must never be published)
+upload_files/*
+!upload_files/.gitkeep
+!upload_files/README.md

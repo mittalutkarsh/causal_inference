@@ -11,7 +11,8 @@ def main():
     import meta as M
     FIGS = json.load(open("out/figs.json")); WJS = open(ARTICLE / "widgets.js").read()
     os.makedirs(OUT, exist_ok=True)
-    fmt = lambda t: html.escape(t.format_map(V), quote=False)
+    # markdown links [text](url) become <a>, as in the Medium markdown and import pages
+    fmt = lambda t: re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', html.escape(t.format_map(V), quote=False))
     PARTS = [importlib.import_module(f"content_p{i}").PART for i in parts()]; NP = len(PARTS)
     for P in PARTS: open(f'{OUT}/{P["slug"]}.html', "w").write(page(P))
     open(f"{OUT}/index.html", "w").write(index())
