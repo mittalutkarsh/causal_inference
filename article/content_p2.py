@@ -27,7 +27,7 @@ PART = dict(
   fig="fig-p2-01-experiment",
   body=[
    "Suppose the team had flipped a coin for each iOS and Android user instead of letting them opt in. Then whether a user gets pushes has nothing to do with how much they would have used the app anyway. In symbols, T is independent of the two potential outcomes Y₀ (sessions without pushes) and Y₁ (with). The selection term from part 1 averages to zero, and the gap in means estimates the average treatment effect.",
-   "A fair coin also sets the expected opt-in share to ½ on every device. Then p(1 − p) = ¼ everywhere, and the regression weights n·p·(1 − p) become proportional to n. Keep the same device gaps, {tau_ios} on iOS and {tau_and} on Android, with 2 of 4 iOS users and 3 of 6 Android users pushed: the weights are {wc_ios} and {wc_and}, and the regression returns {b_coin}, the size-weighted average from part 1.",
+   "A fair coin also sets the expected opt-in share to ½ on every device. Then p(1 − p) = ¼ everywhere, and the regression weights n·p·(1 − p) become proportional to n. Keep the same device gaps, {tau_ios} on iOS and {tau_and} on Android, and push 2 of 4 iOS users and 3 of 6 Android users. The weights are {wc_ios} and {wc_and}, and the regression returns {b_coin}, the size-weighted average from part 1.",
    "In our observational data the opt-in shares were ¼ and ½, and regression gave {b_dev}. The two rules agree only when the opt-in shares do.",
   ],
   trace=TR["experiment"],

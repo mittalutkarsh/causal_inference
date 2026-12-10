@@ -103,6 +103,11 @@ Run `/build-article` to start.
 - Library material is for research and citation. Never copy its sentences or figures into an
   article; its links may be cited. A check fails on any library file in `out/` or any 12-word run
   of a `library/*/source.md` in the article text.
+- Figures, 3-D plots, diagrams and voice follow `docs/figure-practices.md`: colour by role, arrows
+  only at computed points, no hidden jitter, 3-D only when the third axis carries a quantity (use
+  `engine/plot3d.py`, one camera per figure, paired with a 2-D readout), every box a real step,
+  sentences that alternate short and long (median 11–24 words, none over 40). `make check` runs the
+  voice lint and the diagram layout rules.
 - Explainer diagrams use `engine/diagrams.py` and `docs/diagram-style.md`: match the library's look
   freely, never trace, redraw or closely paraphrase a specific figure, no source branding. `make check`
   fails on any GIF within the perceptual-hash limit of a library figure (`engine/look.py`).

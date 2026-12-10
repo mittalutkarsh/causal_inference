@@ -148,4 +148,25 @@ def validate(A, section_ids):
     for sid in section_ids:
         if sid not in A.get("where", {}): bad.append(f"section {sid}: no box in ARCH['where']")
         else: bad += [f"section {sid}: unknown node {i}" for i in A["where"][sid] if i not in N]
+    return bad or layout(A)
+
+def layout(A):
+    """Diagram layout rules (ScholarForge SF-087): boxes inside the canvas and apart, no arrow behind a box it does not join."""
+    N = _nodes(A); bad = []
+    inside = lambda n, x, y, pad=2: n["x"] + pad < x < n["x"] + n["w"] - pad and n["y"] + pad < y < n["y"] + n["h"] - pad
+    for i, n in N.items():
+        if n["x"] < 0 or n["y"] < 0 or n["x"] + n["w"] > W or n["y"] + n["h"] > A["h"]: bad.append(f"box {i} leaves the {W}x{A['h']} canvas")
+    ids = list(N)
+    for j, i in enumerate(ids):
+        for k in ids[j + 1:]:
+            a, b = N[i], N[k]
+            if a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"] and a["y"] < b["y"] + b["h"] and b["y"] < a["y"] + a["h"]:
+                bad.append(f"boxes {i} and {k} overlap")
+    for e in A["edges"]:
+        pts, _ = path(A, e)
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n_ = max(int(max(abs(x1 - x0), abs(y1 - y0)) / 2), 1)
+            hit = {i for i, n in N.items() if i not in (e["a"], e["b"])
+                   and any(inside(n, x0 + (x1 - x0) * t / n_, y0 + (y1 - y0) * t / n_) for t in range(n_ + 1))}
+            bad += [f"edge {eid(e)} runs behind box {i}: route it with via" for i in sorted(hit)]
     return bad

@@ -1,3 +1,4 @@
+import numpy as np
 import matplotlib.pyplot as plt
 from engine import style as S
 from engine import edge_style as E
@@ -59,35 +60,59 @@ def f_graphs():
                    verdict_lead="Heavy users opt in more (1.25 vs 0.125 months) and plausibly use the app more")
 
 def f_ovb():
-    caps = [f"Short regression (device, push): β = {V['b_short']}", f"Long regression (+ U): β = {V['b_long']}",
-            f"The gap: {V['b_short']} − {V['b_long']} = {V['ovb']}", f"π = {V['pi']}: push users had one more heavy month (same device)",
-            f"γ = {V['gamma']}: sessions per heavy month in the long model", f"π × γ = {V['pi']} × {V['gamma']} = {V['ovb']}: the whole gap"]
+    """The OVB identity in 3-D: the long regression is a plane over (push, U); the short slope is a walk on it."""
+    from data import ols_exact, Y, T, U, IOS, AND, NAMES, e_long
+    from meta import SPOTLIGHT
+    from engine import plot3d as P3
+    from fractions import Fraction as Fr
+    a0, d_ios, d_and, bl, g = (float(v) for v in ols_exact(Y, [IOS, AND, T, U]))
+    pi = float(C['pi']); z = Y - d_ios * IOS - d_and * AND                      # sessions with the device effect removed
+    plane = lambda x, y: a0 + bl * x + g * y
+    assert np.allclose(z - plane(T, U), e_long) and Fr(bl).limit_denominator() == C['b_long'] and Fr(g).limit_denominator() == C['gamma']
+    A, Cc, B = (0, 0, plane(0, 0)), (1, 0, plane(1, 0)), (1, pi, plane(1, pi))
+    assert np.isclose(B[2] - A[2], float(C['b_short'])) and np.isclose(Cc[2] - A[2], bl) and np.isclose(B[2] - Cc[2], pi * g)
+    at = {}
+    for i, key in enumerate(zip(T, U, np.round(z, 9))): at.setdefault(key, []).append(i)   # coincident users share a mark and a "×n" label, no jitter
+    caps = ["Each user at (push, heavy months U, sessions net of device)",
+            f"The long regression is a plane: {V['b_long']} per push, γ = {V['gamma']} per heavy month",
+            f"π = {V['pi']}: push users had one more heavy month (same device)",
+            f"Walk the plane from A to B: it climbs {V['b_short']}, the short regression's β",
+            f"Split the climb: {V['b_long']} from push, π × γ = {V['ovb']} from U"]
     def draw(fig, k):
-        ax = main_ax(fig, (0.09, 0.1, 0.42, 0.7)); ax.set_xlim(-0.6, 1.6); ax.set_ylim(0, 2.6)
-        ax.set_xticks([0, 1]); ax.set_xticklabels(["short\n(device, push)", "long\n(+ U)"], fontsize=20)
-        ax.set_ylabel("push coefficient β", fontsize=20); ax.tick_params(labelsize=18); ax.grid(axis="y", color=S.GRID)
-        vals = [float(C['b_short']), float(C['b_long'])]
-        for j in range(2 if k >= 1 else 1):
-            ax.bar(j, vals[j], width=0.55, color=[S.BLUE, S.GREEN][j], alpha=0.85, zorder=3)
-            ax.text(j, vals[j] + 0.06, f"{vals[j]:.1f}", ha="center", fontsize=26, fontweight="bold")
+        ax = P3.ax3d(fig, (0.0, 0.0, 0.6, 0.84), "push", "heavy months U", "sessions − device", elev=18, azim=-56, box=(1, 1.3, 0.9))
+        ax.set_xlim(-0.1, 1.1); ax.set_ylim(-0.1, 2.1); ax.set_zlim(z.min() - 1, z.max() + 1)
+        ax.set_xticks([0, 1]); ax.set_yticks([0, 1, 2])
+        ax.scatter(T, U, z, s=90, c=[S.AMBER if t else S.GRAY for t in T], depthshade=False, edgecolors=S.INK, linewidths=0.6, zorder=8)
+        if k >= 1: P3.plane(ax, plane, (0, 1), (0, 2), color=S.BLUE); P3.stems(ax, T, U, z, plane(T, U))
         if k >= 2:
-            ax.plot([1.35, 1.35], vals[::-1], color=S.RED, lw=4); ax.plot([1.28, 1.42], [vals[1]] * 2, color=S.RED, lw=4); ax.plot([1.28, 1.42], [vals[0]] * 2, color=S.RED, lw=4)
-            ax.plot([0.28, 1.35], [vals[0]] * 2, color=S.RED, lw=1.5, ls=":")
-            ax.text(1.45, sum(vals) / 2, f"{V['ovb']}", fontsize=28, color=S.RED, fontweight="bold", va="center")
-        rx = blank_ax(fig, (0.56, 0.1, 0.42, 0.7), xr=(0, 10), yr=(0, 10))
-        if k >= 3:
-            rx.add_patch(plt.Rectangle((0.2, 6.9), 9.6, 2.4, fc=S.TINT["amber"], ec="none"))
-            rx.text(0.5, 8.5, "U ~ device + push", fontsize=21, color=S.MUTED); rx.text(0.5, 7.5, f"π = {V['pi']}", fontsize=30, fontweight="bold", color=S.AMBER)
-        if k >= 4:
-            rx.add_patch(plt.Rectangle((0.2, 3.9), 9.6, 2.4, fc=S.TINT["blue"], ec="none"))
-            rx.text(0.5, 5.5, "Y ~ device + push + U", fontsize=21, color=S.MUTED); rx.text(0.5, 4.5, f"γ = {V['gamma']}", fontsize=30, fontweight="bold", color=S.BLUE)
-        if k >= 5:
-            rx.add_patch(plt.Rectangle((0.2, 0.9), 9.6, 2.4, fc=S.TINT["red"], ec="none"))
-            rx.text(0.5, 2.5, "π × γ", fontsize=21, color=S.MUTED); rx.text(0.5, 1.5, f"{V['pi']} × {V['gamma']} = {V['ovb']}  ✓", fontsize=30, fontweight="bold", color=S.RED)
-    return Fig("fig-p2-03-ovb", "The omitted-variable formula", caps, draw,
-               alt=(f"Bars for the short regression, beta {V['b_short']}, and the long regression with U, beta {V['b_long']}; the gap is {V['ovb']}. "
-                    f"Boxes show pi = {V['pi']} from regressing U on device and push, gamma = {V['gamma']} from the long model, and their product {V['ovb']}."),
-               caption=f"β_short − β_long = π · γ holds exactly in the sample: {V['b_short']} − {V['b_long']} = {V['pi']} × {V['gamma']}.")
+            for p, nm in ((A, "A"), (B, "B")): ax.scatter(*p, s=150, color=S.INK, marker="D", depthshade=False, zorder=12)
+        if k == 3: P3.seg(ax, A, B, S.BLUE, lw=4)
+        if k >= 4: P3.seg(ax, A, Cc, S.GREEN, lw=5); P3.seg(ax, Cc, B, S.RED, lw=5)
+        for key, ii in at.items():
+            if len(ii) > 1: P3.label3d(ax, key, f"×{len(ii)}", off=(-34, -6), color=S.MUTED, fs=14, arrow=False, box=False)
+        if k == 0:
+            for i in (NAMES.index(n) for n in SPOTLIGHT):
+                names = " = ".join(NAMES[j] for j in at[(T[i], U[i], round(z[i], 9))])
+                P3.label3d(ax, (T[i], U[i], z[i]), names, off=(28, 18), color=S.BLUE, fs=17)
+        if k >= 2:
+            P3.label3d(ax, A, "A: no push, U = 0", off=(30, -85), fs=16); P3.label3d(ax, B, f"B: push, U = {V['pi']}", off=(25, 40), fs=16)
+        if k >= 4: P3.label3d(ax, Cc, "C", off=(30, -40), color=S.GREEN, fs=17)
+        rx = blank_ax(fig, (0.6, 0.1, 0.38, 0.7), xr=(0, 10), yr=(0, 10))
+        rows = [(1, "Y ~ device + push + U", f"β = {V['b_long']},  γ = {V['gamma']}", "blue", S.BLUE),
+                (2, "U ~ device + push", f"π = {V['pi']}", "amber", S.AMBER),
+                (3, "A → B (short β)", f"{V['b_short']}", "blue", S.BLUE),
+                (4, "A → C + C → B", f"{V['b_long']} + {V['pi']} × {V['gamma']} = {V['b_short']}", "red", S.RED)]
+        for j, (kk, lab, val, tint, col) in enumerate(rows):
+            if k < kk: continue
+            y0 = 7.6 - 2.45 * j
+            rx.add_patch(plt.Rectangle((0.2, y0), 9.6, 2.1, fc=S.TINT[tint], ec="none"))
+            rx.text(0.5, y0 + 1.45, lab, fontsize=19, color=S.MUTED); rx.text(0.5, y0 + 0.5, val, fontsize=25, fontweight="bold", color=col)
+    return Fig("fig-p2-03-ovb", "The omitted-variable formula in 3-D", caps, draw,
+               hold=[2600] * (len(caps) - 1) + [5000],
+               alt=(f"Twelve users plotted in 3-D by push, heavy months U and sessions net of device, with the long-regression plane rising {V['b_long']} per push and {V['gamma']} per heavy month. "
+                    f"Walking the plane from A (no push, U = 0) to B (push, U = {V['pi']}) climbs {V['b_short']}, the short coefficient: {V['b_long']} along push plus {V['pi']} × {V['gamma']} = {V['ovb']} along U."),
+               caption=(f"The omitted-variable formula as a walk on the long-regression plane. A push user has π = {V['pi']} more heavy month, so the short β of {V['b_short']} "
+                        f"adds {V['b_long']} from push and {V['pi']} × {V['gamma']} = {V['ovb']} from U."))
 
 def f_signs():
     cells = {(0, 0): "+", (0, 1): "−", (1, 0): "−", (1, 1): "+"}

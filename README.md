@@ -116,7 +116,7 @@ Replace them with repo paths (`.claude/skills/...`, `out/`, `upload_files/`).
 | `make setup` | install Python packages and headless Chromium |
 | `make ingest` | `upload_files/` → `work/sources/` (text) and `manifest.json` |
 | `make build` | `article/` → `out/`: GIFs, equations, By-hand blocks, Medium markdown, site, import pages |
-| `make check` | number audit, credit only in the markdown, import-page rules, alt text, GIF size, library material kept out, prose lint, browser tests |
+| `make check` | number audit, credit only in the markdown, import-page rules, alt text, process map (spec and layout), GIF size, originality, library material kept out, prose lint, voice (sentence length, filler, captions), browser tests. Practices: `docs/figure-practices.md` |
 | `make example` | copy `examples/math-for-ml/` into `article/` and build it. It refuses if `article/` holds a different article (`FORCE=1` overrides) |
 | `make library SRC=<file> [SLUG=name]` | reference file → `library/<slug>/` (research only, never published) |
 | `make links SLUG=name` | record the HTTP status of every non-asset link in `library/<slug>/links.csv` |

@@ -1,5 +1,5 @@
 """python -m engine.check : number audit, credit only at the end of the Medium markdown, import-page rules (incl. absolute image URLs), alt text, GIF size, library material kept out,
-originality guard (perceptual hash vs library figures), look-match report (warning), prose lint, browser tests.
+originality guard (perceptual hash vs library figures), look-match report (warning), prose lint, voice lint (engine/voice.py), browser tests.
 Exits non-zero if anything fails."""
 import glob, hashlib, html, json, os, re, sys
 from .config import parts, ROOT, CREDIT, SITE, GIF_MAX_MB
@@ -128,7 +128,10 @@ def main(browser=True):
     else: print("skipped: no library figures or look-index.json")
     if edge: print("== look-match (warning only)"); look.report(edge, lib, guard=False)
     results["library"] = check_library([f for f in glob.glob("out/**/*", recursive=True) if os.path.isfile(f)], mds + htmls)
-    print("== prose lint"); results["prose lint"] = lint_prose([p for p in imports if os.path.basename(p).startswith(("part-", "story-"))])
+    pages = [p for p in imports if os.path.basename(p).startswith(("part-", "story-"))]
+    print("== prose lint"); results["prose lint"] = lint_prose(pages)
+    from . import voice
+    print("== voice"); results["voice"] = voice.lint(pages)[0]   # sentence length, filler openers, intensifiers, caption length
     if browser:
         from . import test_site
         print("== browser tests"); results["browser"] = test_site.main()
